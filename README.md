@@ -4,7 +4,7 @@
 
 <a href="RESTORATION.md"><img src="docs/badges/start.svg" alt="Start here"></a> <a href="ARCHITECTURE.md"><img src="docs/badges/design.svg" alt="Read architecture"></a> <a href="BLACKBOX.md"><img src="docs/badges/receipt.svg" alt="Inspect BLACKBOX"></a> <a href="RECOVERY.md"><img src="docs/badges/restore.svg" alt="Verify recovery"></a>
 
-[**Phase I · v0.1.0-rc.1**](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.1) · [Visual briefing](https://microforge-video-briefing.netlify.app/) · [Changes](CHANGELOG.md) · [Operator boundaries](SECURITY.md) · [Agent guide](AGENTS.md)
+[**Published baseline · v0.1.0-rc.1**](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.1) · [Visual briefing](https://microforge-video-briefing.netlify.app/) · [Changes](CHANGELOG.md) · [Operator boundaries](SECURITY.md) · [Agent guide](AGENTS.md)
 
 MicroForge brings a real shell, structured worker requests and execution receipts into one desktop workspace. An operator can run a command, inspect its output, check a generated artifact and revisit the evidence after restarting the bridge. The CLI also works independently of the desktop.
 
@@ -12,18 +12,24 @@ MicroForge brings a real shell, structured worker requests and execution receipt
 
 *Operator interface captured in Chrome against the local bridge with synthetic state. The model selector displays configuration. No model was loaded for this capture.*
 
+## Phase I-B · v0.1.0-rc.2 in preparation
+
+[Candidate notes](RELEASE-NOTES.md) · [Evaluate the native window](RESTORATION.md#finder-evaluation-on-an-independent-macos-login)
+
+This revision scopes context reads by project, gives terminal connection requests one-use tickets, and distinguishes unavailable process observations from disabled workers. The current published baseline remains rc.1.
+
 ## Try one workflow
 
 With an Apple Silicon Mac, Node.js 20 or newer, npm, Git, Python 3 and zsh, start in a fresh disposable account. Review the [evaluation terms](LICENSE) and [security guidance](SECURITY.md) first.
 
 ~~~sh
-git clone --branch v0.1.0-rc.1 https://github.com/Apotheosys1982/barros-microforge.git
-cd barros-microforge
+# Start in the reviewed source export for this candidate.
 export MICROFORGE_MODEL_FREE=1 MICROFORGE_STRICT_PORT=1
 npm ci --ignore-scripts --no-audit --no-fund
 node tools/verify-source.mjs
 node src/index.js app-layer:validate
 node tools/operator-contracts.mjs
+node tools/phase-ib.mjs
 node src/index.js terminal:smoke
 ~~~
 

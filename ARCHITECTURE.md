@@ -26,3 +26,7 @@ The CLI and bridge dispatch through the task router. The registry describes tool
 ### Storage and extensions
 
 The project stores local state under context, receipts, reports, runtime, scratch and the social-content state directory. Keep working records out of version control. Review [the registry](application-layer/registry), [source verification](tools/verify-source.mjs) and [security limits](SECURITY.md) together. Optional worker adapters and historical compiler paths need independent configuration. No other BARROS application, privileged remote gateway or agent harness is required to use the core console.
+
+## Phase I-B boundaries
+
+The optional preview build uses a per-export project root, a unique application identifier separate from the original and a selected loopback port. It starts a model-free child from a limited environment. The local process observer reports classifications without command arguments. The bridge selects registered task types and reconstructs raw requests using host contracts. A project label filters retrieval and ties a receipt to its card. It confers no access grant. The operator still controls all records in the local workspace. Independent long-lived conversation tabs remain outside this implementation.

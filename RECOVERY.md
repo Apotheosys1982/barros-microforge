@@ -6,3 +6,7 @@
 4. Verify both the process exit and structured result. Confirm the listener closes after a native shutdown. Keep the earlier checkout available until a fresh trial succeeds.
 
 The public release contains source, synthetic starting state and documentation. It excludes installed applications, private Git history, secrets, operational records, local dependency archives and model weights. Restoring this tag reconstructs the public source. It does not restore personal accounts, old workspaces or production data.
+
+### Candidate reversal
+
+The published tag above remains the baseline. Use separate empty directories for each version. Compare both locks, source inventory and executable tree digests independently. Stop owned listeners before switching. Snapshot synthetic settings, receipts and context separately from the executable. Reject a failed candidate and restore all three groups from the validated snapshot. Check file bytes, execute fresh work and inspect the listener before cleanup. Never apply a test restore over a working installation.

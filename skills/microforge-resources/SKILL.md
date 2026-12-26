@@ -28,3 +28,7 @@ Sustained regression, surviving listener or missing resource disclosure. Stop th
 ## Prohibited shortcuts
 
 No repeated model downloads or extrapolation from one process to whole-machine load.
+
+## Phase I-B acceptance
+
+Measure 60 seconds or more of model-free work, with separate RSS, CPU and ready latencies. Measure cleanup before any fallback signal.

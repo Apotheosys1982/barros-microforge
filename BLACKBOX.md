@@ -21,3 +21,7 @@ The restoration identified 15 findings. Six were resolved, eight partially resol
 The desktop automation inventory could not select the restricted native WebView. Browser input and native process startup are separate results. Menu quit, login behavior, fresh-account installation, uncached desktop dependency recovery, multi-user access, prolonged workloads, live models and autonomous engineering remain unqualified.
 
 See [reconstruction](RECOVERY.md) and [release notes](CHANGELOG.md).
+
+### Phase I-B candidate protocol
+
+The earlier evidence applies to rc.1. A separate commit-bound receipt is required for rc.2. Run both test files described in the README. Check the ordinary process-visible profile separately from the restricted one. Exercise the Finder preview, independent input and state recovery against the actual archive. Never infer an independent login from environment variables or claim promotion from these checks.

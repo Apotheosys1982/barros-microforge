@@ -11,3 +11,7 @@ This public Phase I source preview restores the original worker router and Elect
 ## Public maintenance
 
 Start with README.md, BLACKBOX.md, SECURITY.md and the current release tag. Source inspection does not confer access to user installations. Use synthetic profiles for testing. Never commit generated social history, local settings, conversation cache, task outputs or credential material. The publication ledger in a clean tree must have an empty posts array. Validate lockfiles, review staged filenames, check private paths and inspect runtime-input changes before proposing a release. Preserve third-party notices.
+
+## Phase I-B
+
+Use the reviewed export and the external protocol. Keep separate-login, Finder, WebView, CLI and transport evidence distinct. Use tools/prepare-preview.mjs only in a fresh disposable checkout. Never start installed applications as a shortcut. Capture state hashes and check process exit before cleanup. Stage release notes locally. Public promotion needs explicit approval.

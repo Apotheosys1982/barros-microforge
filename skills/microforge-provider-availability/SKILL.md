@@ -28,3 +28,7 @@ Unexpected traffic, ambient credentials or mock described as inference. Stop the
 ## Prohibited shortcuts
 
 No weights, paid calls, implicit profile synchronization or printing keys.
+
+## Phase I-B acceptance
+
+Use synthetic cancellation, timeout, HTTP failure and missing profile trials. Never invoke a real provider or download a model without separate authority.

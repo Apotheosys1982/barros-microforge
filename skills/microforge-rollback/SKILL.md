@@ -28,3 +28,7 @@ Corruption, missing refs, state loss or dependency on original files. Stop the a
 ## Prohibited shortcuts
 
 Do not replace production or call source recovery a data rollback.
+
+## Phase I-B acceptance
+
+Capture the prior executable, settings, context and receipt digests. Reject a damaged candidate before activation. Restore an independent copy and observe a new task on the previous build.

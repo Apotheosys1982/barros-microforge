@@ -3,60 +3,90 @@
     "id": "microforge-source-authority",
     "entry": "skills/microforge-source-authority/SKILL.md",
     "scope": "Recover MicroForge source authority when a tag and an operator tree disagree",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Verify the private and public lineage independently. Record any distribution-only changes and compare originals after testing."
   },
   {
     "id": "microforge-dependency-closure",
     "entry": "skills/microforge-dependency-closure/SKILL.md",
     "scope": "Check that a relocated console is independently runnable",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Use an empty npm cache, explicit Bun cache and both frozen locks. Record the separate Electrobun core acquisition and hashes. No model installation."
   },
   {
     "id": "microforge-native-runtime",
     "entry": "skills/microforge-native-runtime/SKILL.md",
     "scope": "Qualify Electrobun startup and controlled exit after a launcher change",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Record login identity class, signed or unsigned build, Finder path, window evidence and menu quit. Inspect descendants and listener before fallback. A changed HOME is not another login."
   },
   {
     "id": "microforge-registry-portability",
     "entry": "skills/microforge-registry-portability/SKILL.md",
     "scope": "Diagnose authority paths and unavailable tools in a new installation",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Repeat registry checks without personal configuration. Compare observed process visibility with restricted mode. Retain the optional-state table."
   },
   {
     "id": "microforge-terminal-behavior",
     "entry": "skills/microforge-terminal-behavior/SKILL.md",
     "scope": "Verify real terminal execution and continuity",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Separate WebView keystrokes, browser controls and socket-level tests. Use fresh one-use upgrade tickets. Reject replay, invalid origin and expired tickets."
   },
   {
     "id": "microforge-functional-integrity",
     "entry": "skills/microforge-functional-integrity/SKILL.md",
     "scope": "Evaluate a candidate against external negative controls",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Require nested reports and outer aggregate to agree on failed dependencies. Observe each negative exit and its named cause. Preserve failures."
   },
   {
     "id": "microforge-provider-availability",
     "entry": "skills/microforge-provider-availability/SKILL.md",
     "scope": "Determine whether an adapter is configured, usable or disabled",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Use synthetic cancellation, timeout, HTTP failure and missing profile trials. Never invoke a real provider or download a model without separate authority."
   },
   {
     "id": "microforge-context-receipts",
     "entry": "skills/microforge-context-receipts/SKILL.md",
     "scope": "Check context retrieval and receipt survival",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Include the legacy default scope. Compare three project IDs and receipt bytes again after two restarts. Missing or foreign cards must return unavailable."
   },
   {
     "id": "microforge-resources",
     "entry": "skills/microforge-resources/SKILL.md",
     "scope": "Assess desktop resource changes on constrained hardware",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Measure 60 seconds or more of model-free work, with separate RSS, CPU and ready latencies. Measure cleanup before any fallback signal."
   },
   {
     "id": "microforge-rollback",
     "entry": "skills/microforge-rollback/SKILL.md",
     "scope": "Verify private source and prior executable recovery",
-    "status": "specification"
+    "status": "specification",
+    "revision": "1.1",
+    "execution": "requires separate evidence",
+    "acceptance": "Capture the prior executable, settings, context and receipt digests. Reject a damaged candidate before activation. Restore an independent copy and observe a new task on the previous build."
   }
 ]

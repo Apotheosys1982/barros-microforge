@@ -28,3 +28,7 @@ Any unexplained delta, absent object or sensitive file in export. Stop the affec
 ## Prohibited shortcuts
 
 Never reset, stash or choose the latest tag solely by date.
+
+## Phase I-B acceptance
+
+Verify the private and public lineage independently. Record any distribution-only changes and compare originals after testing.

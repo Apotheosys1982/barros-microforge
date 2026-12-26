@@ -28,3 +28,7 @@ Any failing control is accepted or an obligation disappears. Stop the affected q
 ## Prohibited shortcuts
 
 Do not trust candidate-generated success text alone.
+
+## Phase I-B acceptance
+
+Require nested reports and outer aggregate to agree on failed dependencies. Observe each negative exit and its named cause. Preserve failures.

@@ -28,3 +28,7 @@ Module or native binary missing, parent dependency used, negative copy passes. S
 ## Prohibited shortcuts
 
 Never repair a test export using the operator checkout.
+
+## Phase I-B acceptance
+
+Use an empty npm cache, explicit Bun cache and both frozen locks. Record the separate Electrobun core acquisition and hashes. No model installation.

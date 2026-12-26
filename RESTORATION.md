@@ -1,10 +1,10 @@
-# MicroForge Phase I · private restoration candidate
+# MicroForge · Evaluation and native recovery
 
 Use a protected disposable profile on macOS arm64. This source retains selected historical notes. Those reports predate this candidate. No installer, service migration, app replacement or publication is requested.
 
 ## Independent start
 
-Use a new checkout of the reviewed revision with no parent node_modules. Node 20+ is declared. Phase I used Node 26, Bun 1.3.14, Apple Silicon and the native macOS toolchain. Verify the independent archive checksum before extracting it. For evaluation use a new local account, an authorized project directory, a free loopback port and a recent terminal.
+Use a new checkout of the reviewed revision with no parent node_modules. Node 20+ is declared. The baseline used Node 26, Bun 1.3.14, Apple Silicon and the native macOS toolchain. Verify the independent archive checksum before extracting it. For evaluation use a new local account, an authorized project directory, a free loopback port and a recent terminal.
 
 ~~~sh
 export MICROFORGE_MODEL_FREE=1
@@ -36,3 +36,16 @@ A direct native start owns a bridge it creates. A reused bridge belongs to its o
 - The operator may explicitly configure LOCAL_MICRO_WORKER_ENV_FILE for an authorized provider profile. The public profile omits legacy document discovery. Model-free mode disables routed live workers. It does not make every legacy diagnostic or separate administrative script a network sandbox. Use network isolation for controlled evaluation. Never enable live workers or cloud execution without permission.
 - The agent workflow is a demonstration. Worker inventory, Pi sync, optional compiler flows and real inference require separate evidence. No model controls a terminal. Local requests still assume a trusted single-user host.
 - Read skills/catalog.json for ten restoration procedures. They are specifications. See BLACKBOX.md and the separately published test receipt. No candidate-generated receipt can authorize deployment.
+
+## Finder evaluation on an independent macOS login
+
+Use a standard test account with no personal credentials, a fresh checkout and no prior build folder. Confirm both package lock digests against the approved source. Run the CLI installation above. Review the dependency list first. Bun and Electrobun may download build tools and the platform core on the first build.
+
+~~~sh
+(cd desktop-electrobun && bun install --frozen-lockfile --ignore-scripts)
+node tools/prepare-preview.mjs
+~~~
+
+Keep the app inside the printed directory. Open the built development app in Finder only if normal macOS policy permits. The preview uses a distinct bundle identifier, local port and disposable settings directory. It binds the bridge to this checkout and forces model-free routing. The preview is unsigned. Do not change security settings to force execution.
+
+Select Terminal. Type a fresh calculation into a new file in the test checkout and verify its contents independently. Resize, interrupt a harmless wait, reattach, then quit using the application menu. Confirm process and port closure before test cleanup. Repeat once. Do not infer login restoration from launch. Do not enable startup items.

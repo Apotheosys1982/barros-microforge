@@ -28,3 +28,7 @@ Echo-only result, helper failure hidden, readback mismatch or orphan process. St
 ## Prohibited shortcuts
 
 No production commands, log dumping or accepting a prompt as execution.
+
+## Phase I-B acceptance
+
+Separate WebView keystrokes, browser controls and socket-level tests. Use fresh one-use upgrade tickets. Reject replay, invalid origin and expired tickets.

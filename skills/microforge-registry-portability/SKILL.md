@@ -28,3 +28,7 @@ Required absence passes, escaped authority or optional status presented as execu
 ## Prohibited shortcuts
 
 Never remove validation to clear a relocation failure.
+
+## Phase I-B acceptance
+
+Repeat registry checks without personal configuration. Compare observed process visibility with restricted mode. Retain the optional-state table.

@@ -28,3 +28,7 @@ Foreign bridge accepted, unexplained service changes or surviving children. Stop
 ## Prohibited shortcuts
 
 Do not launch an older installed copy or infer native success from Chrome.
+
+## Phase I-B acceptance
+
+Record login identity class, signed or unsigned build, Finder path, window evidence and menu quit. Inspect descendants and listener before fallback. A changed HOME is not another login.

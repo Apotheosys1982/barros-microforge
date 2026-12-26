@@ -28,3 +28,7 @@ Cross-project match or missing reference on restart. Stop the affected qualifica
 ## Prohibited shortcuts
 
 Do not mistake metadata, a navigation label or a live PTY for durable thread storage.
+
+## Phase I-B acceptance
+
+Include the legacy default scope. Compare three project IDs and receipt bytes again after two restarts. Missing or foreign cards must return unavailable.
