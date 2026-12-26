@@ -145,7 +145,10 @@ async function connect() {
     socket.addEventListener("open", () => {
       setStatus("connected", true);
       socket.send(JSON.stringify({ type: "session.list" }));
-      if (!activeSessionId) createSession();
+      // Only the opening socket may allocate the first PTY. Mount can
+      // resume before session.created arrives, including after a re-render.
+      if (activeSessionId) send({ type: "session.attach", sessionId: activeSessionId });
+      else createSession();
     });
     socket.addEventListener("message", (event) => {
       try {
@@ -255,7 +258,10 @@ export async function mountTerminalView(options = {}) {
   });
   try {
     await connect();
-    if (!activeSessionId && socket?.readyState === WebSocket.OPEN) createSession();
+    if (socket?.readyState === WebSocket.OPEN && activeSessionId) {
+      const running = sessions.get(activeSessionId)?.status === "running";
+      setStatus(running ? "connected" : "session closed", running);
+    }
   } catch (error) {
     setStatus(error.message, false);
     toast(error.message);
