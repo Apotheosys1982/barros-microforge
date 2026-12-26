@@ -1,8 +1,11 @@
 # Changelog
 
-## v0.1.0-rc.3 · Prospective
+## v0.1.0-rc.3 · Native terminal evaluation
 
-Terminal startup and session restoration no longer wait for animation. Require a confirmed shell before enabling input. Reconcile the server snapshot on reconnect.
+- Start the connection when Terminal is selected, even when the window delays animation frames.
+- Wait for an acknowledged running shell before enabling input and displaying connected.
+- Recover the selected shell and its output after navigation. Reconcile the session list on reconnect and ignore obsolete socket events.
+- Add controller tests for suspended painting, late events and missing acknowledgements. See the [ten native trials](BLACKBOX.md) for separate operator evidence.
 
 ## v0.1.0-rc.2 · Evaluation release
 

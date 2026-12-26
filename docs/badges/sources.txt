@@ -3,3 +3,5 @@ start.svg  https://shieldcn.dev/badge/Start-Here-185b50.svg?logo=lu:Play&variant
 design.svg  https://shieldcn.dev/badge/Read-Architecture-284f78.svg?logo=lu:Layers&variant=default&mode=light
 restore.svg  https://shieldcn.dev/badge/Verify-Recovery-833822.svg?logo=lu:Archive&variant=default&mode=light
 receipt.svg  https://shieldcn.dev/badge/Inspect-BLACKBOX-3f434c.svg?logo=lu:CircleCheck&variant=default&mode=light
+release.svg  https://shieldcn.dev/badge/Evaluation-rc.3-185b50.svg?logo=lu:Tag&variant=default&mode=light
+terminal.svg  https://shieldcn.dev/badge/Finder-10%20of%2010-284f78.svg?logo=lu:Terminal&variant=default&mode=light

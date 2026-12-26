@@ -1,10 +1,21 @@
 # Verification record
 
-## v0.1.0-rc.3 · Terminal candidate
+## v0.1.0-rc.3 · Native terminal evaluation
 
-Issue 4 supersedes the earlier readiness inference for rc.2. One of three GitHub-install launches accepted native input. The other two remained at connecting. A separate diagnostic observed a hidden WebView. The prepublication socket timeout remains unexplained.
+[Qualified revision](https://github.com/Apotheosys1982/barros-microforge/commit/0c002f2c4f53762d7138aa3297d98b00194677d2) · [Release and SHA-256 assets](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3)
 
-Run node tools/terminal-lifecycle.mjs for the isolated controller checks. These use transport and rendering doubles. Also run the existing contracts and real terminal smoke. Require ten consecutive Finder trials at a fixed revision with independent computation readback, correct PID, view and window transitions, interruption, resize and cleanup. Preserve any failed attempts. Require visible operator confirmation if automation cannot establish foreground state. Use the accompanying revision-specific receipt for actual outcomes. Do not count a reachable bridge as a working terminal.
+The rc.2 installation trial accepted keyboard input in one of three launches. The earlier two development runs below used a different series. In a separate diagnostic a hidden WebView delayed the animation callback responsible for mounting Terminal. A remount could also leave the session picker empty. The controller now connects independently of painting, waits for the active shell and repopulates the view on return.
+
+| Check | Result and scope |
+|---|---|
+| Finder → WebView → menu Quit | 10 consecutive launches of one candidate build on the current Apple silicon login. An operator confirmed visible activity. Native UI automation entered each new calculation. |
+| Independent verification | All ten files matched the arithmetic and expected bytes. Each selected PID matched the observed shell. One running shell per sample, no surviving tracked processes or open listener after Quit. |
+| Session behavior | Minimize and restore, view switching, native Control-C and window zoom. A second client checked resize, interruption and reattachment on each live PTY after the keyboard proof. |
+| Regression | Five operator contracts, three Phase I-B checks, three controller tests and three real terminal smoke trials passed on the candidate. Controller tests use transport and rendering doubles. |
+
+The release adds documentation, badges and corresponding integrity metadata to the qualified parent. The downloadable BLACKBOX.json separates candidate observations from checks on the release archive. Compare the SHA-256 inventory with a trusted copy of the tagged source.
+
+Desktop automation paused during trials 1–3. Screen capture and focus retries affected trials 4–7. Each continued in the same shell. Immediate focus is unproven. The cause of a separate earlier command-line smoke timeout remains unknown. A forced loss of native transport was not tested. These trials cover one login, model-free operation and verified cached dependencies. They do not establish reliability rates, fresh-account portability, Intel support, live inference or production isolation.
 
 ## Phase I-B · v0.1.0-rc.2
 

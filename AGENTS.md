@@ -1,6 +1,6 @@
 # MicroForge · operator console
 
-This public Phase I-B source preview restores the original worker router and Electrobun shell. Preserve launch paths, CLI, UI, synthetic controls and the independent reviewer criteria. Read RESTORATION.md, docs/GIT_CHECKPOINT_POLICY.md and skills/ before changing the matching area. Consult the product source and valid receipts. Historical reports can refer to earlier installations.
+This public single-operator evaluation release restores the original worker router and Electrobun shell. Preserve launch paths, CLI, UI, synthetic controls and the independent reviewer criteria. Read RESTORATION.md, docs/GIT_CHECKPOINT_POLICY.md and skills/ before changing the matching area. Consult the product source and valid receipts. Historical reports can refer to earlier installations.
 
 - Identify the revision, workspace, configuration profile and exact user authorization. Work in a separate export. Never clean a dirty operator checkout.
 - Use node tools/verify-source.mjs and inspect both structured outcomes and exit codes. Report absent diagnostics and dependencies. Distinguish synthetic, mock, offline, live and native trials.
@@ -15,3 +15,9 @@ Start with README.md, BLACKBOX.md, SECURITY.md and the current release tag. Sour
 ## Phase I-B
 
 Use the reviewed export and the external protocol. Keep separate-login, Finder, WebView, CLI and transport evidence distinct. Use tools/prepare-preview.mjs only in a fresh disposable checkout. Never start installed applications as a shortcut. Capture state hashes and check process exit before cleanup. Stage release notes locally. Public promotion needs explicit approval.
+
+## Native terminal release discipline
+
+Pin the tag and verify the named source archive against an independently retained checksum. Compare release and qualified parent inputs before carrying forward evidence. Run node tools/terminal-lifecycle.mjs alongside the operator and Phase I-B tests. Report test doubles, PTY probes and native keyboard trials separately.
+
+For terminal changes, freeze acceptance first. Exercise ten consecutive Finder launches of the same build with fresh keyboard arithmetic, independent file reads, selector and shell PID comparison, navigation, background and restore, resize, interrupt and menu Quit. Inspect listener and child exit before cleanup. Record focus retries and all failures. Reset the series after a failure or implementation change. Confirm the foreground with the operator if automation cannot. Application hosting requires separate authorization.

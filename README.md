@@ -1,12 +1,12 @@
 # MicroForge
 
-Prospective v0.1.0-rc.3 changes are described in [the terminal notes](RELEASE-NOTES.md). Public evaluation remains on rc.2.
+<a href="https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3"><img src="docs/badges/release.svg" alt="Evaluation rc.3"></a> <a href="BLACKBOX.md"><img src="docs/badges/terminal.svg" alt="10 of 10 Finder trials passed on one Mac"></a>
 
 **A local AI operator console for macOS** · Built by BARROS under the engineering direction of John P. Barros III.
 
 <a href="RESTORATION.md"><img src="docs/badges/start.svg" alt="Start here"></a> <a href="ARCHITECTURE.md"><img src="docs/badges/design.svg" alt="Read architecture"></a> <a href="BLACKBOX.md"><img src="docs/badges/receipt.svg" alt="Inspect BLACKBOX"></a> <a href="RECOVERY.md"><img src="docs/badges/restore.svg" alt="Verify recovery"></a>
 
-[**Evaluation release · v0.1.0-rc.2**](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.2) · [Visual briefing](https://microforge-video-briefing.netlify.app/) · [Changes](CHANGELOG.md) · [Operator boundaries](SECURITY.md) · [Agent guide](AGENTS.md)
+[**Evaluation release · v0.1.0-rc.3**](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3) · [Visual briefing](https://microforge-video-briefing.netlify.app/) · [Changes](CHANGELOG.md) · [Operator boundaries](SECURITY.md) · [Agent guide](AGENTS.md)
 
 MicroForge brings a real shell, structured worker requests and execution receipts into one desktop workspace. An operator can run a command, inspect its output, check a generated artifact and revisit the evidence after restarting the bridge. The CLI also works independently of the desktop.
 
@@ -14,11 +14,13 @@ MicroForge brings a real shell, structured worker requests and execution receipt
 
 *Operator interface captured in Chrome against the local bridge with synthetic state. The model selector displays configuration. No model was loaded for this capture.*
 
-## Phase I-B · v0.1.0-rc.2
+## Native terminal · v0.1.0-rc.3
 
-[Release notes](RELEASE-NOTES.md) · [Evaluate the native window](RESTORATION.md#finder-evaluation-on-an-independent-macos-login)
+Select **Terminal** to start the connection. The panel waits for a running shell before it accepts input or shows **connected**. Switch to **Current chat** and back to check the selected process and previous output. If a previous shell is unavailable, choose **New** to start another.
 
-This revision scopes context reads by project, gives terminal connection requests one-use tickets, and distinguishes unavailable process observations from disabled workers. Opening the terminal now creates one shell and restores connection status when you return. The app still uses the 0.1.0 package version. Use the Git tag and release digest for revision identity.
+Ten consecutive Finder trials on one Apple silicon Mac produced the expected files and exited cleanly. Some trials required window reactivation to confirm focus. The Git tag identifies this release. Package versions remain at 0.1.0.
+
+[What changed](RELEASE-NOTES.md) · [Native evaluation](RESTORATION.md#finder-evaluation-on-an-independent-macos-login) · [Verification and limits](BLACKBOX.md)
 
 ## Try one workflow
 
@@ -32,6 +34,7 @@ node tools/verify-source.mjs
 node src/index.js app-layer:validate
 node tools/operator-contracts.mjs
 node tools/phase-ib.mjs
+node tools/terminal-lifecycle.mjs
 node src/index.js terminal:smoke
 ~~~
 
