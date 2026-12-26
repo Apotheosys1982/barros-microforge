@@ -1,4 +1,14 @@
-# Phase I verification
+# Verification record
+
+## Phase I-B · v0.1.0-rc.2
+
+The reviewed runtime ran on an Apple silicon Mac in a disposable directory under the existing login. Two Finder trials created a single PTY each. The native WebView wrote a computed result, retained the shell on remount and responded to interrupt and resize. Both menu quits released the tracked processes and listener. Damaged source failed validation despite a zero outer launcher exit. Require positive readiness and independent disk readback. A launch under Documents stalled during development. The cause remains uncertain. Use an isolated directory with normal access.
+
+Five model-free checks withheld success under ordinary process visibility. These covered the optional worker, application aggregate, synchronization, drift and mock-only surface sample. The earlier six-check restricted result includes process visibility. Do not infer live integration.
+
+Use the release assets for the exact revision and trial scope. Same-account qualification cannot establish independent-login portability.
+
+## Phase I · v0.1.0-rc.1
 
 **Scope** · Apple Silicon macOS 26.5.2, 8 GiB, Node 26.0.0, npm 11.12.1 and Bun 1.3.14. Disposable home and synthetic records. Runtime checks restricted to loopback. Native dependencies restored from a verified local cache.
 

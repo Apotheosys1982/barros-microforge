@@ -4,7 +4,7 @@
 
 <a href="RESTORATION.md"><img src="docs/badges/start.svg" alt="Start here"></a> <a href="ARCHITECTURE.md"><img src="docs/badges/design.svg" alt="Read architecture"></a> <a href="BLACKBOX.md"><img src="docs/badges/receipt.svg" alt="Inspect BLACKBOX"></a> <a href="RECOVERY.md"><img src="docs/badges/restore.svg" alt="Verify recovery"></a>
 
-[**Published baseline · v0.1.0-rc.1**](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.1) · [Visual briefing](https://microforge-video-briefing.netlify.app/) · [Changes](CHANGELOG.md) · [Operator boundaries](SECURITY.md) · [Agent guide](AGENTS.md)
+[**Evaluation release · v0.1.0-rc.2**](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.2) · [Visual briefing](https://microforge-video-briefing.netlify.app/) · [Changes](CHANGELOG.md) · [Operator boundaries](SECURITY.md) · [Agent guide](AGENTS.md)
 
 MicroForge brings a real shell, structured worker requests and execution receipts into one desktop workspace. An operator can run a command, inspect its output, check a generated artifact and revisit the evidence after restarting the bridge. The CLI also works independently of the desktop.
 
@@ -12,11 +12,11 @@ MicroForge brings a real shell, structured worker requests and execution receipt
 
 *Operator interface captured in Chrome against the local bridge with synthetic state. The model selector displays configuration. No model was loaded for this capture.*
 
-## Phase I-B · v0.1.0-rc.2 in preparation
+## Phase I-B · v0.1.0-rc.2
 
-[Candidate notes](RELEASE-NOTES.md) · [Evaluate the native window](RESTORATION.md#finder-evaluation-on-an-independent-macos-login)
+[Release notes](RELEASE-NOTES.md) · [Evaluate the native window](RESTORATION.md#finder-evaluation-on-an-independent-macos-login)
 
-This revision scopes context reads by project, gives terminal connection requests one-use tickets, and distinguishes unavailable process observations from disabled workers. The current published baseline remains rc.1.
+This revision scopes context reads by project, gives terminal connection requests one-use tickets, and distinguishes unavailable process observations from disabled workers. Opening the terminal now creates one shell and restores connection status when you return. The app still uses the 0.1.0 package version. Use the Git tag and release digest for revision identity.
 
 ## Try one workflow
 
@@ -49,6 +49,6 @@ The terminal check starts a local PTY, calculates a fresh value and checks the r
 
 This source preview preserves the console and corrects missing dependencies, false success results and a desktop shutdown defect. The public distribution starts with empty publication history and omits historical workstation credential discovery.
 
-The shell runs with the operator’s operating-system permissions. Use a trusted, single-user evaluation environment. Native keyboard interaction, a fresh macOS login, live inference and organizational isolation remain open. The visual briefing describes the project’s history. The [verification record](BLACKBOX.md) describes the tested boundaries.
+The shell runs with the operator’s operating-system permissions. Use a trusted, single-user evaluation environment. Native keyboard input and menu quit were exercised on Apple silicon during development. Separate macOS accounts, Intel, live inference and organizational isolation remain unqualified. The visual briefing describes the project’s history. The [verification record](BLACKBOX.md) describes the tested boundaries.
 
 [Release archive](https://github.com/Apotheosys1982/barros-microforge/releases) · [Report a reproducible problem](https://github.com/Apotheosys1982/barros-microforge/issues/new/choose) · [Third-party notices](NOTICE.md) · [ShieldCN sources](docs/badges/sources.txt)

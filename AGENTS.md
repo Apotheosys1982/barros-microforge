@@ -1,6 +1,6 @@
 # MicroForge · operator console
 
-This public Phase I source preview restores the original worker router and Electrobun shell. Preserve launch paths, CLI, UI, synthetic controls and the independent reviewer criteria. Read RESTORATION.md, docs/GIT_CHECKPOINT_POLICY.md and skills/ before changing the matching area. Consult the product source and valid receipts. Historical reports can refer to earlier installations.
+This public Phase I-B source preview restores the original worker router and Electrobun shell. Preserve launch paths, CLI, UI, synthetic controls and the independent reviewer criteria. Read RESTORATION.md, docs/GIT_CHECKPOINT_POLICY.md and skills/ before changing the matching area. Consult the product source and valid receipts. Historical reports can refer to earlier installations.
 
 - Identify the revision, workspace, configuration profile and exact user authorization. Work in a separate export. Never clean a dirty operator checkout.
 - Use node tools/verify-source.mjs and inspect both structured outcomes and exit codes. Report absent diagnostics and dependencies. Distinguish synthetic, mock, offline, live and native trials.

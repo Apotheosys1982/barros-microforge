@@ -1,11 +1,13 @@
 # Changelog
 
-## v0.1.0-rc.2 · Unreleased
+## v0.1.0-rc.2 · Evaluation release
 
 - Added an isolated Finder evaluation build and a model-free settings location.
 - Scoped bridge requests, context search and receipts to a project. Legacy cards retain their default scope.
 - Added one-use terminal tickets, restricted artifact inputs, caller cancellation and explicit integration states.
 - Updated all ten skill protocols and separated native acceptance from browser and transport tests.
+
+- Fixed duplicate initial terminal sessions and restored the connection indicator after view changes.
 
 ## v0.1.0-rc.1 · Phase I restoration
 
