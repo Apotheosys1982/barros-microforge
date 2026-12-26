@@ -4,7 +4,7 @@ export default {
   app: {
     name: "MicroForge",
     identifier: process.env.MICROFORGE_PREVIEW === "1" ? "local.microforge.phaseib" : "local.microforge.operator",
-    version: "0.1.0",
+    version: "0.2.0-rc.1",
     description: "Local desktop operator shell for MicroForge."
   },
   build: {

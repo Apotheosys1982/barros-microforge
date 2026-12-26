@@ -64,11 +64,13 @@ const state = {
 let transcriptScrollFrame = null;
 let clockTimer = null;
 
+import { applications, interact, evaluation } from "./components/Applications.js";
 const NAV = [
   ["chat", "Current chat", "chat"],
   ["surface", "SurfaceSpec", "apps"],
   ["learning", "Learning Lab", "skills"],
   ["snippets", "Snippet Forge", "snippet"],
+  ["applications","Applications","station"],
   ["terminal", "Terminal", "terminal"],
   ["context", "Context Cache", "context"],
   ["receipts", "Receipts", "receipt"],
@@ -626,6 +628,7 @@ function navIcon(name) {
     skills: `<path d="m13 2.5-8 11h6l-1 8 8-11h-6l1-8Z"/>`,
     apps: `<path d="M4 5h16v13H4z"/><path d="M4 9h16M8 5v4"/>`,
     snippet: `<path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 6l-2 12"/>`,
+    station: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
     terminal: `<path d="M4 5h16v14H4z"/><path d="m8 10 3 2-3 2M13 15h4"/>`,
     context: `<path d="M12 3v5M12 16v5M4.2 7.5l4.4 2.5M15.4 14l4.4 2.5M19.8 7.5 15.4 10M8.6 14l-4.4 2.5"/><circle cx="12" cy="12" r="4"/>`,
     site: `<path d="M7 17 17 7M10 7h7v7"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>`,
@@ -656,7 +659,7 @@ function renderSidebar() {
   return `
     <aside class="sidebar electrobun-webkit-app-region-no-drag">
       <div class="sidebar-head">
-        <span class="brand-glyph">Apotheosys AI</span>
+        <span class="brand-glyph">MicroForge</span>
         <button class="sidebar-toggle" data-action="toggle-inspector" aria-label="Toggle side panel">${navIcon("panel")}</button>
       </div>
       <nav class="primary-nav">
@@ -688,8 +691,9 @@ function renderSidebar() {
 }
 
 function renderView() {
+  if (state.view === "applications") return applications();
   if (state.view === "surface") return renderSurfaceSpecPanel(state);
-  if (state.view === "chat") return renderChatPanel(state);
+  if (state.view === "chat") return renderChatPanel({...state,evaluation});
   if (state.view === "learning") return renderLearningLabPanel(state);
   if (state.view === "snippets") return renderSnippetForgePanel(state);
   if (state.view === "terminal") return renderTerminalPanel(state);
@@ -740,7 +744,7 @@ function render(options = {}) {
       ${renderSidebar()}
       <section class="workspace ${isChat ? "chat-workspace electrobun-webkit-app-region-drag" : ""} ${isTerminal ? "terminal-workspace" : ""}">
         ${isChat || isTerminal ? "" : `<header class="topbar">
-          ${renderProviderRail(state)}
+          ${evaluation ? '<small class="pilot-mode">Evaluation · Live inference off</small>' : renderProviderRail(state)}
           <div class="top-actions">
             ${state.busy ? `<span class="busy">${statusDot(true)} Working</span>` : `<span>${statusDot(state.bridgeOk)} Bridge</span>`}
             <button class="icon-button" data-action="refresh-all">Refresh</button>
@@ -849,6 +853,8 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("click", async (event) => {
   const nav = event.target.closest("[data-nav]");
+  const control = event.target.closest("[data-station]");
+  if (control) return interact(control.dataset.station,render);
   const composerMode = event.target.closest("[data-composer-mode]");
   const action = event.target.closest("[data-action]");
   const artifact = event.target.closest("[data-open-artifact]");
@@ -871,6 +877,7 @@ document.addEventListener("click", async (event) => {
         return;
       }
       state.view = nav.dataset.nav;
+      if (state.view==="applications") return interact("refresh",render);
       render();
       return;
     }

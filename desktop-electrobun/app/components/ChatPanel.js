@@ -204,7 +204,7 @@ function renderComposer(state, mode, provider, model, useContext, draft) {
           <div class="mode-chip-row">${renderModeChips(mode)}</div>
           <div class="composer-meta-row">
             <label class="model-route-field">
-              <span>Model</span>
+              <span>${state.evaluation ? 'Inference off · route' : 'Model'}</span>
               <select name="modelRoute" class="model-route-select" style="--route-width: ${routeWidth}px" data-composer-control="modelRoute" aria-label="Model">
                 ${renderComposerRouteOptions(state, route.provider, route.model)}
               </select>

@@ -88,5 +88,113 @@
     "revision": "1.1",
     "execution": "requires separate evidence",
     "acceptance": "Capture the prior executable, settings, context and receipt digests. Reject a damaged candidate before activation. Restore an independent copy and observe a new task on the previous build."
+  },
+  {
+    "id": "microforge-host-manifest",
+    "entry": "skills/microforge-host-manifest/SKILL.md",
+    "scope": "Validate the closed application manifest",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Only the original returns the frozen descriptor"
+  },
+  {
+    "id": "microforge-host-acquisition",
+    "entry": "skills/microforge-host-acquisition/SKILL.md",
+    "scope": "Acquire approved GitHub supply",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Bundle, commit and digest match independently"
+  },
+  {
+    "id": "microforge-host-integrity",
+    "entry": "skills/microforge-host-integrity/SKILL.md",
+    "scope": "Check both runtime copies",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Version, lock, content and dependency manifest agree"
+  },
+  {
+    "id": "microforge-host-install",
+    "entry": "skills/microforge-host-install/SKILL.md",
+    "scope": "Install an application offline",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "All approved assets validate before slot selection"
+  },
+  {
+    "id": "microforge-host-ownership",
+    "entry": "skills/microforge-host-ownership/SKILL.md",
+    "scope": "Operate an owned service",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Conflict preserves prior listener and quit releases owned listeners"
+  },
+  {
+    "id": "microforge-host-health",
+    "entry": "skills/microforge-host-health/SKILL.md",
+    "scope": "Verify real application behavior",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Valid evidence returned and damage degrades health"
+  },
+  {
+    "id": "microforge-host-platform",
+    "entry": "skills/microforge-host-platform/SKILL.md",
+    "scope": "Exercise the pinned executive",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Runtime participates with zero inference and correct output"
+  },
+  {
+    "id": "microforge-host-graphs",
+    "entry": "skills/microforge-host-graphs/SKILL.md",
+    "scope": "Qualify procedure graphs",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Negative controls reject before further operations"
+  },
+  {
+    "id": "microforge-host-grants",
+    "entry": "skills/microforge-host-grants/SKILL.md",
+    "scope": "Verify authorization and denial",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Only a fresh grant changes service state"
+  },
+  {
+    "id": "microforge-host-cooperation",
+    "entry": "skills/microforge-host-cooperation/SKILL.md",
+    "scope": "Verify context separation",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Correct associations and no academic content"
+  },
+  {
+    "id": "microforge-host-rebuild",
+    "entry": "skills/microforge-host-rebuild/SKILL.md",
+    "scope": "Recover a verified installation",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "Failure preserves selection and recovery restores app and state"
+  },
+  {
+    "id": "microforge-host-isolation",
+    "entry": "skills/microforge-host-isolation/SKILL.md",
+    "scope": "Regress platform boundaries",
+    "status": "specification",
+    "revision": "1.0",
+    "execution": "requires separate evidence",
+    "acceptance": "File result and shutdown observed, no remote response, leaked marker or unowned effects"
   }
 ]

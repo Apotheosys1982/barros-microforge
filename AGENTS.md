@@ -21,3 +21,6 @@ Use the reviewed export and the external protocol. Keep separate-login, Finder, 
 Pin the tag and verify the named source archive against an independently retained checksum. Compare release and qualified parent inputs before carrying forward evidence. Run node tools/terminal-lifecycle.mjs alongside the operator and Phase I-B tests. Report test doubles, PTY probes and native keyboard trials separately.
 
 For terminal changes, freeze acceptance first. Exercise ten consecutive Finder launches of the same build with fresh keyboard arithmetic, independent file reads, selector and shell PID comparison, navigation, background and restore, resize, interrupt and menu Quit. Inspect listener and child exit before cleanup. Record focus retries and all failures. Reset the series after a failure or implementation change. Confirm the foreground with the operator if automation cannot. Application hosting requires separate authorization.
+
+## Cooperative evaluation · v0.2.0-rc.1
+Read OPERATOR-GUIDE.md and PUBLICATION-BOUNDARIES.md before work. Keep the 10 original procedures and consult the 12 host specifications in skills/catalog.json. Freeze external criteria per revision. Use synthetic profiles only. Exclude local runtime archives, browser state and operational records from Git. Use the closed schema and independently frozen acceptance checks.

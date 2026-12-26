@@ -1,0 +1,13 @@
+{
+  "name": "microforge-workstation",
+  "version": "0.2.0-rc.1",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@barros/cooperative-runtime": "file:vendor/barros-cooperative-runtime-0.1.0-rc.10.tgz",
+    "playwright-core": "1.65.2"
+  }
+}

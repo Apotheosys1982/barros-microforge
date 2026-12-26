@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MicroForge approved application descriptors v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "label",
+    "version",
+    "source",
+    "revision",
+    "packageSHA256",
+    "lockSHA256",
+    "runtime",
+    "platform",
+    "build",
+    "launch",
+    "required",
+    "optional",
+    "origin",
+    "owner",
+    "configuration",
+    "storage",
+    "health",
+    "inference",
+    "recovery",
+    "license",
+    "assets"
+  ],
+  "properties": {
+    "schema": {},
+    "id": {},
+    "label": {},
+    "version": {},
+    "source": {},
+    "revision": {},
+    "packageSHA256": {},
+    "lockSHA256": {},
+    "runtime": {},
+    "platform": {},
+    "build": {},
+    "launch": {},
+    "required": {},
+    "optional": {},
+    "origin": {},
+    "owner": {},
+    "configuration": {},
+    "storage": {},
+    "health": {},
+    "inference": {},
+    "recovery": {},
+    "license": {},
+    "assets": {}
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "const": {
+        "schema": 1,
+        "id": "fieldnote",
+        "label": "Fieldnote",
+        "version": "0.2.1-rc.18",
+        "source": "https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.18/Fieldnote.bundle",
+        "revision": "8d4bc6fda2dde92ad3c511e2bd269385ac5621f4",
+        "packageSHA256": "f69d3144c243804efa7f0e53e37c8f885e0fdf76ed9530ab60205221ab152140",
+        "lockSHA256": "d3fd34f943b5f92efccc29fde0eb7b21f06ed38cb2be08afe206687da2aacdc1",
+        "runtime": {
+          "version": "0.1.0-rc.10",
+          "sha256": "80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2"
+        },
+        "platform": "macOS arm64 / Node 26 / npm 11 / Git / Chrome",
+        "build": "fieldnote-v1",
+        "launch": "pinned-static-v1",
+        "required": [
+          "loopback",
+          "isolated-profile"
+        ],
+        "optional": [
+          "local-academic-guide"
+        ],
+        "origin": "http://127.0.0.1:48765",
+        "owner": "microforge",
+        "configuration": "catalog.json",
+        "storage": "fieldnote/profile",
+        "health": "/version.json",
+        "inference": "disabled",
+        "recovery": "rebuild-verified-slot",
+        "license": "Private evaluation only",
+        "assets": {
+          "Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "Notice.txt": "636945f910b20ac2320d31c75b1ee52687900eada63424c22b2158bc9b199312",
+          "app-192.png": "b55948fbf12517cdcc12ec7675c9534e93e5dc609b6941bcf6d6231429aefd85",
+          "app-32.png": "63d4c0281010f2438e729d2d2cfdeb519885d0b1334d3f863d7783a4b8c0ee12",
+          "app-512.png": "ce16e03db6cf8c337227e9b55963e3c31c3551d93f890fb68125e6ca9fcfedef",
+          "app.webmanifest": "95cc2549d3274f6e0494c72bce0d37843f13ae88d47f56d2dfeced65017d53e8",
+          "apple-touch-icon.png": "434ec74663cb91fe4968494a52bc02fbd01c2c8ae3595826269fa701b0ad6c17",
+          "favicon.ico": "4860f9367d398177e39ca193f4f5b33f4814406f91297a23b72486ee03b3cb9e",
+          "hashes-license.txt": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+          "llama-license.txt": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+          "mark.svg": "bd9a3d81917378f88e0f25b0b53efc2bbd7988f65f4241ec93dfdd36fdd5600b",
+          "open.css": "5d7b8c8b1b617ac11dabc542f625fa7b7d209c504a62b1ddd4a6b34215847ffe",
+          "open.html": "46aa0c1a2febd144cbb8e1ae0812a81ed9e9ff04221723b0e6537f26251d6a87",
+          "open.js": "ab621cac305dca38ca942ef88774c8781d661baeefb5d31645112ccbc28a127a",
+          "sans-license.txt": "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af",
+          "sans.woff2": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+          "serif-license.txt": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1",
+          "serif.woff2": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2",
+          "share-v1.png": "a47b9cdbf92df0dd5ce03f154abf554f3b558245e197a7dc56ddbf3a117e6a54",
+          "version.json": "c92d2cf992bb08aa3613ed1fe98576fafafba6f452cae967acda3ef7be45d1f1",
+          "wllama-license.txt": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+        }
+      }
+    },
+    {
+      "const": {
+        "schema": 1,
+        "id": "sample",
+        "label": "Synthetic fixture",
+        "version": "1.0.0",
+        "source": "bundled:fixture.html",
+        "revision": "afd834a637180e81878ad64a0f72d1f95a1ea42cb2a815f81aa173cf82f40e23",
+        "packageSHA256": "afd834a637180e81878ad64a0f72d1f95a1ea42cb2a815f81aa173cf82f40e23",
+        "lockSHA256": null,
+        "runtime": null,
+        "platform": "macOS arm64 / Node 26 / npm 11 / Git / Chrome",
+        "build": "fixture-v1",
+        "launch": "pinned-static-v1",
+        "required": [
+          "loopback",
+          "isolated-profile"
+        ],
+        "optional": [],
+        "origin": "http://127.0.0.1:48766",
+        "owner": "microforge",
+        "configuration": "catalog.json",
+        "storage": "sample/profile",
+        "health": "/version.json",
+        "inference": "disabled",
+        "recovery": "rebuild-verified-slot",
+        "license": "Private evaluation only",
+        "assets": {
+          "open.html": "afd834a637180e81878ad64a0f72d1f95a1ea42cb2a815f81aa173cf82f40e23"
+        }
+      }
+    }
+  ]
+}

@@ -29,7 +29,8 @@ const encodedBridge = encodeURIComponent(bridgeUrl);
 const appBundleRoot = path.join(projectRoot, "desktop-electrobun", "build", "dev-macos-arm64", "MicroForge-dev.app");
 const appHtmlPath = Bun.env.MICROFORGE_APP_HTML || path.join(appBundleRoot, "Contents", "Resources", "app", "views", "main", "index.html");
 const guiRoot = path.dirname(appHtmlPath);
-const appUrl = `${bridgeUrl}/app/index.html?bridge=${encodedBridge}`;
+const stationKey = preview ? crypto.randomUUID() : "";
+const appUrl = `${bridgeUrl}/app/index.html?bridge=${encodedBridge}` + (stationKey ? "#" + stationKey : "");
 const runtimeDir = path.join(Bun.env.HOME || projectRoot, "Library", "Application Support", "MicroForge", "runtime");
 const launcherLog = path.join(runtimeDir, "microforge-launcher.log");
 const pidFile = path.join(runtimeDir, "microforge-bridge.pid");
@@ -155,7 +156,7 @@ async function ensureBridgeReady() {
       stderr: "pipe",
       env: {
         ...(preview ? {
-          HOME:process.env.HOME, TMPDIR:process.env.TMPDIR, USER:"evaluation", LANG:"en_US.UTF-8",
+          MF_STATION:stationKey, HOME:process.env.HOME, TMPDIR:process.env.TMPDIR, USER:"evaluation", LANG:"en_US.UTF-8",
           PATH:"/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
           MICROFORGE_MODEL_FREE:"1", MICROFORGE_DISABLE_DOCUMENTS_SECRET_DISCOVERY:"1",
           MICROFORGE_DISABLE_EXTERNAL_CONTEXT_FILE_CHECKS:"1",

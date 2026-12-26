@@ -1756,3 +1756,22 @@ textarea {
     max-width: 58vw;
   }
 }
+
+.station {max-width:900px;margin:0 auto;padding:20px;overflow:auto;max-height:100%;color:var(--text);font-size:14px}
+.station article {background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px;margin-bottom:14px}
+.station small {letter-spacing:.07em;color:var(--cyan)}
+.station button {padding:9px 15px;background:var(--panel-3);color:var(--text);border:1px solid var(--line);border-radius:7px;margin:6px 7px 0 0;cursor:pointer}
+.station button.chosen,.station button:hover {border-color:var(--green);color:var(--green)}
+.station p {color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.station p[role=status] {color:var(--amber)}
+.station h3 {color:var(--green);margin:8px 0}
+.station-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;line-height:1.7}
+.station details {border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+.station pre {font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+
+.pilot-mode {color:var(--cyan);font-size:13px;font-weight:600}
+.station h2 {font-size:28px;letter-spacing:-.04em;margin:10px 0 12px}
+.station button:focus-visible {outline:2px solid var(--cyan)}
+.station nav {display:flex;flex-wrap:wrap}
+.station article {padding:18px 21px}
+.station [role=status]:empty {margin:8px 0}

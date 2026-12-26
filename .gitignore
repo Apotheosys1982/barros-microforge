@@ -59,3 +59,6 @@ temp/
 reports/
 application-layer/social-content/state/*
 !application-layer/social-content/state/publication-ledger.v1.json
+
+# Independently licensed package acquired only by authorized operators
+/platform/vendor/

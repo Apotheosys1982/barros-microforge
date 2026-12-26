@@ -1,6 +1,6 @@
 {
   "name": "microforge-electrobun",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "private": true,
   "type": "module",
   "description": "Local Electrobun operator shell for the existing MicroForge core.",

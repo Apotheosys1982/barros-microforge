@@ -5,7 +5,7 @@ import fssync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_BRIDGE_PORT, BRIDGE_HOST, assertLocalRequest, jsonHeaders, safeJson } from "./bridge-security.js";
+import { DEFAULT_BRIDGE_PORT, BRIDGE_HOST, assertLocalRequest, readJsonBody, jsonHeaders, safeJson } from "./bridge-security.js";
 import { bridgeRouteManifest, routeBridgeRequest, sendJson } from "./bridge-routes.js";
 import { PROJECT_ROOT, REPORT_FILES } from "./router.js";
 import { createTerminalWebSocketServer } from "./terminal/terminalWebSocket.js";
@@ -60,12 +60,42 @@ async function writeMarkdown(filePath, lines) {
   return filePath;
 }
 
+const stationKey = process.env.MF_STATION;
+delete process.env.MF_STATION;
+let station;
+async function workstation(request,response,origin) {
+  if (request.method !== "POST" || origin !== "http://"+request.headers.host ||
+      process.env.MICROFORGE_MODEL_FREE !== "1" || !stationKey ||
+      request.headers["x-mf-station"] !== stationKey || request.headers["content-type"] !== "application/json") {
+    return sendJson(response,403,{error:"Native evaluation session required."},origin);
+  }
+  try {
+    const data=await readJsonBody(request);
+    const {type,id,action,proposal}=data;
+    const keys=Object.keys(data).sort().join(",");
+    if (JSON.stringify(data).length>2048 || !(
+        (type==="inspect" && keys==="id,type") ||
+        (type==="propose" && keys==="action,id,type") ||
+        (["reject","approve"].includes(type) && keys==="proposal,type")
+    )) throw Error("Invalid request");
+    station ??= import("../platform/host.js").then(({Host})=>new Host());
+    const host=await station;
+    const reply=type==="inspect"?await host.inspect(id):type==="propose"?
+        await host.propose(id,action):await host.decide(proposal,type);
+    response.writeHead(200,{...jsonHeaders(origin),"Cache-Control":"no-store"});
+    response.end(JSON.stringify(reply));
+  } catch {
+    sendJson(response,409,{error:"Request refused or operation failed. Check the separate runtime, verified supply, port and receipts."},origin);
+  }
+}
+
 function createBridgeServer() {
   const terminalWs = createTerminalWebSocketServer();
   const server = http.createServer(async (request, response) => {
     const origin = request.headers.origin || null;
     try {
       assertLocalRequest(request);
+      if (request.url==="/api/workstation") return await workstation(request,response,origin);
       if (request.method === "OPTIONS") {
         response.writeHead(204, jsonHeaders(origin));
         response.end();
@@ -362,11 +392,12 @@ async function main() {
   }
   const started = await startBridgeServer({ port: args.port });
   let stopping = false;
-  const shutdown = () => {
+  const shutdown = async () => {
     if (stopping) return;
     stopping = true;
     terminalSessionManager.cleanupAll("bridge_process_exit");
-    started.server.close(() => process.exit(0));
+    if (station) await station.then(host=>host.close()).catch(()=>{process.exitCode=1});
+    started.server.close(() => process.exit(process.exitCode||0));
     setTimeout(() => process.exit(0), 750).unref();
   };
   // Native launchers can exit without delivering a JS shutdown event.
