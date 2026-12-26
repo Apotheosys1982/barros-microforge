@@ -1,5 +1,23 @@
 # Verification record
 
+## v0.2.0-rc.1 · Single-operator cooperative evaluation
+
+[Runtime checkpoint](https://github.com/Apotheosys1982/barros-microforge/commit/d28596d9d5d7d09b3a8daf52912bc4fc6c686f64) · [Release receipts](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.2.0-rc.1)
+
+The release documentation and captures follow the behavioral checkpoint. The release asset BLACKBOX.json binds the publication revision and qualification revision. Input and effect checks ran outside the application on one 8 GB Apple silicon workstation.
+
+| Trial | Observed evidence |
+|---|---|
+| CLI and terminal | 11 assertions, three PTY smoke runs and an unknown-command rejection. Native keyboard input produced 68170 × 13 = 886210 on disk. Resize, interrupt and reattachment succeeded. |
+| Chat and workers | Synthetic mock chat receipt and SurfaceSpec output. Context and receipt remained after two restarts. |
+| Runtime | 35 installed files matched the tagged source and package. 43 upstream tests passed. Inspection ran six operations in five waves. A proposal added one wave. |
+| Hosting | Five browser scenarios with zero model calls, attributed source records and a missing course. Eleven upstream scripts passed with one remote lookup explicitly skipped. History survived restart and a controlled failure followed by recovery. |
+| Authorization | Rejected stop retained the listener. Altered, replayed, expired, stale and revoked requests failed. Cross-origin probes were denied. The second synthetic service stayed healthy through a damaged Fieldnote asset. |
+| Native lifecycle | Menu Quit without an app, with the service, and with the dedicated browser. External observer confirmed listener closure and zero tracked survivors in all three. |
+| Immediate restart | Five extra replacements passed. The earlier pooled connection failure did not recur. |
+
+An initial test harness read an unused preexisting state file before installing its own fixture. The read failed in the clean environment and was removed. The independent denial checks then ran. Two inspection calls used a stale window binding. The fresh live window accepted keyboard input. A nested launch reached the registry, which does not establish the cause of a previous timeout. Process diagnostics were unavailable under the test sandbox. No independent-account, Intel, live-model, enterprise, signing or notarization qualification. Previous smoke timeout cause remains unknown.
+
 ## v0.1.0-rc.3 · Native terminal evaluation
 
 [Qualified revision](https://github.com/Apotheosys1982/barros-microforge/commit/0c002f2c4f53762d7138aa3297d98b00194677d2) · [Release and SHA-256 assets](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3)

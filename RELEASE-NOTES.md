@@ -1,21 +1,20 @@
-# What’s new in MicroForge v0.1.0-rc.3
+# What’s new in BARROS MicroForge v0.2.0-rc.1
 
-- **Terminal starts independently of screen updates.** Selecting it initiates the connection even when the WebView delays painting.
-- **Connected means a running shell has been acknowledged.** Input stays disabled while the session is starting or attaching.
-- **Returning to Terminal restores the selected shell and output.** Reconnection checks the existing sessions before creating another shell.
+MicroForge now hosts a local application from its native operator console. The Applications panel shows the selected version, a time-stamped health observation, the executive’s plan and the host’s decision receipt.
+
+- Review and approve an installation, launch, restart or recovery. Reject a stop and verify that the service stays available.
+- Inspect real CognitionForge dependency waves without enabling a model.
+- Open Fieldnote in a dedicated external Chrome profile. Local records remain available. The host hides model setup and identifies disabled online lookup.
+- Keep the original CLI, embedded terminal, worker surfaces, context and receipts.
 
 ## Try it
 
-Follow the [model-free evaluation guide](https://github.com/Apotheosys1982/barros-microforge/blob/v0.1.0-rc.3/RESTORATION.md). Open Terminal in the Finder preview. Calculate a new value, save it in a fresh file and check it independently. Switch to Current chat and back, then minimize and restore. Compare the selected process ID and use the application menu to quit.
+Read [the operator guide](https://github.com/Apotheosys1982/barros-microforge/blob/v0.2.0-rc.1/OPERATOR-GUIDE.md). The public source contains MicroForge, its original adapters and a synthetic fixture. The integrated workstation requires [separately authorized components](https://github.com/Apotheosys1982/barros-microforge/blob/v0.2.0-rc.1/PUBLICATION-BOUNDARIES.md). It is not a bundled installer.
 
-## Evidence and limits
+## Technical notes and limits
 
-The [qualified parent](https://github.com/Apotheosys1982/barros-microforge/commit/0c002f2c4f53762d7138aa3297d98b00194677d2) completed ten consecutive Finder cycles with correct disk results and clean shutdown. The release adds documentation, badges and integrity metadata. See [BLACKBOX](https://github.com/Apotheosys1982/barros-microforge/blob/v0.1.0-rc.3/BLACKBOX.md) for the separate native, protocol and controller checks.
+An Apple silicon Mac ran the model-free evaluation. Native menu Quit closed the workstation in three conditions, including an open dedicated browser. The earlier nested Documents timeout did not recur on the release trial. Use a short path. Native dependencies came from verified caches. Process inspection was restricted in isolated tests. Academic task delegation, independent-account and Intel portability, live inference and organizational deployment are unqualified.
 
-This is an unsigned source evaluation for a trusted single operator on Apple silicon. The terminal inherits the operator’s OS authority. Focus and capture retries were needed during testing. An earlier smoke timeout remains unexplained. Independent macOS login, Intel, live inference and enterprise deployment remain unqualified.
+Download the named source archive, SOURCE-INVENTORY.json, BLACKBOX.json and SHA256SUMS from [the release](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.2.0-rc.1). Follow [recovery instructions](https://github.com/Apotheosys1982/barros-microforge/blob/v0.2.0-rc.1/RECOVERY.md) to verify them.
 
-## Downloads and verification
-
-Use MicroForge-v0.1.0-rc.3-source.tar.gz, SOURCE-INVENTORY.json, BLACKBOX.json and SHA256SUMS. Run `shasum -a 256 -c SHA256SUMS` in the download directory. Follow the [recovery procedure](https://github.com/Apotheosys1982/barros-microforge/blob/v0.1.0-rc.3/RECOVERY.md) to verify extracted files. No dependency cache or model weights are bundled.
-
-BARROS · John P. Barros III · [Evaluation license](https://github.com/Apotheosys1982/barros-microforge/blob/v0.1.0-rc.3/LICENSE) · [Third-party notices](https://github.com/Apotheosys1982/barros-microforge/blob/v0.1.0-rc.3/NOTICE.md)
+BARROS · Engineering direction by John P. Barros III, with implementation assistance from Codex. Existing licenses and third-party notices apply.

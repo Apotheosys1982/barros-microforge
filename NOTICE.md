@@ -1,5 +1,7 @@
 # Attribution
 
+The native workstation and separately hosted Fieldnote captures document actual synthetic trials. They do not convey reuse rights to Fieldnote or CognitionForge. Their packages are obtained independently under [separate terms](PUBLICATION-BOUNDARIES.md). Playwright Core 1.65.2 uses Apache 2.0. Preserve all upstream notices, font licenses and runtime terms with authorized installations.
+
 MicroForge is a BARROS project directed by John P. Barros III with implementation assistance from Codex. See [evaluation terms](LICENSE).
 
 - Vendored terminal assets retain the [xterm.js](licenses/xterm.txt) and [fit add-on](licenses/addon-fit.txt) notices.

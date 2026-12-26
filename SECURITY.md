@@ -1,5 +1,11 @@
 # Security and operator responsibilities
 
+## Hosted application boundary
+
+Applications requires the native evaluation session. Review the exact release and effect before every approval. The browser uses an isolated profile, fixed-origin allowlist, worker blocking and a restrictive content policy. The operator’s private shell and the application are separate capabilities. No platform procedure dispatches arbitrary commands. Read [the authorization contract](CAPABILITY-AUTHORIZATION.md).
+
+Local files, browser storage and receipts rely on OS account protection. Other processes with the same user authority are outside this boundary. A local service URL is not an authentication system. No production data, unattended operation, network sharing or delegated privileges. Do not interpret application-level traffic observations as a system-wide network audit.
+
 Evaluate only in a disposable single-user macOS profile. The terminal has the logged-in user's operating-system authority. A starting directory check is not a filesystem sandbox. Keep secrets, unrelated repositories and customer data outside the evaluation account. Do not forward the bridge, its development web server or terminal connection through a proxy, shared network or tunnel.
 
 Keep MICROFORGE_MODEL_FREE=1 for qualification and restrict network access separately. This flag governs router behavior. It cannot restrict arbitrary shell commands or all historical tools. Optional provider profiles and cloud adapters need separate authorization. Use synthetic inputs only. Never paste credentials into a prompt, issue or receipt.

@@ -1,41 +1,44 @@
-# Recover the source preview
+# Recover v0.2.0-rc.1
 
-1. Retrieve the [tagged release](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3). Save the source archive, receipt and checksums together. Compare the tag with a separately trusted commit reference.
-2. From the download folder run `shasum -a 256 -c SHA256SUMS` against the named release assets. Extract into an empty protected folder. Preserve an existing working tree unchanged.
-3. Follow the [model-free CLI checks](README.md#try-one-workflow). For the native path see [RESTORATION.md](RESTORATION.md). Review the pinned desktop lock and Electrobun installation requirements before any download. Use a clean dependency cache to repeat the installation test. The release includes no dependency or model binaries.
-4. Verify both the process exit and structured result. Confirm the listener closes after a native shutdown. Keep the earlier checkout available until a fresh trial succeeds.
+Use a fresh short private directory on macOS arm64. The measured environment used Node 26 and npm 11 in /opt/homebrew/bin, Bun 1.3.14, Git, Python 3, zsh and installed Google Chrome. No installer or background service is required.
 
-The public release contains source, synthetic starting state and documentation. It excludes installed applications, private Git history, secrets, operational records, local dependency archives and model weights. Restoring this tag reconstructs the public source. It does not restore personal accounts, old workspaces or production data.
+## Verify the public source
 
-## Check the named release assets
-
-Download the four named files from the release into an empty folder. Use the attached MicroForge archive for this checksum list. GitHub also generates its own archives with different bytes. Obtain a trusted digest of SHA256SUMS separately. Inspect the archive before extracting it.
+Download all four [release assets](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.2.0-rc.1) into an empty directory. Compare the published commit against the annotated tag and retain the checksums independently.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS
-tar -tzf MicroForge-v0.1.0-rc.3-source.tar.gz
+tar xzf MicroForge-v0.2.0-rc.1-source.tar.gz
+cd MicroForge-v0.2.0-rc.1
+export MICROFORGE_MODEL_FREE=1 MICROFORGE_STRICT_PORT=1
+npm ci --ignore-scripts --no-audit --no-fund
+node tools/verify-source.mjs
+node src/index.js app-layer:validate
+node tools/operator-contracts.mjs
+node tools/phase-ib.mjs
+node tools/terminal-lifecycle.mjs
+node src/index.js terminal:smoke
 ~~~
 
-After reviewing the paths, use a fresh destination. Run this before installing dependencies.
+The console checks work independently. Verify structured results as well as exit codes. Use the file map in SOURCE-INVENTORY.json to check individual source hashes.
+
+## Authorized integrated build
+
+Only proceed with [separate component permission](PUBLICATION-BOUNDARIES.md). Restore trusted matching desktop dependencies or review the frozen Bun install below. Electrobun may acquire additional native tooling on a cold build. The evaluated build used verified native caches.
 
 ~~~sh
-mkdir recovered && tar -xzf MicroForge-v0.1.0-rc.3-source.tar.gz -C recovered
-python3 - <<'PY'
-from pathlib import Path
-import hashlib, json
-root = Path('recovered/MicroForge-v0.1.0-rc.3')
-inventory = json.loads(Path('SOURCE-INVENTORY.json').read_text())
-receipt = json.loads(Path('BLACKBOX.json').read_text())
-actual = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
-          for p in root.rglob('*') if p.is_file()}
-if actual != inventory['files'] or receipt['commit'] != inventory['commit']:
-    raise SystemExit('Source verification failed')
-print(inventory['commit'], len(actual), 'verified files')
-PY
+(cd desktop-electrobun && bun install --frozen-lockfile --ignore-scripts)
+node platform/acquire.mjs --authorized
+npm ci --prefix platform --ignore-scripts --no-audit --no-fund
+node platform/provision.mjs
+node tools/verify-source.mjs --desktop
+node tools/prepare-preview.mjs
 ~~~
 
-Compare the printed revision with the peeled rc.3 tag. The qualified parent is 0c002f2c4f53762d7138aa3297d98b00194677d2. The tagged release records its own documentation and manifest changes. The two dependency locks are unchanged.
+Acquisition verifies the upstream runtime archive against SHA-256 80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2. Provisioning downloads the approved Fieldnote bundle, checks it and primes the npm cache. Keep the resulting app in its build directory. Use [the operator guide](OPERATOR-GUIDE.md). The dev preview is unsigned and unnotarized. Follow normal macOS policy.
 
-## Candidate reversal
+## Recovery scope
 
-The [prior evaluation release](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.2) remains available. Use separate empty directories for each version. Compare both locks, source inventory and executable tree digests independently. Stop owned listeners before switching. Snapshot synthetic settings, receipts and context separately from the executable. Reject a failed candidate and restore all three groups from the validated snapshot. Check file bytes, execute fresh work and inspect the listener before cleanup. Never apply a test restore over a working installation.
+After Quit, verify listener closure independently. Preserve runtime/hosting privately as a unit, including supply, profile, slots, state and receipts. Retain the trusted dependency trees, platform/vendor and the source inventory separately. For an offline rebuild, restore verified matching inputs in a clean export and skip network acquisition. Recheck startup, saved state and health. If a stale owner marker remains, verify process, listener and profile ownership independently before clearing it. Never overwrite a working installation.
+
+[rc.3](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3) remains independently retrievable. Restoring source alone cannot recover private state. Keep compatible state snapshots and software versions together. Cross-account operation, enterprise rollback and complete cold-machine recovery remain unqualified.

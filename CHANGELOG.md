@@ -1,5 +1,13 @@
 # Changelog
 
+## What’s new in BARROS MicroForge v0.2.0-rc.1
+
+- Added the native application registry, controlled installation, external Chrome profile and recovery.
+- Connected CognitionForge rc.10 to observation and proposal graphs. Kept side effects under host approval.
+- Qualified independent Fieldnote rc.18 hosting and preserved domain decisions in Fieldnote.
+- Labeled inactive inference routes and sampled health. Hid unavailable model actions in the hosted session.
+- Separated MicroForge release assets from proprietary dependency acquisition. [Release details](RELEASE-NOTES.md).
+
 ## v0.1.0-rc.3 · Native terminal evaluation
 
 - Start the connection when Terminal is selected, even when the window delays animation frames.

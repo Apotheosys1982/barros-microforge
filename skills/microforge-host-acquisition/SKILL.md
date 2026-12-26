@@ -8,7 +8,7 @@ description: Acquire approved GitHub supply
 Explicit operator provisioning and license authority.
 
 ## Procedure
-Run node platform/provision.mjs, compare downloaded bytes to the release checksum, tag and commit.
+Follow RECOVERY.md. Verify both sets of permissions, acquire with node platform/acquire.mjs --authorized, check the runtime digest, install the locked platform dependencies and run node platform/provision.mjs. Compare bundle, tag, commit and application hash.
 
 ## Acceptance evidence
 Bundle, commit and digest match independently. Preserve source revision, inputs, checksums and observed outcomes separately from the candidate.

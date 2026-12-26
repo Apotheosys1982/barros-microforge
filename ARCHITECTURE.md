@@ -1,4 +1,24 @@
-# Console architecture
+# Cooperative workstation architecture
+
+~~~mermaid
+flowchart TD
+  U[Native operator] --> A[Applications]
+  A --> B[MicroForge bridge]
+  B --> C[CognitionForge runtime]
+  C --> P[Read result or proposal]
+  P --> A
+  A -->|Approve or reject| H[Host authorization]
+  H -->|Approved action| L[Owned loopback service]
+  L --> D[Dedicated Chrome profile]
+  D --> F[Fieldnote academic coordinator]
+  H --> R[Host receipts]
+~~~
+
+The platform observes one verified installation at a time. Procedure results and grants use different interfaces. A closed manifest selects vetted adapters. A per-launch session protects the native application-management endpoint. The service runs inside the bridge. Fieldnote remains a separate application with an independent origin, profile, executive and evidence. No remote supervisor or model is necessary.
+
+[Platform contract](PLATFORM-EXECUTIVE-CONTRACT.md) · [Hosting contract](APPLICATION-HOSTING-CONTRACT.md) · [Authorization](CAPABILITY-AUTHORIZATION.md)
+
+## Original console
 
 ~~~mermaid
 flowchart LR

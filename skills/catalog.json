@@ -103,9 +103,9 @@
     "entry": "skills/microforge-host-acquisition/SKILL.md",
     "scope": "Acquire approved GitHub supply",
     "status": "specification",
-    "revision": "1.0",
+    "revision": "1.1",
     "execution": "requires separate evidence",
-    "acceptance": "Bundle, commit and digest match independently"
+    "acceptance": "Separate permissions, two independent acquisitions and matching runtime, bundle, lock and generated application digests."
   },
   {
     "id": "microforge-host-integrity",

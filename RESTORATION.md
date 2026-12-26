@@ -1,5 +1,7 @@
 # MicroForge · Evaluation and native recovery
 
+For v0.2.0-rc.1 start with [the release recovery guide](RECOVERY.md). The following historical procedures concern the original console. The current catalog retains ten original specifications and adds twelve hosting specifications.
+
 Use a protected disposable profile on macOS arm64. This source retains selected historical notes. Those reports predate this candidate. No installer, service migration, app replacement or publication is requested.
 
 ## Independent start

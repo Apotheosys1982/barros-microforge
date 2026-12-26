@@ -1,59 +1,31 @@
-# MicroForge
+# BARROS MicroForge
 
-<a href="https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3"><img src="docs/badges/release.svg" alt="Evaluation rc.3"></a> <a href="BLACKBOX.md"><img src="docs/badges/terminal.svg" alt="10 of 10 Finder trials passed on one Mac"></a>
+[![Evaluation 0.2.0 rc.1](docs/badges/release.svg)](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.2.0-rc.1) [![Model-free workstation](docs/badges/hosting.svg)](BLACKBOX.md) [![Architecture](docs/badges/design.svg)](ARCHITECTURE.md) [![Recovery](docs/badges/restore.svg)](RECOVERY.md)
 
-**A local AI operator console for macOS** · Built by BARROS under the engineering direction of John P. Barros III.
+**A native macOS workstation for running a local application under operator control.** MicroForge brings an embedded terminal, worker requests, context and receipts together with an application manager. CognitionForge plans bounded operations. The operator approves each change. MicroForge checks the effect and records the outcome.
 
-<a href="RESTORATION.md"><img src="docs/badges/start.svg" alt="Start here"></a> <a href="ARCHITECTURE.md"><img src="docs/badges/design.svg" alt="Read architecture"></a> <a href="BLACKBOX.md"><img src="docs/badges/receipt.svg" alt="Inspect BLACKBOX"></a> <a href="RECOVERY.md"><img src="docs/badges/restore.svg" alt="Verify recovery"></a>
+[What’s new](RELEASE-NOTES.md) · [Operator guide](OPERATOR-GUIDE.md) · [Installation](RECOVERY.md) · [Evidence](BLACKBOX.md) · [Security](SECURITY.md) · [Agent guide](AGENTS.md)
 
-[**Evaluation release · v0.1.0-rc.3**](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.1.0-rc.3) · [Visual briefing](https://microforge-video-briefing.netlify.app/) · [Changes](CHANGELOG.md) · [Operator boundaries](SECURITY.md) · [Agent guide](AGENTS.md)
+![Native MicroForge Applications workspace showing a verified Fieldnote start, health observation and actual CognitionForge procedure waves](docs/native.png)
 
-MicroForge brings a real shell, structured worker requests and execution receipts into one desktop workspace. An operator can run a command, inspect its output, check a generated artifact and revisit the evidence after restarting the bridge. The CLI also works independently of the desktop.
+## From console to cooperative workstation
 
-![MicroForge console with Current chat, SurfaceSpec, Learning Lab, Snippet Forge, Terminal, Context Cache and Receipts](docs/console.png)
+Select **Applications** to inspect the installed release, service health and permitted actions. Propose **Start** and inspect the target before approving. Select **Stop → Reject** and check that the application remains healthy. Expand the trace to see the procedure graph. Health updates after actions and on request.
 
-*Operator interface captured in Chrome against the local bridge with synthetic state. The model selector displays configuration. No model was loaded for this capture.*
+**Distribution boundary** — This evaluation release contains MicroForge source, integration adapters and a synthetic fixture. It excludes the proprietary CognitionForge and Fieldnote packages. The integrated workflow below requires [separate authorization and verified acquisition](PUBLICATION-BOUNDARIES.md). The original console and CLI remain available independently. Read the [evaluation license](LICENSE).
 
-## Native terminal · v0.1.0-rc.3
+## A real hosted session
 
-Select **Terminal** to start the connection. The panel waits for a running shell before it accepts input or shows **connected**. Switch to **Current chat** and back to check the selected process and previous output. If a previous shell is unavailable, choose **New** to start another.
+**Open** launches Fieldnote in a dedicated external Chrome profile. In this synthetic example, Fieldnote arranges courses under a credit limit and identifies its evidence. Its own executive handles academic work. MicroForge cannot dispatch academic tasks on the operator’s behalf.
 
-Ten consecutive Finder trials on one Apple silicon Mac produced the expected files and exited cleanly. Some trials required window reactivation to confirm focus. The Git tag identifies this release. Package versions remain at 0.1.0.
+![Hosted Fieldnote answering a fictional course-planning question with citations and a local-only disclosure](docs/hosted.png)
 
-[What changed](RELEASE-NOTES.md) · [Native evaluation](RESTORATION.md#finder-evaluation-on-an-independent-macos-login) · [Verification and limits](BLACKBOX.md)
+This build runs without live inference or online academic retrieval. The terminal retains the trusted operator’s OS authority. Use synthetic data on an isolated Apple silicon Mac. Independent-account installation, Intel support, enterprise isolation and live inference remain unqualified.
 
-## Try one workflow
+## Engineering references
 
-With an Apple Silicon Mac, Node.js 20 or newer, npm, Git, Python 3 and zsh, start in a fresh disposable account. Review the [evaluation terms](LICENSE) and [security guidance](SECURITY.md) first.
+- [Hosting contract](APPLICATION-HOSTING-CONTRACT.md) · [Platform executive](PLATFORM-EXECUTIVE-CONTRACT.md) · [Authorization](CAPABILITY-AUTHORIZATION.md)
+- [Changelog](CHANGELOG.md) · [Recovery history](RESTORATION.md) · [22 engineering skill specifications](skills/catalog.json)
+- [Original console briefing](https://microforge-video-briefing.netlify.app/) · [Notices](NOTICE.md)
 
-~~~sh
-# Start in the reviewed source export for this candidate.
-export MICROFORGE_MODEL_FREE=1 MICROFORGE_STRICT_PORT=1
-npm ci --ignore-scripts --no-audit --no-fund
-node tools/verify-source.mjs
-node src/index.js app-layer:validate
-node tools/operator-contracts.mjs
-node tools/phase-ib.mjs
-node tools/terminal-lifecycle.mjs
-node src/index.js terminal:smoke
-~~~
-
-The terminal check starts a local PTY, calculates a fresh value and checks the resulting file. Look for `smoke.proof`, the helper results and the process exit code. A helper that is required but fails must fail the run. This path needs no model weights or cloud account.
-
-## What you can inspect
-
-| Area | Implementation | What to look for |
-|---|---|---|
-| Native console | [Electrobun entry](desktop-electrobun/src/main.ts) · [Browser interface](desktop-electrobun/app) | Startup, bridge ownership and lifecycle |
-| Execution | [Terminal](src/terminal) · [Bridge](src/bridge-server.js) | PTY, WebSocket attachment and cleanup |
-| Worker routing | [Router](src/router.js) · [Providers](src/providers) | Deterministic, mock and optional model paths |
-| Governance | [Registry](application-layer/registry) · [Checks](tools/operator-contracts.mjs) | Required capabilities, validation and refusal |
-| Continuity | [Context](src/context) · [Skills](skills/catalog.json) | Project-scoped lookup, receipt handling and ten maintenance procedures |
-
-## Where the restoration stands
-
-This source preview preserves the console and corrects missing dependencies, false success results and a desktop shutdown defect. The public distribution starts with empty publication history and omits historical workstation credential discovery.
-
-The shell runs with the operator’s operating-system permissions. Use a trusted, single-user evaluation environment. Native keyboard input and menu quit were exercised on Apple silicon during development. Separate macOS accounts, Intel, live inference and organizational isolation remain unqualified. The visual briefing describes the project’s history. The [verification record](BLACKBOX.md) describes the tested boundaries.
-
-[Release archive](https://github.com/Apotheosys1982/barros-microforge/releases) · [Report a reproducible problem](https://github.com/Apotheosys1982/barros-microforge/issues/new/choose) · [Third-party notices](NOTICE.md) · [ShieldCN sources](docs/badges/sources.txt)
+Engineering direction by John P. Barros III. Implementation assistance by Codex.
