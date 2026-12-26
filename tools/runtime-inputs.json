@@ -1,13 +1,13 @@
 {
   "AGENTS.md": "fb47afca5f14a5fade553917a3a0d770e7cff26b64d42198364d300bf6175e52",
   "ARCHITECTURE.md": "db464abd61338e3cdc159a4b94716bb1fd2a9bb4c31d0a6246b59a08a6ffd50e",
-  "BLACKBOX.md": "87941e51ccb89d80b61456a3e4fa2d72cacad66259f45bdef2d367d00afa0ed4",
-  "CHANGELOG.md": "18a2b79754abf04b954cc616c8feec7f55fee1eb6fb57bbf8dcc6576bb6cde7a",
+  "BLACKBOX.md": "16ab75444aa1beb3778c88b47927163c10603ec9dbac0289f0d7cd7f3ac296a5",
+  "CHANGELOG.md": "f69bf733e8b805ffabf1d1552c128763e72603c10feeb6d8e7d9b0147fd73356",
   "LICENSE": "876b28e4d381d5a2858f5268c3e0e9e1cbcffa07f464a2727537bd7935d01cc7",
   "NOTICE.md": "df75f8ecd463e3e32161805f5bbca5036c485a5c4da882d9c3346668e35bc094",
-  "README.md": "6ed8e83a311e4d14e2b155cb568a8478f68b9dfa2a883b9ee59cae8af13df087",
+  "README.md": "04c480a7519b7fb39da3e65204cdafba22d8a8ed83662656d4609dd7c585d910",
   "RECOVERY.md": "dad4e35b1fa3df8b8b0dda302b2f61a6f763a2f72b1a48035209b7f6143d6441",
-  "RELEASE-NOTES.md": "9ffd1476244eaba1a9e8ac65d651ee0f560f19f7155f7bb67b01af04d43ea3a8",
+  "RELEASE-NOTES.md": "90f0dccca4218d0d3beb7ec594a9f70ccba11a0d23526482273f72a1de9118f2",
   "RESTORATION.md": "fd10f9285d522a4e9928895936a0372f5a63f5e6c0e411454e382247b4c843cf",
   "SECURITY.md": "1985966420dcd470666f8c94ea6e0c766c2501a8d7e8801315720765491bb442",
   "application-layer/docs/CONTEXT_AND_AUTHORITY_BOUNDARIES.md": "d0410db34d6d7d6c8a10601cd3a4ccb47101b80a25a8e9cd2f5d8729f2f4c8f1",
@@ -71,10 +71,10 @@
   "desktop-electrobun/app/components/SettingsPanel.js": "5aeadfaab4e31d37bb1281fd7e594667e94a6aa53eb153bd418316695795d3b1",
   "desktop-electrobun/app/components/SnippetForgePanel.js": "ff4668d5a257a3e8874484f3095638d5ae96f4234c83cfbdbee0f1fb781bb81f",
   "desktop-electrobun/app/components/SurfaceSpecPanel.js": "20d8f3cfedf4fe6bcdb74d3e436d5236067e92838179a95dbd8d029586178445",
-  "desktop-electrobun/app/components/TerminalPanel.js": "d5c3dc329410b52bce46113a0c364a673d37f153d40f6913b1bc4ec91cff9e98",
+  "desktop-electrobun/app/components/TerminalPanel.js": "901bddad41b35aaedf9d3dd6f317ec772c979c411cd0491a6cdb577b4d62eab6",
   "desktop-electrobun/app/components/shared.js": "2133fb56af3bf37079c2635223f3ba4682a3bba6f4492fbd9008b81f16bbadd2",
   "desktop-electrobun/app/index.html": "065c11c345aa1675345879f331af8ac361e932f1500aaf7a2ae458c94dab9e38",
-  "desktop-electrobun/app/main.js": "efc78832aab2d1d89eba96fa8dfa42d44d53f9322e9aa8321eb082f471e5e642",
+  "desktop-electrobun/app/main.js": "731d4672d70f07d4ab5efb930b7b187e23a92b5d75d4153b88ce1c36d55a4cf4",
   "desktop-electrobun/app/styles.css": "385a968a74c406df970831e2934da9a00ce262754942038a5bc42f3559ed1922",
   "desktop-electrobun/app/vendor/addon-fit.mjs": "2d87e1bddc73be9111de8beee5370c3bb7aac9c94e18e6f245f02ca741ef1769",
   "desktop-electrobun/app/vendor/xterm.css": "854a7c0fb70e8b1a083c16797ab827299fb18744f5ad34f227b48337e33293c6",
@@ -227,5 +227,6 @@
   "templates/surface-spec.marketplace-listing.json": "9236bda62a3a04bb2f847cd332aec40aa0c19a05d28c97e0904876a006cf2fa1",
   "templates/surface-spec.pdf-guide-helper.json": "4ef1bd9391c32bd14ec060e24c70f9fcca0c9e57e37e399223e4a809be586607",
   "tools/phase-ib.mjs": "ee24d90c4d89365342722e15f9abf9baa0577befaec5c860983c16108ed587d7",
-  "tools/prepare-preview.mjs": "223b653033c1c9a2960626c8a586987bb86249c86dcee1113591dcb66e8adb15"
+  "tools/prepare-preview.mjs": "223b653033c1c9a2960626c8a586987bb86249c86dcee1113591dcb66e8adb15",
+  "tools/terminal-lifecycle.mjs": "89d2d0e5777b5301acf95365ed1c0d33dd909faefe4f9cc0f65866effa856ce1"
 }

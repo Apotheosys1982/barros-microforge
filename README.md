@@ -1,5 +1,7 @@
 # MicroForge
 
+Prospective v0.1.0-rc.3 changes are described in [the terminal notes](RELEASE-NOTES.md). Public evaluation remains on rc.2.
+
 **A local AI operator console for macOS** · Built by BARROS under the engineering direction of John P. Barros III.
 
 <a href="RESTORATION.md"><img src="docs/badges/start.svg" alt="Start here"></a> <a href="ARCHITECTURE.md"><img src="docs/badges/design.svg" alt="Read architecture"></a> <a href="BLACKBOX.md"><img src="docs/badges/receipt.svg" alt="Inspect BLACKBOX"></a> <a href="RECOVERY.md"><img src="docs/badges/restore.svg" alt="Verify recovery"></a>

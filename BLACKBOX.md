@@ -1,5 +1,11 @@
 # Verification record
 
+## v0.1.0-rc.3 · Terminal candidate
+
+Issue 4 supersedes the earlier readiness inference for rc.2. One of three GitHub-install launches accepted native input. The other two remained at connecting. A separate diagnostic observed a hidden WebView. The prepublication socket timeout remains unexplained.
+
+Run node tools/terminal-lifecycle.mjs for the isolated controller checks. These use transport and rendering doubles. Also run the existing contracts and real terminal smoke. Require ten consecutive Finder trials at a fixed revision with independent computation readback, correct PID, view and window transitions, interruption, resize and cleanup. Preserve any failed attempts. Require visible operator confirmation if automation cannot establish foreground state. Use the accompanying revision-specific receipt for actual outcomes. Do not count a reachable bridge as a working terminal.
+
 ## Phase I-B · v0.1.0-rc.2
 
 The reviewed runtime ran on an Apple silicon Mac in a disposable directory under the existing login. Two Finder trials created a single PTY each. The native WebView wrote a computed result, retained the shell on remount and responded to interrupt and resize. Both menu quits released the tracked processes and listener. Damaged source failed validation despite a zero outer launcher exit. Require positive readiness and independent disk readback. A launch under Documents stalled during development. The cause remains uncertain. Use an isolated directory with normal access.

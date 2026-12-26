@@ -757,10 +757,8 @@ function render(options = {}) {
     scheduleTranscriptBottom();
   }
   if (isTerminal) {
-    requestAnimationFrame(() => mountTerminalView({
-      bridgeBase: state.bridgeBase,
-      toast: setToast
-    }));
+    // WebKit may suspend painting when the window is obscured.
+    mountTerminalView({ bridgeBase: state.bridgeBase });
   }
   if (shouldFocusComposer && state.view === "chat" && !state.inspectorOpen) {
     requestAnimationFrame(() => {

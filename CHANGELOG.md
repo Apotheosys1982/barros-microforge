@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.0-rc.3 · Prospective
+
+Terminal startup and session restoration no longer wait for animation. Require a confirmed shell before enabling input. Reconcile the server snapshot on reconnect.
+
 ## v0.1.0-rc.2 · Evaluation release
 
 - Added an isolated Finder evaluation build and a model-free settings location.
