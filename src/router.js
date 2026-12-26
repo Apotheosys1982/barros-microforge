@@ -919,6 +919,7 @@ async function writeReceipt({ task, status, providerSelected, attempts, outputPa
     warnings: finalEducationResult.warnings || []
   } : null;
   const receipt = {
+    projectId: task.input?.project_id || "local-micro-worker-router",
     taskId: task.task_id,
     taskType: task.task_type,
     providerSelected,
@@ -1380,6 +1381,7 @@ export async function runTask(rawTask, options = {}) {
 
   return {
     ok: Boolean(effectiveAccepted),
+    projectId: task.input?.project_id || "local-micro-worker-router",
     taskId: task.task_id,
     taskType: task.task_type,
     candidates,

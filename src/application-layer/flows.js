@@ -19,7 +19,7 @@ async function runCommand(command, args, options = {}) {
     });
     return { ok: true, command, args, stdout: result.stdout, stderr: result.stderr };
   } catch (error) {
-    return { ok: false, command, args, stdout: error.stdout || "", stderr: error.stderr || "", error: error.message };
+    return { ok: false, command, args, stdout: error.stdout || "", stderr: error.stderr || "", error: error.message, code: error.code };
   }
 }
 
@@ -70,6 +70,7 @@ export async function runSurfaceSpecToArtifactFlow({ compile = false } = {}) {
     eligibleCompilers: eligibleCompilers.map((compiler) => ({ id: compiler.id, status: compiler.status })),
     webmnemDoctor: {
       ok: doctor.ok,
+      state: doctor.ok ? "observed" : doctor.code === "ENOENT" ? "unavailable" : "failed",
       parsed: doctorJson,
       stderr: doctor.stderr
     },

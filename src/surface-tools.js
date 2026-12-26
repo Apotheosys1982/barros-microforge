@@ -225,6 +225,8 @@ export async function surfaceSample() {
   });
   return {
     ok: Boolean(result.ok && surfaceValidation?.ok),
+    disposition: result.validationStatus === "failed_mock_only" ? "policy-rejected" :
+      (result.ok && surfaceValidation?.ok ? "validated" : "failed"),
     result,
     surfaceValidation,
     receiptPath

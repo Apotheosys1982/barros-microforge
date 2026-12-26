@@ -40,7 +40,7 @@ export async function retrieveContextCardsForTask(task, options = {}) {
         sessionId: task.input?.session_id || null,
         projectId: scope === "all" ? null : (task.input?.project_id || "local-micro-worker-router")
       })
-    : await recentContextCards(Math.max(topK * 3, topK));
+    : await recentContextCards(Math.max(topK * 3, topK), scope === "all" ? null : (task.input?.project_id || "local-micro-worker-router"));
 
   return searched
     .filter((card) => card.safe_for_context !== false)

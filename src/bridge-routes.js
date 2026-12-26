@@ -17,7 +17,7 @@ import { surfaceCompare, surfaceExport, surfaceLatest, surfacePreview } from "./
 import { makeSurfaceSpecTask } from "./contracts/surfaceSpecContract.js";
 import { getOutputContract } from "./contracts/outputContracts.js";
 import { normalizeProviderName } from "./providers/types.js";
-import { readJsonBody, readSafeArtifact, safeJson } from "./bridge-security.js";
+import { readJsonBody, readSafeArtifact, safeJson, resolveProjectFile } from "./bridge-security.js";
 import { getTerminalBridgeToken } from "./terminal/terminalSecurity.js";
 import { terminalSessionManager, TERMINAL_SESSION_LIMIT } from "./terminal/terminalSessionManager.js";
 import { applicationLayerHealth } from "./application-layer/healthResolver.js";
@@ -104,7 +104,22 @@ function baseTask({ taskType, provider, model, fallbackPolicy, input, saveAs, us
   };
 }
 
+const taskTypes = new Set(Object.keys(JSON.parse(
+  await fs.readFile(path.join(PROJECT_ROOT, "config/task-types.json"), "utf8")
+)));
+function reject(message) { throw Object.assign(new Error(message), {statusCode: 403}); }
+function projectId(value) {
+  if (value == null) return "local-micro-worker-router";
+  if (typeof value !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/.test(value)) reject("Invalid project scope");
+  return value;
+}
+function projectScope(body) {
+  if (body.contextScope && !["project", "session"].includes(body.contextScope)) reject("Unsupported bridge context scope");
+  return { project_id: projectId(body.projectId ?? body.project_id), context_scope: body.contextScope || "project" };
+}
+
 async function runChat(body) {
+  projectScope(body);
   const socialResult = await dispatchSocialEngineCommand(body.message, {
     dryRun: body.socialDryRun === true,
     provider: body.socialProvider || undefined
@@ -136,7 +151,7 @@ async function runChat(body) {
     saveAs: "desktop-chat",
     input: {
       message: body.message || "",
-      context_scope: body.contextScope || "project",
+      ...projectScope(body),
       context_top_k: body.contextTopK || 5
     }
   });
@@ -157,7 +172,7 @@ async function runLearning(body) {
       topic: body.topic || instruction,
       language: body.language || null,
       instruction,
-      context_scope: body.contextScope || "project"
+      ...projectScope(body)
     }
   });
   task.constraints = ["Create a compact learning note", "Write a context card when complete"];
@@ -166,6 +181,7 @@ async function runLearning(body) {
 
 async function runSnippet(body) {
   const taskType = body.snippetType || body.taskType || "php-validator";
+  if (!taskTypes.has(taskType)) reject("Unsupported task");
   const instruction = body.instruction || `Create a minimal ${taskType} snippet.`;
   const task = baseTask({
     taskType,
@@ -177,7 +193,7 @@ async function runSnippet(body) {
     input: {
       instruction,
       language: body.language || (taskType.startsWith("php") ? "php" : null),
-      context_scope: body.contextScope || "project"
+      ...projectScope(body)
     }
   });
   task.constraints = ["Respect the output contract", "Do not include secrets"];
@@ -192,13 +208,31 @@ async function runSurface(body) {
     saveAs: "desktop-surface-spec"
   });
   task.input.use_shared_context = bool(body.useContext, false);
-  task.input.context_scope = body.contextScope || "project";
+  Object.assign(task.input, projectScope(body));
   task.preferred_model = body.model || null;
   return runTask(task, { provider: task.preferred_provider, type: "surface-spec" });
 }
 
+async function surfaceInput(file) {
+  if (!file) return file;
+  const absolute = resolveProjectFile(file);
+  if (await fs.realpath(absolute) !== absolute || path.extname(absolute) !== ".json") reject("Expected a local JSON artifact");
+  return absolute;
+}
+
 async function runGenericTask(body) {
-  if (body.task) return runTask(body.task, { provider: body.provider, type: body.task.task_type });
+  if (body.task) {
+    const { task_type: type, input = {} } = body.task;
+    if (!taskTypes.has(type) || !input || typeof input !== "object" || Array.isArray(input)) reject("Unsupported task");
+    if ("shared_context_cards" in input || input.context_scope === "all") reject("Untrusted context override");
+    // Rebuild paths and output contracts on the host. Never execute a caller's raw task object.
+    const requested = projectId(body.projectId ?? input.project_id);
+    if (input.project_id != null && input.project_id !== requested) reject("Conflicting project scope");
+    const task = baseTask({ taskType: type, provider: body.provider || body.task.preferred_provider,
+      input: { ...input, ...projectScope({ projectId: requested, contextScope: input.context_scope }) },
+      useContext: input.use_shared_context !== false, saveAs: "desktop-" + type });
+    return runTask(task, { provider: task.preferred_provider, type: type });
+  }
   if (body.taskType === "surface-spec") return runSurface(body);
   if (body.taskType === "chat") return runChat(body);
   if (body.taskType === "learning-lab") return runLearning(body);
@@ -208,6 +242,7 @@ async function runGenericTask(body) {
 export async function routeBridgeRequest(request) {
   const url = new URL(request.url || "/", "http://127.0.0.1");
   const pathname = url.pathname;
+  const scope = projectId(url.searchParams.get("projectId"));
   const method = request.method || "GET";
 
   if (method === "GET" && pathname === "/api/ready") {
@@ -255,15 +290,18 @@ export async function routeBridgeRequest(request) {
   }
 
   if (method === "GET" && pathname === "/api/context/recent") {
-    return { ok: true, cards: await recentContextCards(Number(url.searchParams.get("limit") || 10)) };
+    return { ok: true, cards: await recentContextCards(Number(url.searchParams.get("limit") || 10), scope) };
   }
   if (method === "GET" && pathname === "/api/context/search") {
     const query = url.searchParams.get("q") || "";
-    return { ok: true, query, cards: query ? await searchContextCards(query, { topK: Number(url.searchParams.get("limit") || 5) }) : [] };
+    return { ok: true, query, cards: query ? await searchContextCards(query, { projectId: scope, topK: Number(url.searchParams.get("limit") || 5) }) : [] };
   }
   if (method === "GET" && pathname === "/api/context/card") {
     const card = await getContextCard(url.searchParams.get("id") || "");
-    return { ok: Boolean(card), card };
+    if (!card || card.safe_for_context === false || (card.project_id || "local-micro-worker-router") !== scope) {
+      return { ok: false, card: null, status: "unavailable" };
+    }
+    return { ok: true, card };
   }
   if (method === "GET" && pathname === "/api/context/health") return contextCacheHealth();
   if (method === "POST" && pathname === "/api/context/prune") {
@@ -277,13 +315,13 @@ export async function routeBridgeRequest(request) {
   if (method === "POST" && pathname === "/api/context/rebuild") return rebuildContextCache();
 
   if (method === "GET" && pathname === "/api/surface/latest") return surfaceLatest();
-  if (method === "GET" && pathname === "/api/surface/preview") return surfacePreview(url.searchParams.get("path"));
+  if (method === "GET" && pathname === "/api/surface/preview") return surfacePreview(await surfaceInput(url.searchParams.get("path")));
   if (method === "GET" && pathname === "/api/surface/compare") {
-    return surfaceCompare(url.searchParams.get("left"), url.searchParams.get("right"));
+    return surfaceCompare(await surfaceInput(url.searchParams.get("left")), await surfaceInput(url.searchParams.get("right")));
   }
   if (method === "POST" && pathname === "/api/surface/export") {
     const body = await readJsonBody(request);
-    return surfaceExport(body.path || body.outputPath);
+    return surfaceExport(await surfaceInput(body.path || body.outputPath));
   }
 
   if (method === "POST" && pathname === "/api/task/run") return runGenericTask(await readJsonBody(request));

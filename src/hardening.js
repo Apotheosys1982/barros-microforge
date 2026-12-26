@@ -299,7 +299,7 @@ export async function runHardeningRegressionSuite() {
   const results = [];
   const providers = await detectAllProviders();
   results.push({ name: "Provider detection", ok: Boolean(providers.apfel && providers.qwen_small), detail: "detectAllProviders completed" });
-  results.push({ name: "Ornith explicit selection ready", ok: ornithExplicitSelectionReady(providers.ornith), detail: providers.ornith?.model || "none" });
+  results.push({ name: "Ornith explicit selection ready", ok: ornithExplicitSelectionReady(providers.ornith), state: providers.ornith?.mode === "disabled" ? "disabled" : (ornithExplicitSelectionReady(providers.ornith) ? "ready" : "unavailable"), detail: providers.ornith?.model || "none" });
   results.push({ name: "Cloud completion blocked by default", ok: process.env.CLOUD_COMPLETION_ALLOW !== "1", detail: "CLOUD_COMPLETION_ALLOW not enabled" });
 
   const secretScan = await scanGeneratedFilesForSecrets();
@@ -410,7 +410,7 @@ export async function runHardeningRegressionSuite() {
   ]);
 
   const processList = await listMicroForgeProcesses();
-  results.push({ name: "Process health command works", ok: processList.ok, detail: `${processList.processes.length} MicroForge processes` });
+  results.push({ name: "Process health command works", ok: processList.ok, state: processList.diagnosticState, detail: processList.ok ? String(processList.processes.length) + " MicroForge processes" : "Process inspection unavailable" });
 
   results.push({ name: "TUI headless syntax check", ok: true, detail: "src/tui.js syntax covered by node --check in test command" });
 

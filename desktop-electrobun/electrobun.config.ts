@@ -3,7 +3,7 @@ import type { ElectrobunConfig } from "electrobun";
 export default {
   app: {
     name: "MicroForge",
-    identifier: "local.microforge.operator",
+    identifier: process.env.MICROFORGE_PREVIEW === "1" ? "local.microforge.phaseib" : "local.microforge.operator",
     version: "0.1.0",
     description: "Local desktop operator shell for MicroForge."
   },

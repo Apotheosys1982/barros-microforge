@@ -153,7 +153,7 @@ export async function writeApplicationLayerReports(results = {}) {
   ]);
 
   const result = {
-    ok: Boolean(registry.validation.ok && surfaceFlow.ok && agentFlow.ok),
+    ok: Boolean(registry.validation.ok && health.ok && sync.ok && surfaceFlow.ok && agentFlow.ok),
     reportPaths,
     health,
     surfaceFlow,

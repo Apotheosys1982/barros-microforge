@@ -1,15 +1,23 @@
 import crypto from "node:crypto";
 import { assertLocalRequest, isAllowedOrigin } from "../bridge-security.js";
 
-const TERMINAL_TOKEN = crypto.randomBytes(32).toString("base64url");
-
+// Opaque one-use upgrade tickets. Attached sessions retain the existing lifecycle.
+const tickets = new Map();
+const ttl = 30_000;
 export function getTerminalBridgeToken() {
-  return TERMINAL_TOKEN;
+  const now = performance.now();
+  for (const [token, expiry] of tickets) if (expiry <= now) tickets.delete(token);
+  if (tickets.size >= 64) throw forbidden("Too many pending terminal requests.", 429);
+  const ticket = crypto.randomBytes(32).toString("base64url");
+  tickets.set(ticket, now + ttl);
+  return ticket;
 }
 
 export function validateTerminalBridgeToken(token) {
-  return typeof token === "string" && /^[A-Za-z0-9_-]{43}$/.test(token)
-    && crypto.timingSafeEqual(Buffer.from(token), Buffer.from(TERMINAL_TOKEN));
+  if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token)) return false;
+  const expiry = tickets.get(token);
+  tickets.delete(token);
+  return expiry !== undefined && expiry > performance.now();
 }
 
 function forbidden(message, statusCode = 403) {

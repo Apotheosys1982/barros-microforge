@@ -176,11 +176,12 @@ export function joinUrl(baseUrl, suffix) {
 
 export async function fetchJson(url, options = {}, timeoutMs = 2500) {
   const controller = new AbortController();
+  const signal = options.signal ? AbortSignal.any([options.signal, controller.signal]) : controller.signal;
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, {
       ...options,
-      signal: controller.signal
+      signal
     });
     const text = await response.text();
     let data = null;
@@ -202,7 +203,8 @@ export async function fetchJson(url, options = {}, timeoutMs = 2500) {
       ok: false,
       status: null,
       data: null,
-      error: summarizeError(error)
+      failure: signal.aborted ? (controller.signal.aborted ? "timeout" : "cancelled") : "transport",
+      error: signal.aborted ? "Provider request interrupted" : summarizeError(error)
     };
   } finally {
     clearTimeout(timer);

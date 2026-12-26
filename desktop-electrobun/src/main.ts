@@ -4,6 +4,25 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { bridgeUrlFromEnv, projectRootFromEnv } from "./bridge-client";
 
+// The explicitly prepared Finder build lives in a disposable checkout.
+// Use only its own runtime, profile and port even if launch services supplies an environment.
+const executableDir = path.dirname(process.execPath);
+const previewFile = path.resolve(executableDir, "../Resources/microforge-preview.json");
+const preview = fssync.existsSync(previewFile);
+if (preview) {
+  const { port } = JSON.parse(fssync.readFileSync(previewFile, "utf8"));
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("Invalid evaluation port");
+  const root = fssync.realpathSync(path.resolve(executableDir, "../../../../../.."));
+  if (!fssync.existsSync(path.join(root, "src/bridge-server.js"))) throw new Error("Keep the preview in its build folder");
+  const home = path.join(root, "scratch", "evaluation-home");
+  fssync.mkdirSync(path.join(home, "tmp"), { recursive:true, mode:0o700 });
+  Object.assign(process.env, {
+    HOME:home, TMPDIR:path.join(home,"tmp") + "/", MICROFORGE_PROJECT_ROOT:root,
+    MICROFORGE_BRIDGE_URL:"http://127.0.0.1:" + port, MICROFORGE_BRIDGE_PORT:String(port),
+    MICROFORGE_APP_HTML:path.resolve(executableDir, "../Resources/app/views/main/index.html"),
+    MICROFORGE_MODEL_FREE:"1", CLOUD_COMPLETION_ALLOW:"0", MICROFORGE_STRICT_PORT:"1"
+  });
+}
 const bridgeUrl = bridgeUrlFromEnv();
 const projectRoot = projectRootFromEnv();
 const encodedBridge = encodeURIComponent(bridgeUrl);
@@ -42,8 +61,7 @@ async function fileExists(filePath: string) {
 
 async function resolveNodePath() {
   const candidates = [
-    Bun.env.MICROFORGE_NODE_PATH,
-    Bun.which("node"),
+    ...(preview ? [] : [Bun.env.MICROFORGE_NODE_PATH, Bun.which("node")]),
     "/opt/homebrew/bin/node",
     "/usr/local/bin/node",
     "/usr/bin/node"
@@ -120,6 +138,7 @@ async function writeBridgeState(pid: number) {
 async function ensureBridgeReady() {
   await appendLog(`Desktop checking bridge ${bridgeUrl}`);
   const existing = await bridgeAlive();
+  if (preview && existing.ok) throw new Error("Evaluation listener already occupied");
   if (existing.ok) {
     await appendLog(`Desktop reused healthy bridge ${bridgeUrl}`);
     return { ok: true, reused: true };
@@ -135,15 +154,22 @@ async function ensureBridgeReady() {
       stdout: "pipe",
       stderr: "pipe",
       env: {
-        ...Bun.env,
+        ...(preview ? {
+          HOME:process.env.HOME, TMPDIR:process.env.TMPDIR, USER:"evaluation", LANG:"en_US.UTF-8",
+          PATH:"/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+          MICROFORGE_MODEL_FREE:"1", MICROFORGE_DISABLE_DOCUMENTS_SECRET_DISCOVERY:"1",
+          MICROFORGE_DISABLE_EXTERNAL_CONTEXT_FILE_CHECKS:"1",
+          LOCAL_MICRO_WORKER_ENV_FILE:path.join(process.env.HOME!, "absent"),
+          MICROFORGE_TERMINAL_ROOT:projectRoot
+        } : Bun.env),
         MICROFORGE_PROJECT_ROOT: projectRoot,
         MICROFORGE_STRICT_PORT: "1",
         MICROFORGE_PARENT_PID: String(process.pid),
         CLOUD_COMPLETION_ALLOW: Bun.env.CLOUD_COMPLETION_ALLOW || "0",
-        GEMMA4_SURFACE_ENABLE_LIVE: Bun.env.GEMMA4_SURFACE_ENABLE_LIVE || "false",
+        GEMMA4_SURFACE_ENABLE_LIVE: preview ? "false" : Bun.env.GEMMA4_SURFACE_ENABLE_LIVE || "false",
         GEMMA4_SURFACE_KEEP_ALIVE: Bun.env.GEMMA4_SURFACE_KEEP_ALIVE || "30m",
-        ORNITH_ENABLE_LIVE: Bun.env.ORNITH_ENABLE_LIVE || "false",
-        ORNITH_ALLOW_HEAVY: Bun.env.ORNITH_ALLOW_HEAVY || "0",
+        ORNITH_ENABLE_LIVE: preview ? "false" : Bun.env.ORNITH_ENABLE_LIVE || "false",
+        ORNITH_ALLOW_HEAVY: preview ? "0" : Bun.env.ORNITH_ALLOW_HEAVY || "0",
         MICROFORGE_BRIDGE_PORT: bridgePort(),
         MICROFORGE_GUI_ROOT: guiRoot
       }

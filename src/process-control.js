@@ -3,7 +3,7 @@ import { sanitizeText } from "./providers/types.js";
 
 function runPs() {
   return new Promise((resolve) => {
-    try { execFile("ps", ["-axo", "pid,ppid,command"], { timeout: 5000 }, (error, stdout, stderr) => {
+    try { execFile("/bin/ps", ["-U", String(process.getuid()), "-o", "pid,ppid,command"], { timeout: 5000, maxBuffer: 4194304, env:{PATH:"/bin:/usr/bin",LC_ALL:"C"} }, (error, stdout, stderr) => {
       resolve({
         ok: !error,
         stdout: sanitizeText(stdout),
@@ -30,6 +30,7 @@ function parsePs(stdout) {
 }
 
 function classify(command) {
+  if (/^(?:.*\/)?node(?:\s+)(?:.*\/)?src\/bridge-server\.js(?:\s|$)/.test(command)) return "bridge";
   if (/\bnode\s+src\/tui\.js\b|local-micro-worker-router\/src\/tui\.js/.test(command)) return "tui";
   if (/\bnode\s+src\/index\.js\b|local-micro-worker-router\/src\/index\.js/.test(command)) return "cli";
   if (/\bnode\s+src\/apfel-tools\.js\b|local-micro-worker-router\/src\/apfel-tools\.js/.test(command)) return "apfel_helper";

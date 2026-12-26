@@ -534,7 +534,14 @@ async function main() {
     const agentFlow = await runAgentToTestedChangeFlow();
     const reports = await writeApplicationLayerReports({ health, sync, surfaceFlow, agentFlow });
     printJson({
-      ok: Boolean(health.ok && sync.ok && surfaceFlow.ok && agentFlow.ok),
+      ok: Boolean(health.ok && sync.ok && surfaceFlow.ok && agentFlow.ok && reports.ok),
+      capabilityStates: {
+        inventory: sync.ok ? "verified" : "incomplete",
+        doctor: surfaceFlow.webmnemDoctor?.state || "not-executed",
+        compilation: surfaceFlow.compile?.skipped ? "not-executed" : surfaceFlow.compile?.ok === true ? "verified" : "unverified",
+        agent: agentFlow.classification,
+        agentProbe: agentFlow.probeState || "not-executed"
+      },
       health,
       sync,
       surfaceFlow,

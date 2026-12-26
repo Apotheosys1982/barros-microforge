@@ -592,7 +592,7 @@ export async function runApfelFoundationHardeningPass() {
     gate("Cloud completion blocked by default", cloud.completionAllowedByEnv === false),
     gate("Apfel probe does not enable Ornith", process.env.ORNITH_ALLOW_HEAVY !== "1"),
     gate("Secret scan clean", Boolean(secretScan.ok)),
-    gate("Process list inspected", Array.isArray(processes.processes))
+    gate("Process list inspected", processes.ok && Array.isArray(processes.processes))
   ];
 
   const reports = {

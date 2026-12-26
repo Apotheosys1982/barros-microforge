@@ -102,9 +102,11 @@ export async function readJsonBody(request) {
   }
   if (!body.trim()) return {};
   try {
-    return JSON.parse(body);
+    const value = JSON.parse(body);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
+    return value;
   } catch {
-    const error = new Error("Request body must be valid JSON.");
+    const error = new Error("Request body must be a JSON object.");
     error.statusCode = 400;
     throw error;
   }

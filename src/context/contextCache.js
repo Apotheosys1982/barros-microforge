@@ -77,9 +77,10 @@ export async function appendContextCard(card) {
   return { card, cachePath: CACHE_PATH, indexPath: INDEX_PATH, index };
 }
 
-export async function recentContextCards(limit = 10) {
+export async function recentContextCards(limit = 10, projectId = null) {
   const cards = await readContextCards();
   return cards
+    .filter(card => !projectId || (card.project_id || "local-micro-worker-router") === projectId)
     .filter((card) => card.safe_for_context !== false)
     .sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")))
     .slice(0, limit);
