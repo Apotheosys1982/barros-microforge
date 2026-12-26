@@ -1,3 +1,9 @@
+## MicroForge v0.2.0-rc.2 · Surface verification
+
+[Open the verification record](docs/surface/BLACKBOX.json). Terminal controller tests with transport doubles and desktop build checks. The public briefing has no shell or host controls. No new Finder, physical keyboard or installed WebView qualification.
+
+The earlier records below retain their original scope.
+
 # Verification record
 
 ## v0.2.0-rc.1 · Single-operator cooperative evaluation

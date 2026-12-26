@@ -1,3 +1,7 @@
+## Recover the Surface edition v0.2.0-rc.2
+
+Check out tag `v0.2.0-rc.2` in a separate clone of [the repository](https://github.com/Apotheosys1982/barros-microforge). Compare the tracked file hashes with the release inventory before following the installation guide. The release delta bundle needs public parent `d4becfcbdafbd09f2cba81e13c39a654cdbfaa73`. Verify with `git bundle verify` inside a clone containing the parent. Keep previous releases and personal state separate. The public briefing has no shell or host controls. No new Finder, physical keyboard or installed WebView qualification.
+
 # Recover v0.2.0-rc.1
 
 Use a fresh short private directory on macOS arm64. The measured environment used Node 26 and npm 11 in /opt/homebrew/bin, Bun 1.3.14, Git, Python 3, zsh and installed Google Chrome. No installer or background service is required.

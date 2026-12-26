@@ -1,3 +1,9 @@
+## What’s new in MicroForge v0.2.0-rc.2
+
+Explore the workstation briefing and its topic tray in either theme. The native operator console uses matching controls and keeps the terminal and approval paths intact.
+
+The public briefing has no shell or host controls. No new Finder, physical keyboard or installed WebView qualification.
+
 # Changelog
 
 ## What’s new in BARROS MicroForge v0.2.0-rc.1

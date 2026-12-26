@@ -1,0 +1,38 @@
+{
+  "work": "BRS-SURFACE-ROLLOUT-002",
+  "product": "MicroForge",
+  "version": "v0.2.0-rc.2",
+  "upstream": "d4becfcbdafbd09f2cba81e13c39a654cdbfaa73",
+  "surface": "cded9061060dd1646ea1ddb68174a91eb2a36584",
+  "url": "https://microforge-video-briefing.netlify.app/",
+  "netlify": "6b30489f71d45a8ad6fed9ac",
+  "verifiedFiles": 23,
+  "method": "Fresh Chrome contexts, service workers blocked, original Netlify production paths and byte inventory compared by file SHA-1. Screenshot digests use SHA-256.",
+  "publicChecks": {
+    "desktop": {
+      "actions": [
+        "theme keyboard toggle and return",
+        "topic tray and briefing start"
+      ],
+      "widthChecks": 8,
+      "chrome": "159.0.8154.113",
+      "screenshot": "add7ffce0af0a234da9a99e8327a6908869bcca5048a788eeab412efa6541def"
+    },
+    "mobile": {
+      "actions": [
+        "theme keyboard toggle and return",
+        "topic tray and briefing start"
+      ],
+      "widthChecks": 8,
+      "chrome": "159.0.8154.113",
+      "screenshot": "00a2ebfc3a5da58ba38c8c38c9de194b98cf0279bbbb10075153c76235ceaa28"
+    }
+  },
+  "local": "Terminal controller tests with transport doubles and desktop build checks.",
+  "boundaries": "The public briefing has no shell or host controls. No new Finder, physical keyboard or installed WebView qualification.",
+  "notExercised": [
+    "Physical iPhone",
+    "Existing device cache migration",
+    "Screen reader"
+  ]
+}

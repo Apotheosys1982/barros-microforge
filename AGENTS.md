@@ -1,3 +1,7 @@
+## Surface edition · v0.2.0-rc.2
+
+Read [BARROS Surface v0.1.0](https://github.com/Apotheosys1982/barros-surface/tree/v0.1.0) and its adoption guide before changing shared styles. Keep the product workflow and access boundaries. Check keyboard theme switching, layout at 320 through 1440 pixels, production links, screenshots and [behavior](docs/surface/BLACKBOX.json) after updates. The public briefing has no shell or host controls. No new Finder, physical keyboard or installed WebView qualification. BRS-SURFACE-ROLLOUT-002 covers this edition only. Earlier instructions retain their historical scope.
+
 # MicroForge · operator console
 
 This public single-operator evaluation release restores the original worker router and Electrobun shell. Preserve launch paths, CLI, UI, synthetic controls and the independent reviewer criteria. Read RESTORATION.md, docs/GIT_CHECKPOINT_POLICY.md and skills/ before changing the matching area. Consult the product source and valid receipts. Historical reports can refer to earlier installations.

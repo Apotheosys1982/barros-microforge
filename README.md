@@ -1,6 +1,14 @@
 # BARROS MicroForge
 
-[![Evaluation 0.2.0 rc.1](docs/badges/release.svg)](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.2.0-rc.1) [![Model-free workstation](docs/badges/hosting.svg)](BLACKBOX.md) [![Architecture](docs/badges/design.svg)](ARCHITECTURE.md) [![Recovery](docs/badges/restore.svg)](RECOVERY.md)
+[![MicroForge v0.2.0-rc.2](docs/surface/release.svg)](https://github.com/Apotheosys1982/barros-microforge/releases/tag/v0.2.0-rc.2) · [**Watch the public briefing**](https://microforge-video-briefing.netlify.app/) · [Mobile view](docs/surface/mobile.webp) · [Verification](docs/surface/BLACKBOX.json)
+
+Explore the workstation briefing and its topic tray in either theme. The native operator console uses matching controls and keeps the terminal and approval paths intact.
+
+![MicroForge public view](docs/surface/desktop.webp)
+
+The public briefing has no shell or host controls. No new Finder, physical keyboard or installed WebView qualification.
+
+[![Model-free workstation](docs/badges/hosting.svg)](BLACKBOX.md) [![Architecture](docs/badges/design.svg)](ARCHITECTURE.md) [![Recovery](docs/badges/restore.svg)](RECOVERY.md)
 
 **A native macOS workstation for running a local application under operator control.** MicroForge brings an embedded terminal, worker requests, context and receipts together with an application manager. CognitionForge plans bounded operations. The operator approves each change. MicroForge checks the effect and records the outcome.
 

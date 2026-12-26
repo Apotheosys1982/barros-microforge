@@ -1,6 +1,6 @@
 {
   "name": "local-micro-worker-router",
-  "version": "0.2.0-rc.1",
+  "version": "0.2.0-rc.2",
   "description": "Provider-routed local micro-worker CLI with bounded artifacts, chat, and Shared Context Cache continuity.",
   "type": "module",
   "private": true,

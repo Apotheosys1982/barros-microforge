@@ -13,6 +13,7 @@
   <meta name="twitter:title" content="MicroForge - Local AI Operator Layer" />
   <meta name="twitter:description" content="It routes local and cloud model workers through chat, SurfaceSpec, Learning Lab, Snippet Forge, context cards, receipts, and compiler-ready DSLs." />
   <meta name="twitter:image" content="./assets/images/00-hero.jpg" />
+  <link rel="preload" as="image" href="./assets/images/00-hero.jpg" fetchpriority="high">
   <style>
     .hero { --hero-image: url('./assets/images/00-hero.jpg'); }
     .proof { --proof-image: url('./assets/images/19-final-thesis.jpg'); }
@@ -353,6 +354,7 @@
       border-color: var(--line2);
     }
     .card-image {
+      width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
       position: absolute;
       inset: 0;
       background-size: cover;
@@ -463,6 +465,7 @@
       padding: 100px clamp(24px, 6vw, 80px) 64px;
       overflow: hidden;
     }
+    .modal.open .modal-hero-bg { background-image: var(--topic-image) }
     .modal-hero-bg {
       position: absolute;
       inset: 0;
@@ -605,11 +608,90 @@
       }
     }
   </style>
+<style>
+/* BARROS Surface v0.1.0 · namespaced tokens and workspace controls */
+:root {
+  color-scheme: light;
+  --sf-forest: #0b513b;
+  --sf-pine: #172d25;
+  --sf-mint: #cde9db;
+  --sf-canvas: #f5f7f4;
+  --sf-ink: #10291f;
+  --sf-accent: var(--sf-forest);
+  --sf-muted: #506259;
+  --sf-paper: #fff;
+  --sf-solid: #075739;
+  --sf-on-solid: #fff;
+  --sf-soft: #def4e9;
+  --sf-line: #d3e0d8;
+  --sf-review: #c48b32;
+  --sf-attention: #704603;
+  --sf-warn-bg: #fff0c9;
+  --sf-alt: #4e3983;
+  --sf-alt-bg: #ede8fb;
+  --sf-focus: #007856;
+  --sf-gap: clamp(16px, 1.55vw, 26px);
+  --sf-pad: clamp(20px, 3vw, 54px);
+  --sf-r: 14px;
+  --sf-control: 8px;
+  --sf-nav: 232px;
+  --sf-bar: 76px;
+  --sf-body: Inter, system-ui, sans-serif;
+}
+
+:root:not(:has(.sf-mode:checked))  {
+  color-scheme: dark;
+  --sf-paper: #101614;
+  --sf-canvas: #1b2420;
+  --sf-ink: #f1f8f4;
+  --sf-muted: #b6c7be;
+  --sf-pine: var(--sf-ink);
+  --sf-accent: #79ddb1;
+  --sf-soft: #1d4033;
+  --sf-line: #364b42;
+  --sf-solid: #79ddb1;
+  --sf-on-solid: #102e23;
+  --sf-review: #edbe67;
+  --sf-attention: var(--sf-review);
+  --sf-warn-bg: #44341d;
+  --sf-alt: #d9ccff;
+  --sf-alt-bg: #383052;
+  --sf-focus: var(--sf-accent);
+}
+:focus-visible {
+  outline: 3px solid var(--sf-focus);
+  outline-offset: 3px;
+}
+
+:root{--brs-version:surface-010}
+input.sf-mode{
+ appearance:none;display:inline-grid;place-content:center;cursor:pointer;flex:0 0 36px;
+ width:36px;height:36px;min-width:36px;min-height:36px;padding:0;margin:0;
+ border-radius:var(--sf-control);border:1px solid var(--sf-line);background:var(--sf-paper);
+ color:var(--sf-accent);touch-action:manipulation;
+}
+.sf-mode:before{content:"";width:15px;height:15px;border:2px solid currentColor;
+ border-radius:50%;background:linear-gradient(90deg,currentColor 50%, transparent 50%)}
+.sf-mode:hover{box-shadow:0 0 0 2px var(--sf-accent)}
+:where(input,button,[href],select,textarea,summary):focus-visible{outline:3px solid var(--sf-focus);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.sf-mode,nav button,header button{transition:none}}
+:root{--bg:var(--sf-paper);--bg2:var(--sf-canvas);--ink:var(--sf-ink);--muted:var(--sf-muted);--line:var(--sf-line);--accent:var(--sf-accent);--green:var(--sf-accent);--panel:var(--sf-canvas);--font:var(--sf-body);--display:var(--sf-body)}
+.site-header{gap:18px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding-block:17px}
+.site-header .brand{font:750 23px/1.2 var(--font);letter-spacing:-.05em;color:var(--ink);text-transform:none}
+.site-header .sf-mode{margin-left:auto}
+.site-header a,.site-header button{color:var(--ink)}
+.site-header .nav-links{margin-left:0}
+.hero h1{letter-spacing:-.05em}
+.hero,.proof,.modal-hero{color:#f1f8f4;--ink:#f1f8f4;--accent:#79ddb1;--muted:#d0e5da}
+.topic-card,.modal,.tray{border-radius:var(--sf-r)}
+@media(max-width:600px){.site-header{padding:12px 16px;gap:10px}}
+</style>
 </head>
 <body>
   <canvas class="canvas-layer" id="subtleCanvas" aria-hidden="true"></canvas>
   <header class="site-header">
     <a class="brand" href="#top">MicroForge</a>
+    <input type="checkbox" role="switch" class="sf-mode" title="Toggle color theme" aria-label="Alternate color theme" />
     <nav class="nav-links" aria-label="Primary">
       <a href="#flow">Flow</a>
       <a href="#topics">Topics</a>
@@ -685,7 +767,7 @@
       </div>
       <div class="cards">
         <article class="card" data-modal="what-microforge-is">
-      <div class="card-image" style="background-image:url('./assets/images/01-what-microforge-is.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/01-what-microforge-is.jpg">
       <div class="card-body">
         <span class="number">01</span>
         <h3>MicroForge is a local AI operator layer</h3>
@@ -693,7 +775,7 @@
       </div>
     </article>
 <article class="card" data-modal="why-it-exists">
-      <div class="card-image" style="background-image:url('./assets/images/02-why-it-exists.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/02-why-it-exists.jpg">
       <div class="card-body">
         <span class="number">02</span>
         <h3>AI work should not stay trapped in chat boxes</h3>
@@ -701,7 +783,7 @@
       </div>
     </article>
 <article class="card" data-modal="how-it-was-built">
-      <div class="card-image" style="background-image:url('./assets/images/03-how-it-was-built.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/03-how-it-was-built.jpg">
       <div class="card-body">
         <span class="number">03</span>
         <h3>ChatGPT commanded. Codex executed.</h3>
@@ -709,7 +791,7 @@
       </div>
     </article>
 <article class="card" data-modal="operating-surfaces">
-      <div class="card-image" style="background-image:url('./assets/images/04-operating-surfaces.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/04-operating-surfaces.jpg">
       <div class="card-body">
         <span class="number">04</span>
         <h3>CLI, TUI, and GUI sit over one operating layer</h3>
@@ -717,7 +799,7 @@
       </div>
     </article>
 <article class="card" data-modal="model-workforce">
-      <div class="card-image" style="background-image:url('./assets/images/05-model-workforce.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/05-model-workforce.jpg">
       <div class="card-body">
         <span class="number">05</span>
         <h3>Models are workers</h3>
@@ -725,7 +807,7 @@
       </div>
     </article>
 <article class="card" data-modal="factforge-qwen-8k">
-      <div class="card-image" style="background-image:url('./assets/images/06-factforge-qwen-8k.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/06-factforge-qwen-8k.jpg">
       <div class="card-body">
         <span class="number">06</span>
         <h3>FactForge Qwen 8K is the warm local context worker</h3>
@@ -733,7 +815,7 @@
       </div>
     </article>
 <article class="card" data-modal="ornith-microforge">
-      <div class="card-image" style="background-image:url('./assets/images/07-ornith-microforge.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/07-ornith-microforge.jpg">
       <div class="card-body">
         <span class="number">07</span>
         <h3>Ornith MicroForge is the local coding worker</h3>
@@ -741,7 +823,7 @@
       </div>
     </article>
 <article class="card" data-modal="apfel-apple-foundation-model">
-      <div class="card-image" style="background-image:url('./assets/images/08-apfel-apple-foundation-model.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/08-apfel-apple-foundation-model.jpg">
       <div class="card-body">
         <span class="number">08</span>
         <h3>Apfel exposes the Apple on-device worker</h3>
@@ -749,7 +831,7 @@
       </div>
     </article>
 <article class="card" data-modal="cloud-escalation">
-      <div class="card-image" style="background-image:url('./assets/images/09-cloud-escalation.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/09-cloud-escalation.jpg">
       <div class="card-body">
         <span class="number">09</span>
         <h3>Cloud models are escalation, not default</h3>
@@ -757,7 +839,7 @@
       </div>
     </article>
 <article class="card" data-modal="layered-local-context-conditioning">
-      <div class="card-image" style="background-image:url('./assets/images/10-layered-local-context-conditioning.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/10-layered-local-context-conditioning.jpg">
       <div class="card-body">
         <span class="number">10</span>
         <h3>Local context is layered, not dumped</h3>
@@ -765,7 +847,7 @@
       </div>
     </article>
 <article class="card" data-modal="chat-mode">
-      <div class="card-image" style="background-image:url('./assets/images/11-chat-mode.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/11-chat-mode.jpg">
       <div class="card-body">
         <span class="number">11</span>
         <h3>Chat is one mode</h3>
@@ -773,7 +855,7 @@
       </div>
     </article>
 <article class="card" data-modal="surfacespec-mode">
-      <div class="card-image" style="background-image:url('./assets/images/12-surfacespec-mode.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/12-surfacespec-mode.jpg">
       <div class="card-body">
         <span class="number">12</span>
         <h3>SurfaceSpec turns requests into JSON contracts</h3>
@@ -781,7 +863,7 @@
       </div>
     </article>
 <article class="card" data-modal="learning-lab">
-      <div class="card-image" style="background-image:url('./assets/images/13-learning-lab.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/13-learning-lab.jpg">
       <div class="card-body">
         <span class="number">13</span>
         <h3>Learning Lab explains code and workflows</h3>
@@ -789,7 +871,7 @@
       </div>
     </article>
 <article class="card" data-modal="snippet-forge">
-      <div class="card-image" style="background-image:url('./assets/images/14-snippet-forge.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/14-snippet-forge.jpg">
       <div class="card-body">
         <span class="number">14</span>
         <h3>Snippet Forge produces bounded code artifacts</h3>
@@ -797,7 +879,7 @@
       </div>
     </article>
 <article class="card" data-modal="context-cache">
-      <div class="card-image" style="background-image:url('./assets/images/15-context-cache.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/15-context-cache.jpg">
       <div class="card-body">
         <span class="number">15</span>
         <h3>Context cards are loadable memory</h3>
@@ -805,7 +887,7 @@
       </div>
     </article>
 <article class="card" data-modal="receipts">
-      <div class="card-image" style="background-image:url('./assets/images/16-receipts.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/16-receipts.jpg">
       <div class="card-body">
         <span class="number">16</span>
         <h3>Receipts are proof of work</h3>
@@ -813,7 +895,7 @@
       </div>
     </article>
 <article class="card" data-modal="compiler-handoff">
-      <div class="card-image" style="background-image:url('./assets/images/17-compiler-handoff.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/17-compiler-handoff.jpg">
       <div class="card-body">
         <span class="number">17</span>
         <h3>The model fills the contract; the compiler builds the artifact</h3>
@@ -821,7 +903,7 @@
       </div>
     </article>
 <article class="card" data-modal="why-this-matters">
-      <div class="card-image" style="background-image:url('./assets/images/18-why-this-matters.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/18-why-this-matters.jpg">
       <div class="card-body">
         <span class="number">18</span>
         <h3>Local-first AI infrastructure changes the workflow</h3>
@@ -829,7 +911,7 @@
       </div>
     </article>
 <article class="card" data-modal="final-thesis">
-      <div class="card-image" style="background-image:url('./assets/images/19-final-thesis.jpg')"></div>
+      <img class="card-image" loading="lazy" decoding="async" fetchpriority="low" alt="" src="./assets/images/19-final-thesis.jpg">
       <div class="card-body">
         <span class="number">19</span>
         <h3>Models are workers. Modes are jobs.</h3>
@@ -857,7 +939,7 @@
   <section class="modal" id="modal-what-microforge-is" aria-hidden="true" aria-labelledby="modal-title-what-microforge-is">
     <button class="modal-close" type="button" data-close="what-microforge-is" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/01-what-microforge-is.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/01-what-microforge-is.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">01 / What it is</p>
         <h2 id="modal-title-what-microforge-is">What MicroForge is</h2>
@@ -892,7 +974,7 @@
 <section class="modal" id="modal-why-it-exists" aria-hidden="true" aria-labelledby="modal-title-why-it-exists">
     <button class="modal-close" type="button" data-close="why-it-exists" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/02-why-it-exists.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/02-why-it-exists.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">02 / Why it exists</p>
         <h2 id="modal-title-why-it-exists">Why MicroForge exists</h2>
@@ -926,7 +1008,7 @@
 <section class="modal" id="modal-how-it-was-built" aria-hidden="true" aria-labelledby="modal-title-how-it-was-built">
     <button class="modal-close" type="button" data-close="how-it-was-built" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/03-how-it-was-built.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/03-how-it-was-built.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">03 / How it was built</p>
         <h2 id="modal-title-how-it-was-built">How MicroForge was built</h2>
@@ -960,7 +1042,7 @@
 <section class="modal" id="modal-operating-surfaces" aria-hidden="true" aria-labelledby="modal-title-operating-surfaces">
     <button class="modal-close" type="button" data-close="operating-surfaces" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/04-operating-surfaces.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/04-operating-surfaces.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">04 / Surfaces</p>
         <h2 id="modal-title-operating-surfaces">The operating surfaces</h2>
@@ -994,7 +1076,7 @@
 <section class="modal" id="modal-model-workforce" aria-hidden="true" aria-labelledby="modal-title-model-workforce">
     <button class="modal-close" type="button" data-close="model-workforce" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/05-model-workforce.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/05-model-workforce.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">05 / Workers</p>
         <h2 id="modal-title-model-workforce">Models are workers</h2>
@@ -1028,7 +1110,7 @@
 <section class="modal" id="modal-factforge-qwen-8k" aria-hidden="true" aria-labelledby="modal-title-factforge-qwen-8k">
     <button class="modal-close" type="button" data-close="factforge-qwen-8k" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/06-factforge-qwen-8k.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/06-factforge-qwen-8k.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">06 / FactForge</p>
         <h2 id="modal-title-factforge-qwen-8k">FactForge Qwen 8K</h2>
@@ -1063,7 +1145,7 @@
 <section class="modal" id="modal-ornith-microforge" aria-hidden="true" aria-labelledby="modal-title-ornith-microforge">
     <button class="modal-close" type="button" data-close="ornith-microforge" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/07-ornith-microforge.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/07-ornith-microforge.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">07 / Ornith</p>
         <h2 id="modal-title-ornith-microforge">Ornith MicroForge</h2>
@@ -1098,7 +1180,7 @@
 <section class="modal" id="modal-apfel-apple-foundation-model" aria-hidden="true" aria-labelledby="modal-title-apfel-apple-foundation-model">
     <button class="modal-close" type="button" data-close="apfel-apple-foundation-model" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/08-apfel-apple-foundation-model.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/08-apfel-apple-foundation-model.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">08 / Apfel</p>
         <h2 id="modal-title-apfel-apple-foundation-model">Apfel / Apple Foundation Model</h2>
@@ -1133,7 +1215,7 @@
 <section class="modal" id="modal-cloud-escalation" aria-hidden="true" aria-labelledby="modal-title-cloud-escalation">
     <button class="modal-close" type="button" data-close="cloud-escalation" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/09-cloud-escalation.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/09-cloud-escalation.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">09 / Cloud</p>
         <h2 id="modal-title-cloud-escalation">Cloud escalation</h2>
@@ -1168,7 +1250,7 @@
 <section class="modal" id="modal-layered-local-context-conditioning" aria-hidden="true" aria-labelledby="modal-title-layered-local-context-conditioning">
     <button class="modal-close" type="button" data-close="layered-local-context-conditioning" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/10-layered-local-context-conditioning.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/10-layered-local-context-conditioning.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">10 / Conditioning</p>
         <h2 id="modal-title-layered-local-context-conditioning">Layered local context conditioning</h2>
@@ -1203,7 +1285,7 @@
 <section class="modal" id="modal-chat-mode" aria-hidden="true" aria-labelledby="modal-title-chat-mode">
     <button class="modal-close" type="button" data-close="chat-mode" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/11-chat-mode.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/11-chat-mode.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">11 / Chat</p>
         <h2 id="modal-title-chat-mode">Chat mode</h2>
@@ -1237,7 +1319,7 @@
 <section class="modal" id="modal-surfacespec-mode" aria-hidden="true" aria-labelledby="modal-title-surfacespec-mode">
     <button class="modal-close" type="button" data-close="surfacespec-mode" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/12-surfacespec-mode.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/12-surfacespec-mode.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">12 / SurfaceSpec</p>
         <h2 id="modal-title-surfacespec-mode">SurfaceSpec mode</h2>
@@ -1272,7 +1354,7 @@
 <section class="modal" id="modal-learning-lab" aria-hidden="true" aria-labelledby="modal-title-learning-lab">
     <button class="modal-close" type="button" data-close="learning-lab" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/13-learning-lab.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/13-learning-lab.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">13 / Learning Lab</p>
         <h2 id="modal-title-learning-lab">Learning Lab</h2>
@@ -1306,7 +1388,7 @@
 <section class="modal" id="modal-snippet-forge" aria-hidden="true" aria-labelledby="modal-title-snippet-forge">
     <button class="modal-close" type="button" data-close="snippet-forge" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/14-snippet-forge.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/14-snippet-forge.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">14 / Snippet Forge</p>
         <h2 id="modal-title-snippet-forge">Snippet Forge</h2>
@@ -1341,7 +1423,7 @@
 <section class="modal" id="modal-context-cache" aria-hidden="true" aria-labelledby="modal-title-context-cache">
     <button class="modal-close" type="button" data-close="context-cache" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/15-context-cache.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/15-context-cache.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">15 / Context Cache</p>
         <h2 id="modal-title-context-cache">Context Cache</h2>
@@ -1375,7 +1457,7 @@
 <section class="modal" id="modal-receipts" aria-hidden="true" aria-labelledby="modal-title-receipts">
     <button class="modal-close" type="button" data-close="receipts" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/16-receipts.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/16-receipts.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">16 / Receipts</p>
         <h2 id="modal-title-receipts">Receipts</h2>
@@ -1410,7 +1492,7 @@
 <section class="modal" id="modal-compiler-handoff" aria-hidden="true" aria-labelledby="modal-title-compiler-handoff">
     <button class="modal-close" type="button" data-close="compiler-handoff" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/17-compiler-handoff.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/17-compiler-handoff.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">17 / Compiler</p>
         <h2 id="modal-title-compiler-handoff">Compiler handoff</h2>
@@ -1445,7 +1527,7 @@
 <section class="modal" id="modal-why-this-matters" aria-hidden="true" aria-labelledby="modal-title-why-this-matters">
     <button class="modal-close" type="button" data-close="why-this-matters" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/18-why-this-matters.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/18-why-this-matters.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">18 / Why it matters</p>
         <h2 id="modal-title-why-this-matters">Why this matters</h2>
@@ -1480,7 +1562,7 @@
 <section class="modal" id="modal-final-thesis" aria-hidden="true" aria-labelledby="modal-title-final-thesis">
     <button class="modal-close" type="button" data-close="final-thesis" aria-label="Close modal">×</button>
     <div class="modal-hero">
-      <div class="modal-hero-bg" style="background-image:url('./assets/images/19-final-thesis.jpg')"></div>
+      <div class="modal-hero-bg" style="--topic-image:url('./assets/images/19-final-thesis.jpg')"></div>
       <div class="modal-copy">
         <p class="eyebrow">19 / Doctrine</p>
         <h2 id="modal-title-final-thesis">The operating doctrine</h2>
