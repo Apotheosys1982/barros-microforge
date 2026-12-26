@@ -1,0 +1,62 @@
+[
+  {
+    "id": "microforge-source-authority",
+    "entry": "skills/microforge-source-authority/SKILL.md",
+    "scope": "Recover MicroForge source authority when a tag and an operator tree disagree",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-dependency-closure",
+    "entry": "skills/microforge-dependency-closure/SKILL.md",
+    "scope": "Check that a relocated console is independently runnable",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-native-runtime",
+    "entry": "skills/microforge-native-runtime/SKILL.md",
+    "scope": "Qualify Electrobun startup and controlled exit after a launcher change",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-registry-portability",
+    "entry": "skills/microforge-registry-portability/SKILL.md",
+    "scope": "Diagnose authority paths and unavailable tools in a new installation",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-terminal-behavior",
+    "entry": "skills/microforge-terminal-behavior/SKILL.md",
+    "scope": "Verify real terminal execution and continuity",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-functional-integrity",
+    "entry": "skills/microforge-functional-integrity/SKILL.md",
+    "scope": "Evaluate a candidate against external negative controls",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-provider-availability",
+    "entry": "skills/microforge-provider-availability/SKILL.md",
+    "scope": "Determine whether an adapter is configured, usable or disabled",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-context-receipts",
+    "entry": "skills/microforge-context-receipts/SKILL.md",
+    "scope": "Check context retrieval and receipt survival",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-resources",
+    "entry": "skills/microforge-resources/SKILL.md",
+    "scope": "Assess desktop resource changes on constrained hardware",
+    "status": "specification"
+  },
+  {
+    "id": "microforge-rollback",
+    "entry": "skills/microforge-rollback/SKILL.md",
+    "scope": "Verify private source and prior executable recovery",
+    "status": "specification"
+  }
+]

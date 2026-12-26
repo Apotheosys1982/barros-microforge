@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "ai-skill-pack-listing",
+  "surface_type": "marketplace_listing",
+  "title": "AI Skill Pack Listing",
+  "purpose": "Present an AI skill pack with scope, tags, and a buyer review action.",
+  "audience": { "primary_user": "Marketplace buyer", "buyer_or_operator": "Skill pack seller", "context": "A static product surface for a downloadable automation package." },
+  "business_context": { "industry": "digital products", "use_case": "skill pack listing", "offer": "A reusable AI workflow package", "trust_problem": "Buyers need clear deliverables, compatibility, and review notes." },
+  "primary_outcome": { "user_action": "Review the pack and copy/save listing details", "business_result": "The listing communicates fit and readiness", "success_state": "A receipt records buyer interest or listing review." },
+  "inputs": { "natural_language_request": "Create a marketplace listing for an AI skill pack.", "source_notes": [], "assumptions": ["The purchase link is added later."], "missing_info": ["Exact price", "Download URL"] },
+  "fields": [
+    { "field_id": "buyer-email", "name": "buyer_email", "label": "Email for updates", "type": "email", "required": false, "placeholder": "you@example.com", "options": [], "validation": { "rules": ["email_optional"], "error_message": "Enter a valid email or leave it blank." }, "storage_key": "buyer_email" }
+  ],
+  "sections": [
+    { "section_id": "hero", "section_type": "hero", "heading": "Reusable AI Skill Pack", "subheading": "A compact workflow package for operators.", "body": "Explain what the pack does, what files it includes, and who should use it.", "blocks": [] },
+    { "section_id": "proof", "section_type": "proof", "heading": "What is included", "subheading": "Scope and compatibility.", "body": "List prompts, scripts, docs, templates, and expected setup steps.", "blocks": [] }
+  ],
+  "actions": [
+    { "action_id": "copy-listing-summary", "label": "Copy listing summary", "action_type": "copy_output", "target": "hero", "success_message": "Listing summary copied." }
+  ],
+  "validation_rules": [
+    { "rule_id": "email-valid-if-present", "applies_to": "buyer-email", "rule": "email must be valid when present", "blocking": true, "message": "Enter a valid email." }
+  ],
+  "outputs": { "display": ["listing_summary", "receipt"], "files": [], "storage": ["listing_review_receipt"], "notifications": [] },
+  "receipt": { "enabled": true, "receipt_title": "Skill Pack Listing Receipt", "include_fields": ["buyer_email"], "include_timestamp": true, "include_status": true, "status_values": ["viewed", "review_required", "interest_captured"] },
+  "security_boundaries": { "no_credentials": true, "no_sensitive_data_required": true, "human_review_required": true, "notes": ["Do not collect payment credentials in the listing surface."] },
+  "compiler_targets": { "php": true, "static_preview": true, "cloudflare_later": false, "netlify_static_later": true },
+  "metadata": { "tags": ["ai-skill-pack", "marketplace", "listing"], "keywords": ["AI workflow", "skill pack"], "created_by_provider": "mock", "needs_big_model_review": true }
+}

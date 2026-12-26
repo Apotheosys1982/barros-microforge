@@ -1,0 +1,8 @@
+{
+  "task_type": "receipt-object",
+  "family": "tiny",
+  "output_format": "json",
+  "summary": "Generate a small receipt JSON object.",
+  "allowed_provider_family": ["apfel", "ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["json_parse", "required_keys", "no_markdown", "no_chatty_explanation"]
+}

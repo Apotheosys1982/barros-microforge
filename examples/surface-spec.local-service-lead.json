@@ -1,0 +1,36 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "towing-dispatcher-applicant",
+  "surface_type": "intake_form",
+  "title": "Towing Dispatcher Applicant Intake",
+  "purpose": "Collect dispatcher applicant details and produce a receipt for hiring review.",
+  "audience": { "primary_user": "Dispatcher applicant", "buyer_or_operator": "Towing company hiring manager", "context": "Applicant workflow for a local towing company." },
+  "business_context": { "industry": "towing and roadside assistance", "use_case": "dispatcher applicant intake", "offer": "Human review of dispatcher fit", "trust_problem": "The company needs structured applicant details without collecting sensitive IDs." },
+  "primary_outcome": { "user_action": "Submit applicant details", "business_result": "A hiring review receipt is created", "success_state": "The applicant sees a confirmation receipt." },
+  "inputs": { "natural_language_request": "Create a SurfaceSpec for a towing company dispatcher applicant workflow.", "source_notes": [], "assumptions": ["The hiring manager will review the receipt manually."], "missing_info": ["Exact typing speed threshold"] },
+  "fields": [
+    { "field_id": "candidate-name", "name": "candidate_name", "label": "Candidate name", "type": "text", "required": true, "placeholder": "Full name", "options": [], "validation": { "rules": ["min_length:2"], "error_message": "Enter your name." }, "storage_key": "candidate_name" },
+    { "field_id": "candidate-phone", "name": "candidate_phone", "label": "Phone", "type": "phone", "required": true, "placeholder": "Best phone number", "options": [], "validation": { "rules": ["phone"], "error_message": "Enter a valid phone number." }, "storage_key": "candidate_phone" },
+    { "field_id": "candidate-email", "name": "candidate_email", "label": "Email", "type": "email", "required": true, "placeholder": "you@example.com", "options": [], "validation": { "rules": ["email"], "error_message": "Enter a valid email." }, "storage_key": "candidate_email" },
+    { "field_id": "availability", "name": "availability", "label": "Availability", "type": "textarea", "required": true, "placeholder": "Days and shifts available", "options": [], "validation": { "rules": ["min_length:3"], "error_message": "Enter your availability." }, "storage_key": "availability" },
+    { "field_id": "dispatch-experience", "name": "dispatch_experience", "label": "Dispatch experience", "type": "textarea", "required": false, "placeholder": "Describe relevant experience", "options": [], "validation": { "rules": [], "error_message": "" }, "storage_key": "dispatch_experience" },
+    { "field_id": "typing-speed", "name": "typing_speed", "label": "Typing speed", "type": "number", "required": false, "placeholder": "Words per minute", "options": [], "validation": { "rules": ["number_min:0"], "error_message": "Enter a non-negative number." }, "storage_key": "typing_speed" },
+    { "field_id": "notes", "name": "notes", "label": "Notes", "type": "textarea", "required": false, "placeholder": "Anything else the reviewer should know?", "options": [], "validation": { "rules": [], "error_message": "" }, "storage_key": "notes" }
+  ],
+  "sections": [
+    { "section_id": "hero", "section_type": "hero", "heading": "Dispatcher applicant intake", "subheading": "Share your availability and experience.", "body": "This form creates a structured receipt for hiring review.", "blocks": [] },
+    { "section_id": "applicant-form", "section_type": "form", "heading": "Applicant details", "subheading": "No sensitive identity information required.", "body": "Provide contact details, availability, experience, and notes.", "blocks": [] }
+  ],
+  "actions": [
+    { "action_id": "submit-application", "label": "Submit for review", "action_type": "submit_form", "target": "applicant-form", "success_message": "Applicant receipt ready for review." }
+  ],
+  "validation_rules": [
+    { "rule_id": "require-contact", "applies_to": "candidate-email", "rule": "email must be valid", "blocking": true, "message": "A valid email is required." },
+    { "rule_id": "require-availability", "applies_to": "availability", "rule": "availability must be present", "blocking": true, "message": "Availability is required." }
+  ],
+  "outputs": { "display": ["receipt"], "files": [], "storage": ["applicant_receipt"], "notifications": [] },
+  "receipt": { "enabled": true, "receipt_title": "Dispatcher Applicant Receipt", "include_fields": ["candidate_name", "candidate_phone", "candidate_email", "availability", "dispatch_experience", "typing_speed", "notes"], "include_timestamp": true, "include_status": true, "status_values": ["submitted", "review_required"] },
+  "security_boundaries": { "no_credentials": true, "no_sensitive_data_required": true, "human_review_required": true, "notes": ["Do not request SSN, driver license, passwords, or bank information."] },
+  "compiler_targets": { "php": true, "static_preview": true, "cloudflare_later": false, "netlify_static_later": true },
+  "metadata": { "tags": ["towing", "dispatcher", "applicant-intake"], "keywords": ["dispatcher applicant", "towing hiring"], "created_by_provider": "mock", "needs_big_model_review": true }
+}

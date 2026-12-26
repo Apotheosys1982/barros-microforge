@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "microforge.application-layer.v1",
+  "title": "MicroForge Application Layer Registry",
+  "type": "object",
+  "required": ["applicationLayerVersion", "objects", "relationships"],
+  "properties": {
+    "applicationLayerVersion": { "type": "string" },
+    "objects": { "type": "object" },
+    "relationships": { "type": "array" }
+  }
+}

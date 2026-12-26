@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "microforge.social-source-corpus.v1",
+  "authorityRule": "The source corpus establishes what may be claimed. Claims not supported by these records must be omitted or qualified.",
+  "sources": [
+    {
+      "id": "application-layer-guide",
+      "title": "MicroForge user-facing application-layer guide",
+      "path": "application-layer/education/microforge-user-guide.v1.json",
+      "facts": [
+        "The application layer is the operational rulebook and map for workers, providers, modes, policies, validators, artifacts, receipts, and evidence boundaries.",
+        "The model writes a draft; the application layer organizes the work around it.",
+        "The routing layer chooses a destination; the application layer defines operational objects and authority.",
+        "The context cache supports continuity but is not the final source of truth.",
+        "Local and cloud routes have different privacy, cost, and control implications."
+      ]
+    },
+    {
+      "id": "application-layer-registry",
+      "title": "Canonical application-layer registry",
+      "path": "application-layer/registry/",
+      "facts": [
+        "The registry includes projects, workers, providers, model profiles, modes, context sources, compilers, tools, actions, policies, artifact types, validators, receipt types, agent harnesses, escalation routes, resource profiles, and relationships.",
+        "The registry is schema-validated and relationship-indexed.",
+        "Registry status, drift, and synchronization are exposed through application-layer health commands."
+      ]
+    },
+    {
+      "id": "routing-policy",
+      "title": "Routing and resource policy",
+      "path": "config/routing-rules.json",
+      "facts": [
+        "MicroForge prefers local workers by default.",
+        "Ornith, Gemma, and DeepSeek are deliberate-selection local workers rather than automatic fallback workers.",
+        "OpenRouter and NVIDIA NIM are escalation providers.",
+        "OmniRoute and 9Router are explicit gateway providers with possible cloud transit.",
+        "Cloud completion is not automatic."
+      ]
+    },
+    {
+      "id": "provider-registry",
+      "title": "Provider and worker profiles",
+      "path": "application-layer/registry/providers.json",
+      "facts": [
+        "A provider is distinct from the model it supplies.",
+        "A gateway can be local to the machine while still sending work to an upstream provider.",
+        "Provider status includes model identity, mode, endpoint, and selection policy."
+      ]
+    },
+    {
+      "id": "local-cloud-policy",
+      "title": "Local and cloud safety rules",
+      "path": "src/safety.js and config/resource-policy.json",
+      "facts": [
+        "Detection may inspect provider metadata without spending completion credits.",
+        "Cloud completion requires explicit provider selection or explicit environment permission.",
+        "Local inference can keep selected work on the Mac but still consumes memory, electricity, and time.",
+        "Local does not automatically mean every route is private."
+      ]
+    },
+    {
+      "id": "surface-validator",
+      "title": "SurfaceSpec validation and request fidelity",
+      "path": "src/contracts/surfaceSpecValidator.js",
+      "facts": [
+        "Valid-looking JSON is not enough.",
+        "SurfaceSpec validation checks requested fields and contract details.",
+        "Validated output can be exported for compiler handoff."
+      ]
+    },
+    {
+      "id": "validator-registry",
+      "title": "Validator registry",
+      "path": "application-layer/registry/validators.json",
+      "facts": [
+        "Validators are explicit operational objects rather than an assumption inside a model prompt.",
+        "Validation can cover structure, request fidelity, security boundaries, style, and explanation fidelity."
+      ]
+    },
+    {
+      "id": "education-fidelity",
+      "title": "User-facing explanation fidelity",
+      "path": "src/application-layer/userEducation.js",
+      "facts": [
+        "Education questions are classified into runtime identity, orientation, architecture, privacy and cost, comparison, trust and limits, and operational concepts.",
+        "A generic explanation can fail the education gate.",
+        "The router can retry once and then use a deterministic guide-backed explanation.",
+        "Receipts record education fidelity, missing terms, violations, and deterministic repair."
+      ]
+    },
+    {
+      "id": "context-policy",
+      "title": "Shared Context Cache doctrine",
+      "path": "docs/SHARED_CONTEXT_CACHE.md",
+      "facts": [
+        "Context cards are compact summaries with artifact and receipt pointers.",
+        "Keyword retrieval works without embeddings.",
+        "Strict production modes can keep shared context off by default.",
+        "Exact artifact content remains more authoritative than a card."
+      ]
+    },
+    {
+      "id": "context-cache",
+      "title": "Shared Context Cache implementation",
+      "path": "src/context/contextCache.js",
+      "facts": [
+        "The cache supports recent cards, search, card lookup, health, prune, compact, and rebuild operations.",
+        "Cards record mode, task, provider, summary, validation, repair, artifact path, and receipt path."
+      ]
+    },
+    {
+      "id": "receipt-policy",
+      "title": "Receipt policy",
+      "path": "application-layer/registry/policies.json",
+      "facts": [
+        "Consequential runs must leave proof.",
+        "Receipts record provider, model or endpoint, validation, repair, output paths, and context metadata.",
+        "Receipts are evidence of what ran, not proof of hidden model reasoning."
+      ]
+    },
+    {
+      "id": "receipt-registry",
+      "title": "Receipt types",
+      "path": "application-layer/registry/receipt-types.json",
+      "facts": [
+        "Receipts are registered artifact records with explicit schemas and source paths."
+      ]
+    },
+    {
+      "id": "terminal-report",
+      "title": "Embedded terminal implementation",
+      "path": "audit/embedded-terminal-implementation/EMBEDDED_TERMINAL_BUILD_REPORT.md",
+      "facts": [
+        "The embedded terminal uses Xterm.js, a Node-owned PTY, and authenticated localhost WebSocket transport.",
+        "The installed app terminal can run zsh, Pi, Ollama, Codex, Git, npm, Node, Python, PHP, and compiler commands.",
+        "The terminal supports streaming output, keyboard input, Ctrl-C, resize, multiple sessions, restart, and cleanup."
+      ]
+    },
+    {
+      "id": "terminal-security",
+      "title": "Terminal security boundary",
+      "path": "audit/embedded-terminal-implementation/TERMINAL_SECURITY_REPORT.md",
+      "facts": [
+        "The terminal bridge is localhost-only.",
+        "A per-bridge terminal key and origin checks protect WebSocket upgrades.",
+        "Terminal commands are operator-controlled and are not auto-run on page load.",
+        "The terminal does not use cloud providers automatically."
+      ]
+    },
+    {
+      "id": "bridge-report",
+      "title": "Bridge server and desktop shell",
+      "path": "src/bridge-server.js",
+      "facts": [
+        "The bridge provides an approved JSON HTTP surface for health, providers, tasks, context, artifacts, receipts, and terminal control.",
+        "The bridge binds to 127.0.0.1.",
+        "The desktop GUI is an operator shell around the existing Node core."
+      ]
+    },
+    {
+      "id": "desktop-report",
+      "title": "Electrobun desktop operator shell",
+      "path": "desktop-electrobun/src/main.ts",
+      "facts": [
+        "The GUI provides dedicated views for chat, SurfaceSpec, Learning Lab, Snippet Forge, terminal, context, receipts, site, health, and settings.",
+        "The installed app uses an Application Support runtime copy so Finder-launched execution does not depend on source checkout layout."
+      ]
+    },
+    {
+      "id": "compiler-registry",
+      "title": "Compiler registry and handoff",
+      "path": "application-layer/registry/compilers.json",
+      "facts": [
+        "Validated structured output can be exported for compiler input.",
+        "The compiler path creates an artifact and receipt rather than treating generation as completion."
+      ]
+    },
+    {
+      "id": "compiler-receipt",
+      "title": "Embedded compiler smoke report",
+      "path": "audit/embedded-terminal-implementation/COMPILER_TERMINAL_SMOKE_REPORT.md",
+      "facts": [
+        "The embedded terminal ran a safe compiler doctor command and a real non-destructive compiler job.",
+        "The compiler produced an artifact and receipt."
+      ]
+    },
+    {
+      "id": "worker-registry",
+      "title": "Worker registry",
+      "path": "application-layer/registry/workers.json",
+      "facts": [
+        "Workers have explicit roles, model profiles, safe modes, resource posture, and provider relationships.",
+        "FactForge is the warm lightweight local worker; Ornith and other heavier workers require deliberate selection."
+      ]
+    },
+    {
+      "id": "model-files",
+      "title": "Model files and runtime posture",
+      "path": "models/",
+      "facts": [
+        "Model files give worker identities, bounded roles, context targets, and output behavior.",
+        "Flash Attention and q8 KV cache are Ollama runtime settings when exposed by the runtime, not proof of a model's reasoning quality."
+      ]
+    },
+    {
+      "id": "agent-flow",
+      "title": "Agent harness and tested change flow",
+      "path": "src/application-layer/flows.js",
+      "facts": [
+        "The agent fixture flow resolves a project, harness, worker, writable scope, safe fixture change, and validation receipt.",
+        "Write scope and destructive-action policies are explicit."
+      ]
+    },
+    {
+      "id": "authority-policy",
+      "title": "Authority and boundary doctrine",
+      "path": "application-layer/docs/CONTEXT_AND_AUTHORITY_BOUNDARIES.md",
+      "facts": [
+        "Repository state, loaded artifacts, and receipts outrank model memory.",
+        "Context summaries do not substitute for exact source inspection.",
+        "Unknown bindings fail closed."
+      ]
+    },
+    {
+      "id": "source-corpus-policy",
+      "title": "Source-corpus policy",
+      "path": "application-layer/social-content/source-corpus.v1.json",
+      "facts": [
+        "Public content may claim only what the registered source corpus supports.",
+        "Customer results, revenue, benchmarks, deployments, guarantees, and adoption claims are prohibited without evidence."
+      ]
+    },
+    {
+      "id": "audience-state",
+      "title": "Audience and narrative state",
+      "path": "application-layer/social-content/audience-state.v1.json",
+      "facts": [
+        "The active audience is business owners, founders, and operational decision-makers.",
+        "The initial narrative stage is recognition."
+      ]
+    },
+    {
+      "id": "publication-ledger",
+      "title": "Publication ledger",
+      "path": "application-layer/social-content/state/publication-ledger.v1.json",
+      "facts": [
+        "The ledger records the business pain, truth, architecture concept, hook, analogy, CTA, sources, validation, approval, and publication state for each post."
+      ]
+    },
+    {
+      "id": "editorial-doctrine",
+      "title": "Canonical social editorial doctrine",
+      "path": "application-layer/social-content/editorial-doctrine.v1.json",
+      "facts": [
+        "Posts begin with a recognizable business problem.",
+        "Each post reveals one business truth and one canonical architecture concept.",
+        "The output is one complete platform-agnostic post and requires approval before publishing."
+      ]
+    },
+    {
+      "id": "workspace-editorial-standard",
+      "title": "Workspace editorial standard",
+      "path": "application-layer/social-content/editorial-doctrine.v1.json",
+      "facts": [
+        "Public writing should carry the argument while receipts carry granular implementation proof.",
+        "Public writing should be specific, analytical, evidence-aware, and restrained with CTAs."
+      ]
+    },
+    {
+      "id": "policy-engine",
+      "title": "Application-Layer Policy Engine",
+      "path": "src/application-layer/policyEngine.js",
+      "facts": [
+        "Application-layer policies evaluate allowed, blocked, needs_confirmation, and unknown bindings.",
+        "Policy evaluation is separate from provider generation so a model cannot silently redefine an operating boundary."
+      ]
+    },
+    {
+      "id": "resource-policy",
+      "title": "Resource Policy",
+      "path": "config/resource-policy.json",
+      "facts": [
+        "The local resource policy keeps one local generation in flight by default.",
+        "Heavy local workers are available for deliberate selection rather than automatic fallback."
+      ]
+    },
+    {
+      "id": "action-registry",
+      "title": "Application-Layer Action Registry",
+      "path": "application-layer/registry/actions.json",
+      "facts": [
+        "Actions are registered with descriptions, authoritative paths, and policy IDs.",
+        "The registry makes a capability inspectable before an operator invokes it."
+      ]
+    },
+    {
+      "id": "mode-registry",
+      "title": "Application-Layer Mode Registry",
+      "path": "application-layer/registry/modes.json",
+      "facts": [
+        "Modes describe the contract and authority boundary for Chat, SurfaceSpec, Learning Lab, Snippet Forge, Terminal, Context Cache, Health, and social content.",
+        "Mode registration keeps production contracts distinct from conversational interaction."
+      ]
+    },
+    {
+      "id": "output-contracts",
+      "title": "Output Contracts",
+      "path": "src/contracts/outputContracts.js",
+      "facts": [
+        "Output contracts define the expected format and validation boundary for generated artifacts.",
+        "A worker can be replaced while the surrounding contract remains stable."
+      ]
+    }
+  ]
+}

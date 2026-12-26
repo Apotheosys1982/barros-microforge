@@ -1,0 +1,20 @@
+[
+  "spec_version",
+  "surface_id",
+  "surface_type",
+  "title",
+  "purpose",
+  "audience",
+  "business_context",
+  "primary_outcome",
+  "inputs",
+  "fields",
+  "sections",
+  "actions",
+  "validation_rules",
+  "outputs",
+  "receipt",
+  "security_boundaries",
+  "compiler_targets",
+  "metadata"
+]

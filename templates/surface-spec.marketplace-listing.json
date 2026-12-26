@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "marketplace-product-listing",
+  "surface_type": "marketplace_listing",
+  "title": "Marketplace Product Listing",
+  "purpose": "Present a product offer with metadata, proof, and a clear action.",
+  "audience": { "primary_user": "Potential buyer", "buyer_or_operator": "Marketplace seller", "context": "A compact product listing page." },
+  "business_context": { "industry": "digital marketplace", "use_case": "product listing", "offer": "A downloadable or reusable product", "trust_problem": "Buyers need clear scope, tags, and proof before acting." },
+  "primary_outcome": { "user_action": "Review product and choose the next action", "business_result": "The listing communicates value and captures interest", "success_state": "The user understands the offer and can proceed." },
+  "inputs": { "natural_language_request": "Create a marketplace product listing surface.", "source_notes": [], "assumptions": ["A purchase link can be added later."], "missing_info": [] },
+  "fields": [
+    { "field_id": "buyer-email", "name": "buyer_email", "label": "Email for updates", "type": "email", "required": false, "placeholder": "you@example.com", "options": [], "validation": { "rules": ["email_optional"], "error_message": "Enter a valid email or leave blank." }, "storage_key": "buyer_email" }
+  ],
+  "sections": [
+    { "section_id": "hero", "section_type": "hero", "heading": "Product title", "subheading": "Short product promise.", "body": "Describe the product, who it is for, and what it includes.", "blocks": [] },
+    { "section_id": "features", "section_type": "features", "heading": "What is included", "subheading": "A scan-friendly list of deliverables.", "body": "List files, formats, and usage notes.", "blocks": [] }
+  ],
+  "actions": [
+    { "action_id": "copy-listing", "label": "Copy listing summary", "action_type": "copy_output", "target": "hero", "success_message": "Listing summary copied." }
+  ],
+  "validation_rules": [
+    { "rule_id": "email-valid-if-present", "applies_to": "buyer-email", "rule": "email must be valid when present", "blocking": true, "message": "Enter a valid email." }
+  ],
+  "outputs": { "display": ["listing_summary"], "files": [], "storage": ["interest_receipt"], "notifications": [] },
+  "receipt": { "enabled": true, "receipt_title": "Marketplace Listing Receipt", "include_fields": ["buyer_email"], "include_timestamp": true, "include_status": true, "status_values": ["viewed", "interest_captured"] },
+  "security_boundaries": { "no_credentials": true, "no_sensitive_data_required": true, "human_review_required": true, "notes": ["Do not collect payment details in this surface."] },
+  "compiler_targets": { "php": true, "static_preview": true, "cloudflare_later": false, "netlify_static_later": true },
+  "metadata": { "tags": ["marketplace", "listing", "product"], "keywords": ["product listing", "digital marketplace"], "created_by_provider": "mock", "needs_big_model_review": true }
+}

@@ -1,0 +1,6 @@
+{
+  "task_type": "chat",
+  "description": "Chat with a selected model using the router's on-brand workspace system prompt",
+  "allowed_provider_family": ["factforge_qwen_v3_8k", "gemma4_surface", "ornith", "qwen_small", "apfel", "openrouter", "nvidia_nim", "omniroute", "ninerouter", "mock"],
+  "validation": ["non_empty_output", "no_secrets", "no_credential_requests"]
+}

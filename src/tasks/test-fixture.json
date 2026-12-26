@@ -1,0 +1,8 @@
+{
+  "task_type": "test-fixture",
+  "family": "code",
+  "output_format": "json",
+  "summary": "Generate valid and invalid test fixture objects.",
+  "allowed_provider_family": ["ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["json_parse", "json_object", "no_markdown", "no_chatty_explanation"]
+}

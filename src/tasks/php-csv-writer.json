@@ -1,0 +1,8 @@
+{
+  "task_type": "php-csv-writer",
+  "family": "code",
+  "output_format": "php",
+  "summary": "Generate one PHP function to append a validated row to a CSV file.",
+  "allowed_provider_family": ["ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["php_opening_tag", "php_lint", "no_markdown", "no_chatty_explanation"]
+}

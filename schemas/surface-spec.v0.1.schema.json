@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "surface-spec.v0.1.schema.json",
+  "title": "SurfaceSpec v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "surface_id",
+    "surface_type",
+    "title",
+    "purpose",
+    "audience",
+    "business_context",
+    "primary_outcome",
+    "inputs",
+    "fields",
+    "sections",
+    "actions",
+    "validation_rules",
+    "outputs",
+    "receipt",
+    "security_boundaries",
+    "compiler_targets",
+    "metadata"
+  ],
+  "properties": {
+    "spec_version": { "type": "string", "enum": ["0.1"] },
+    "surface_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" },
+    "surface_type": {
+      "type": "string",
+      "enum": [
+        "landing_page",
+        "lead_capture",
+        "intake_form",
+        "dashboard",
+        "calculator",
+        "receipt_page",
+        "marketplace_listing",
+        "pdf_guide_helper",
+        "workflow_tool",
+        "static_site",
+        "other"
+      ]
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_user", "buyer_or_operator", "context"],
+      "properties": {
+        "primary_user": { "type": "string" },
+        "buyer_or_operator": { "type": "string" },
+        "context": { "type": "string" }
+      }
+    },
+    "business_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["industry", "use_case", "offer", "trust_problem"],
+      "properties": {
+        "industry": { "type": "string" },
+        "use_case": { "type": "string" },
+        "offer": { "type": "string" },
+        "trust_problem": { "type": "string" }
+      }
+    },
+    "primary_outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user_action", "business_result", "success_state"],
+      "properties": {
+        "user_action": { "type": "string" },
+        "business_result": { "type": "string" },
+        "success_state": { "type": "string" }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["natural_language_request", "source_notes", "assumptions", "missing_info"],
+      "properties": {
+        "natural_language_request": { "type": "string" },
+        "source_notes": { "type": "array", "items": { "type": "string" } },
+        "assumptions": { "type": "array", "items": { "type": "string" } },
+        "missing_info": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/field" }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "validation_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/validation_rule" }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "files", "storage", "notifications"],
+      "properties": {
+        "display": { "type": "array", "items": { "type": "string" } },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "storage": { "type": "array", "items": { "type": "string" } },
+        "notifications": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "receipt_title", "include_fields", "include_timestamp", "include_status", "status_values"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "receipt_title": { "type": "string" },
+        "include_fields": { "type": "array", "items": { "type": "string" } },
+        "include_timestamp": { "type": "boolean" },
+        "include_status": { "type": "boolean" },
+        "status_values": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "security_boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["no_credentials", "no_sensitive_data_required", "human_review_required", "notes"],
+      "properties": {
+        "no_credentials": { "type": "boolean" },
+        "no_sensitive_data_required": { "type": "boolean" },
+        "human_review_required": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "compiler_targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["php", "static_preview", "cloudflare_later", "netlify_static_later"],
+      "properties": {
+        "php": { "type": "boolean" },
+        "static_preview": { "type": "boolean" },
+        "cloudflare_later": { "type": "boolean" },
+        "netlify_static_later": { "type": "boolean" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["tags", "keywords", "created_by_provider", "needs_big_model_review"],
+      "properties": {
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "created_by_provider": {
+          "type": "string",
+          "enum": ["apfel", "qwen_small", "ornith", "openrouter", "nvidia_nim", "mock"]
+        },
+        "needs_big_model_review": { "type": "boolean" },
+        "other_surface_type_reason": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field_id", "name", "label", "type", "required", "placeholder", "options", "validation", "storage_key"],
+      "properties": {
+        "field_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" },
+        "name": { "type": "string" },
+        "label": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["text", "email", "phone", "textarea", "select", "checkbox", "radio", "date", "number", "url", "hidden"]
+        },
+        "required": { "type": "boolean" },
+        "placeholder": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rules", "error_message"],
+          "properties": {
+            "rules": { "type": "array", "items": { "type": "string" } },
+            "error_message": { "type": "string" }
+          }
+        },
+        "storage_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,120}$" }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section_id", "section_type", "heading", "subheading", "body", "blocks"],
+      "properties": {
+        "section_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" },
+        "section_type": {
+          "type": "string",
+          "enum": ["hero", "problem", "solution", "proof", "features", "form", "faq", "cta", "receipt", "footer", "custom"]
+        },
+        "heading": { "type": "string" },
+        "subheading": { "type": "string" },
+        "body": { "type": "string" },
+        "blocks": { "type": "array", "items": {} }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "label", "action_type", "target", "success_message"],
+      "properties": {
+        "action_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" },
+        "label": { "type": "string" },
+        "action_type": {
+          "type": "string",
+          "enum": ["submit_form", "copy_output", "download_file", "open_modal", "navigate", "generate_receipt"]
+        },
+        "target": { "type": "string" },
+        "success_message": { "type": "string" }
+      }
+    },
+    "validation_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_id", "applies_to", "rule", "blocking", "message"],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" },
+        "applies_to": { "type": "string" },
+        "rule": { "type": "string" },
+        "blocking": { "type": "boolean" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "microforge.social-editorial-doctrine.v1",
+  "voice": {
+    "author": "John Barros",
+    "required": ["direct", "observant", "practical", "firsthand", "conversational", "confident without corporate polish", "curious", "focused on hidden structural patterns"],
+    "avoid": ["consultant", "corporate marketing department", "press release", "enterprise software brochure", "AI influencer", "generic thought leadership", "technical documentation generator"],
+    "preferredPatterns": ["I kept noticing", "It finally hit me", "The strange part is", "I thought the problem was", "What I eventually realized was", "The business is paying for", "You are not actually buying"],
+    "avoidPatterns": ["The missing piece is", "The shift you need is", "Moving past this requires", "The insight that changed everything", "We proved", "We built", "This changes everything"]
+  },
+  "rules": [
+    "Start with a recognizable business problem.",
+    "Create recognition before education.",
+    "Reframe the business problem before revealing architecture.",
+    "Reveal exactly one business truth.",
+    "Introduce exactly one architectural concept.",
+    "Use architecture to explain the business truth.",
+    "Write with transactional intent without sounding like an advertisement.",
+    "Produce authority through evidence, not hype.",
+    "Output one complete platform-agnostic post only."
+  ],
+  "claimPolicy": {
+    "forbidden": ["customer results", "deployments", "revenue", "financial losses", "legal outcomes", "benchmark results", "performance guarantees", "enterprise adoption", "security guarantees", "compliance guarantees", "guaranteed accuracy", "automatic privacy", "absolute security", "replacement of human judgment", "zero errors"],
+    "approvedPatterns": ["can reduce", "can improve", "can provide", "creates a stronger boundary", "makes the workflow more repeatable", "preserves traceability", "reduces unnecessary cloud exposure", "allows the business to retain", "provides a reusable process", "improves consistency for bounded tasks", "makes failures easier to diagnose"]
+  },
+  "naming": {
+    "forbidden": ["MicroForge", "our platform", "our app", "our system", "the platform we built", "the architecture of MicroForge", "our private AI platform"],
+    "rule": "Reference the canonical architecture concept directly. The product name is not required in standalone social output."
+  },
+  "output": {
+    "exactlyOnePost": true,
+    "platformAgnostic": true,
+    "minWords": 100,
+    "maxWords": 220,
+    "minParagraphs": 2,
+    "maxParagraphs": 3,
+    "noHeadings": true,
+    "noHashtags": true,
+    "noCitations": true,
+    "noAlternates": true,
+    "oneClosingBusinessQuestion": true,
+    "approvalRequired": true
+  }
+}

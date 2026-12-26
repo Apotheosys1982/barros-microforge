@@ -1,0 +1,35 @@
+[
+  {
+    "id": "surface_spec_v0_1",
+    "schemaVersion": "application-layer.surface-spec-type.v1",
+    "displayName": "SurfaceSpec v0.1",
+    "description": "Strict MicroForge JSON contract for compiler-ready user-facing surfaces.",
+    "status": "active",
+    "sourceOfTruth": "SurfaceSpec schema and validator",
+    "authoritativePaths": [
+      { "path": "schemas/surface-spec.v0.1.schema.json", "source": "JSON schema" },
+      { "path": "src/contracts/surfaceSpecValidator.js", "source": "semantic and request-fidelity validator" }
+    ],
+    "tags": ["surface-spec", "json", "contract"],
+    "metadata": {
+      "version": "0.1",
+      "requiresRequestFidelity": true
+    }
+  },
+  {
+    "id": "webmnem_role_surface_input",
+    "schemaVersion": "application-layer.surface-spec-type.v1",
+    "displayName": "WebMNEM Role Surface Input",
+    "description": "Compiler-native role proof surface mutation input consumed by webmnem-surface.",
+    "status": "active",
+    "sourceOfTruth": "WebMNEM compiler input examples and README",
+    "authoritativePaths": [
+      { "path": "@workspace/10_websites/_surface_compiler/inputs/README.md", "required": false, "source": "input docs" },
+      { "path": "@workspace/10_websites/_surface_compiler/inputs/ai-workflow-specialist.surface.json", "required": false, "source": "verified fixture" }
+    ],
+    "tags": ["webmnem", "compiler-input", "role-surface"],
+    "metadata": {
+      "schemaBridgeFromSurfaceSpec": "draft"
+    }
+  }
+]

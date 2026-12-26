@@ -1,0 +1,8 @@
+{
+  "task_type": "slug-cleanup",
+  "family": "tiny",
+  "output_format": "json",
+  "summary": "Generate a safe slug or filename.",
+  "allowed_provider_family": ["apfel", "ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["json_parse", "required_keys", "safe_slug", "no_markdown", "no_chatty_explanation"]
+}

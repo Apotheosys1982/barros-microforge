@@ -1,0 +1,19 @@
+{
+  "chat": "Chat with a selected local or escalation model using the router's on-brand workspace system prompt",
+  "learning-lab": "Generate a compact learning note and example for a concept or topic",
+  "surface-spec": "Generate a strict SurfaceSpec v0.1 JSON contract from natural language",
+  "php-validator": "Generate one small PHP validation function only",
+  "php-csv-writer": "Generate one small PHP function to append a validated row to CSV only",
+  "php-config-loader": "Generate one small PHP config loader only",
+  "php-receipt-renderer": "Generate one small PHP receipt renderer only",
+  "json-schema-fragment": "Generate a valid JSON Schema fragment only",
+  "appspec-fragment": "Generate a valid AppSpec JSON fragment only",
+  "css-component": "Generate one CSS component block only",
+  "js-ui-helper": "Generate one small browser JavaScript helper only",
+  "regex-parser-helper": "Generate one small parser or regex helper only",
+  "test-fixture": "Generate valid and invalid test fixtures only",
+  "metadata-tags": "Generate tags or short metadata only",
+  "screenshot-caption": "Generate a short screenshot caption only",
+  "slug-cleanup": "Generate a safe filename or slug only",
+  "receipt-object": "Generate a valid receipt JSON object only"
+}

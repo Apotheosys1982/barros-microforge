@@ -1,0 +1,563 @@
+{
+  "briefing_id": "microforge-local-ai-operator-layer",
+  "title": "MicroForge",
+  "subtitle": "Local AI Operator Layer",
+  "operator_thesis": "Models are workers. Modes are jobs. SurfaceSpecs are contracts. Context cards are memory. Receipts are proof. Compilers produce artifacts.",
+  "audience": "AI builders, solo operators, small teams, business operators, technical learners",
+  "primary_use": "Video b-roll and screen-recording explanation",
+  "visual_style": "PHP Compiler structural architecture, cinematic dark hero, remote image-backed cards, full-bleed modals, editorial explanation panels",
+  "hero": {
+    "eyebrow": "LOCAL AI OPERATOR LAYER",
+    "headline": "MicroForge is a local AI operator layer.",
+    "subheadline": "It routes local and cloud model workers through chat, SurfaceSpec, Learning Lab, Snippet Forge, context cards, receipts, and compiler-ready DSLs.",
+    "cta": "Start the briefing",
+    "secondary_cta": "Open topic tray",
+    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=82"
+  },
+  "flow": {
+    "eyebrow": "Operating flow",
+    "headline": "From prompt to receipt-backed artifact.",
+    "body": "MicroForge exists to turn AI use into local, mode-based, receipt-backed workflow execution instead of scattered conversations.",
+    "steps": [
+      {
+        "label": "01",
+        "title": "Strategic command",
+        "body": "The operator defines the target, constraints, and acceptance criteria."
+      },
+      {
+        "label": "02",
+        "title": "Codex executes",
+        "body": "Codex patches files, builds surfaces, runs checks, and records receipts."
+      },
+      {
+        "label": "03",
+        "title": "MicroForge routes",
+        "body": "The router chooses modes, workers, context, and contracts."
+      },
+      {
+        "label": "04",
+        "title": "Artifacts ship",
+        "body": "The result becomes HTML, PHP, dashboards, specs, receipts, or browser-native tools."
+      }
+    ]
+  },
+  "sections_heading": {
+    "eyebrow": "MicroForge briefing",
+    "headline": "Nineteen parts of the local operator layer.",
+    "body": "Move downward through the system: why it exists, how it was built, what each worker does, how modes structure work, and why receipts and compilers matter."
+  },
+  "final": {
+    "eyebrow": "Final thesis",
+    "headline": "The model is not the product. The operating layer is.",
+    "body": "Models are workers. Modes are jobs. SurfaceSpecs are contracts. Context cards are memory. Receipts are proof. Compilers produce artifacts."
+  },
+  "evidence_links": [
+    {
+      "label": "SurfaceSpec DSL docs",
+      "path": "docs/SURFACE_SPEC_DSL.md"
+    },
+    {
+      "label": "Surface compiler handoff report",
+      "path": "reports/SURFACE_COMPILER_HANDOFF_REPORT.md"
+    },
+    {
+      "label": "Ornith worker report",
+      "path": "reports/ORNITH_MICROFORGE_WORKER_REPORT.md"
+    },
+    {
+      "label": "FactForge Qwen 8K report",
+      "path": "reports/FACTFORGE_QWEN_8K_PROVIDER_REPORT.md"
+    },
+    {
+      "label": "Electrobun GUI build report",
+      "path": "reports/ELECTROBUN_GUI_BUILD_REPORT.md"
+    }
+  ],
+  "screen_recording_cues": {
+    "when_to_show_codex": "Show Codex when explaining source edits, compiler adapter creation, and receipt-backed changes.",
+    "when_to_show_tui": "Show the TUI when explaining operator modes and model/provider routing.",
+    "when_to_show_microforge_gui": "Show the GUI when explaining the local operator shell and mode selection.",
+    "when_to_show_model_file": "Show Modelfiles when explaining local worker conditioning and model boundaries.",
+    "when_to_show_receipt": "Show receipts when explaining proof of execution and validation.",
+    "when_to_show_context_cache": "Show context cards when explaining reusable local memory.",
+    "when_to_show_compiler": "Show compiler files when explaining DSL to artifact handoff."
+  },
+  "sections": [
+    {
+      "id": "what-microforge-is",
+      "label": "01",
+      "shortTitle": "What it is",
+      "screenTitle": "MicroForge is a local AI operator layer",
+      "summary": "A local control layer for routing models, modes, context, receipts, and compiler-ready specs.",
+      "modalTitle": "What MicroForge is",
+      "paragraphs": [
+        "MicroForge is not a chat wrapper. It is a local operating layer for turning AI work into routed, inspectable workflows.",
+        "The system treats the composer as an entry point, not the product. A request can become a chat answer, a SurfaceSpec contract, a learning sequence, a code snippet, a receipt, or a compiler handoff.",
+        "The point is to make AI work feel less like a loose conversation and more like a controllable local machine."
+      ],
+      "talkingPoints": [
+        "The model is selected labor.",
+        "The mode defines the job.",
+        "Context is attached deliberately.",
+        "Receipts prove the run.",
+        "Compilers produce artifacts."
+      ],
+      "visualCue": "request -> mode -> worker -> context -> contract -> receipt -> artifact",
+      "speakerNote": "Start here. This resets the viewer away from the idea of another chat UI.",
+      "evidencePointerOptional": "reports/LOCAL_MICRO_WORKER_ROUTER_BUILD_REPORT.md",
+      "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "why-it-exists",
+      "label": "02",
+      "shortTitle": "Why it exists",
+      "screenTitle": "AI work should not stay trapped in chat boxes",
+      "summary": "MicroForge turns scattered cloud chats, terminals, and prompts into local workflow execution.",
+      "modalTitle": "Why MicroForge exists",
+      "paragraphs": [
+        "Most AI work gets trapped in cloud chat boxes, scattered terminals, pasted prompts, and unstructured conversation history.",
+        "That creates repeated setup, weak continuity, hidden context drift, and no durable proof of what happened.",
+        "MicroForge exists to move that work into local modes, provider routing, context cards, receipts, and compiler-ready outputs."
+      ],
+      "talkingPoints": [
+        "Cloud chat is useful, but it is not an operating system.",
+        "Repeated work should become callable workflow.",
+        "Local context should be selected, not dumped.",
+        "Outputs need validation and receipts."
+      ],
+      "visualCue": "scattered chats -> local modes -> receipts -> artifacts",
+      "speakerNote": "Frame the pain before explaining the build.",
+      "evidencePointerOptional": "docs/SHARED_CONTEXT_CACHE.md",
+      "image": "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "how-it-was-built",
+      "label": "03",
+      "shortTitle": "How it was built",
+      "screenTitle": "ChatGPT commanded. Codex executed.",
+      "summary": "The developer used ChatGPT for strategy and Codex as the build executor across CLI, TUI, GUI, providers, reports, and receipts.",
+      "modalTitle": "How MicroForge was built",
+      "paragraphs": [
+        "MicroForge was built through an operator pattern: the developer used ChatGPT for strategic command and Codex as the local build executor.",
+        "Codex created and patched the CLI, TUI, GUI, launcher, bridge, provider profiles, reports, receipts, hardening passes, and compiler adapters under explicit direction.",
+        "That matters because the build process itself demonstrates the system thesis: AI work becomes more valuable when it is routed into concrete artifacts and evidence."
+      ],
+      "talkingPoints": [
+        "ChatGPT handled strategy and direction.",
+        "Codex handled repository operations.",
+        "Receipts made changes inspectable.",
+        "The project was built as an operating workflow, not one prompt."
+      ],
+      "visualCue": "strategy -> Codex execution -> files -> checks -> receipt",
+      "speakerNote": "Use this to show the human/operator relationship clearly.",
+      "evidencePointerOptional": "reports/",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "operating-surfaces",
+      "label": "04",
+      "shortTitle": "Surfaces",
+      "screenTitle": "CLI, TUI, and GUI sit over one operating layer",
+      "summary": "MicroForge is not only a desktop UI; scripts, terminal interfaces, and native controls share the same workflow backbone.",
+      "modalTitle": "The operating surfaces",
+      "paragraphs": [
+        "MicroForge has multiple control surfaces because different work needs different ergonomics.",
+        "The CLI keeps commands repeatable. The TUI makes terminal operation navigable. The native GUI gives the local operator a daily-use surface.",
+        "Those interfaces should not become separate products. They sit over the same provider routing, mode contracts, context, receipts, and artifact paths."
+      ],
+      "talkingPoints": [
+        "CLI is for repeatable commands.",
+        "TUI is for terminal operation.",
+        "GUI is for daily interaction.",
+        "The backend workflow contract stays shared."
+      ],
+      "visualCue": "CLI | TUI | GUI -> router -> receipt -> artifact",
+      "speakerNote": "Make clear that UI is a control surface, not the source of truth.",
+      "evidencePointerOptional": "desktop-electrobun/",
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "model-workforce",
+      "label": "05",
+      "shortTitle": "Workers",
+      "screenTitle": "Models are workers",
+      "summary": "MicroForge treats models as assigned labor with different roles, limits, and jobs.",
+      "modalTitle": "Models are workers",
+      "paragraphs": [
+        "The model is not the whole product. In MicroForge, the model is selected labor assigned to a task.",
+        "Different models have different strengths, costs, context behavior, privacy properties, and failure modes.",
+        "The routing layer matters because it chooses the worker based on the job instead of pretending one model should do everything."
+      ],
+      "talkingPoints": [
+        "Worker choice follows the task.",
+        "Small local models can handle small local jobs.",
+        "Heavier models can handle implementation tasks.",
+        "Cloud models remain escalation lanes."
+      ],
+      "visualCue": "task -> worker policy -> selected model -> bounded output",
+      "speakerNote": "Do not name every model here. This is the general doctrine.",
+      "evidencePointerOptional": "src/providers/",
+      "image": "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "factforge-qwen-8k",
+      "label": "06",
+      "shortTitle": "FactForge",
+      "screenTitle": "FactForge Qwen 8K is the warm local context worker",
+      "summary": "A Qwen-based local worker hardened with Modelfile settings, 8K context, Flash Attention, q8 KV cache, and MicroForge runtime context.",
+      "modalTitle": "FactForge Qwen 8K",
+      "paragraphs": [
+        "FactForge Qwen is the default warm local context worker in the MicroForge lane.",
+        "It is based on Qwen and hardened through an Ollama Modelfile, an 8K context target, Flash Attention, q8 KV cache, and MicroForge runtime context.",
+        "Its job is not to be a giant coding agent. Its lane is local context, grounded recall, compact answers, inventory-aware responses, and workspace-aware continuity."
+      ],
+      "talkingPoints": [
+        "Qwen-based local worker.",
+        "8K context target.",
+        "Flash Attention and q8 KV cache lane.",
+        "Good for grounded local context.",
+        "Not the default for broad repo-wide implementation."
+      ],
+      "visualCue": "local inventory -> Qwen worker -> grounded answer -> receipt",
+      "speakerNote": "This is the warm memory/context worker explanation.",
+      "evidencePointerOptional": "reports/FACTFORGE_QWEN_8K_PROVIDER_REPORT.md",
+      "image": "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "ornith-microforge",
+      "label": "07",
+      "shortTitle": "Ornith",
+      "screenTitle": "Ornith MicroForge is the local coding worker",
+      "summary": "A guarded heavier local implementation lane for snippets, validators, code patches, fixtures, and small deterministic tasks.",
+      "modalTitle": "Ornith MicroForge",
+      "paragraphs": [
+        "Ornith is the heavier local coding and implementation worker in the MicroForge setup.",
+        "Its lane is Snippet Forge, PHP validators, code patches, test fixtures, and small implementation tasks where a local coding worker is useful.",
+        "It is intentionally guarded. It should only run when explicitly enabled, with compact context and bounded task contracts."
+      ],
+      "talkingPoints": [
+        "Useful for small implementation work.",
+        "Good for validators and targeted code fragments.",
+        "Requires explicit enablement.",
+        "Should not receive giant repo dumps.",
+        "Outputs still need validation."
+      ],
+      "visualCue": "bounded code task -> Ornith -> patch or fixture -> validation",
+      "speakerNote": "Position Ornith as a worker, not a replacement for Codex.",
+      "evidencePointerOptional": "reports/ORNITH_MICROFORGE_WORKER_REPORT.md",
+      "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "apfel-apple-foundation-model",
+      "label": "08",
+      "shortTitle": "Apfel",
+      "screenTitle": "Apfel exposes the Apple on-device worker",
+      "summary": "An Apple Foundation Model lane conditioned through system files, provider profiles, prompt budgets, and artifact roles.",
+      "modalTitle": "Apfel / Apple Foundation Model",
+      "paragraphs": [
+        "Apfel exposes Apple’s on-device foundation model lane inside the local operator system.",
+        "It does not use Ollama Modelfiles, so MicroForge gives it a system file, provider profile, prompt budget, and conversation or artifact role.",
+        "That makes it useful for small local work where privacy and responsiveness matter more than heavy reasoning or large code generation."
+      ],
+      "talkingPoints": [
+        "Apple on-device foundation model lane.",
+        "No Ollama Modelfile.",
+        "Conditioned through system files and provider profile.",
+        "Best for short private local work.",
+        "Prompt budgets keep it bounded."
+      ],
+      "visualCue": "Apfel system file -> local model -> short artifact -> receipt",
+      "speakerNote": "Make this distinct from FactForge and Ornith.",
+      "evidencePointerOptional": "audit/apfel-foundation-hardening/",
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "cloud-escalation",
+      "label": "09",
+      "shortTitle": "Cloud",
+      "screenTitle": "Cloud models are escalation, not default",
+      "summary": "OpenRouter and NVIDIA NIM remain available, but MicroForge should not spend cloud calls on every small task.",
+      "modalTitle": "Cloud escalation",
+      "paragraphs": [
+        "MicroForge can use cloud providers when the local lane is not the right fit.",
+        "OpenRouter and NVIDIA NIM are escalation lanes for larger, harder, or more nuanced tasks that need stronger model capacity.",
+        "The important distinction is that cloud is deliberate. The provider choice should be visible, recorded, and tied to the task contract."
+      ],
+      "talkingPoints": [
+        "Local first for routine bounded work.",
+        "Cloud escalation for harder tasks.",
+        "Provider choice should be explicit.",
+        "Receipts record endpoint and model.",
+        "Contracts travel across providers."
+      ],
+      "visualCue": "local limit -> escalation policy -> cloud worker -> receipt",
+      "speakerNote": "This is the cost/control part of the story.",
+      "evidencePointerOptional": "reports/OPENROUTER_PROVIDER_REPORT.md",
+      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "layered-local-context-conditioning",
+      "label": "10",
+      "shortTitle": "Conditioning",
+      "screenTitle": "Local context is layered, not dumped",
+      "summary": "Modelfiles, Apfel system files, runtime prompts, context cards, and receipts condition model behavior without retraining weights.",
+      "modalTitle": "Layered local context conditioning",
+      "paragraphs": [
+        "MicroForge makes models more useful by controlling the layers around them, not by pretending their weights changed.",
+        "Ollama workers can use Modelfiles. Apfel can use system files and provider profiles. Runtime prompts define the immediate task. Context cards add selected continuity. Receipts record the result.",
+        "Together, those layers make a local worker feel workspace-aware without dumping full chat history into every prompt."
+      ],
+      "talkingPoints": [
+        "Modelfiles condition Ollama workers.",
+        "System files condition Apfel.",
+        "Runtime prompts define the current job.",
+        "Context cards add selected memory.",
+        "Receipts make the behavior inspectable."
+      ],
+      "visualCue": "model file -> runtime prompt -> context card -> receipt",
+      "speakerNote": "This explains why local models can feel useful without retraining.",
+      "evidencePointerOptional": "docs/SHARED_CONTEXT_CACHE.md",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "chat-mode",
+      "label": "11",
+      "shortTitle": "Chat",
+      "screenTitle": "Chat is one mode",
+      "summary": "Conversation is still useful, but it is one operating lane rather than the entire system.",
+      "modalTitle": "Chat mode",
+      "paragraphs": [
+        "Chat mode exists for thinking, explaining, asking questions, and interacting with local or cloud workers.",
+        "The difference is that chat is no longer treated as the whole system. It is one lane alongside SurfaceSpec, Learning Lab, Snippet Forge, Context Cache, and receipts.",
+        "That keeps freeform conversation available without letting it swallow structured work."
+      ],
+      "talkingPoints": [
+        "Chat is for thinking and explanation.",
+        "It can use local or cloud workers.",
+        "It should not replace structured modes.",
+        "Mode boundaries prevent drift."
+      ],
+      "visualCue": "question -> chat mode -> answer -> optional receipt",
+      "speakerNote": "Use this to calm the distinction: chat still exists, it just is not everything.",
+      "evidencePointerOptional": "src/modes/",
+      "image": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "surfacespec-mode",
+      "label": "12",
+      "shortTitle": "SurfaceSpec",
+      "screenTitle": "SurfaceSpec turns requests into JSON contracts",
+      "summary": "Plain-language requests become strict DSL contracts that can be validated, repaired, and compiled.",
+      "modalTitle": "SurfaceSpec mode",
+      "paragraphs": [
+        "SurfaceSpec mode turns a plain-language request into a structured JSON DSL contract.",
+        "That contract can describe audience, goal, visual style, sections, image policy, interaction requirements, validation expectations, and deployment policy.",
+        "The model fills the contract. The validator checks it. The compiler builds from it."
+      ],
+      "talkingPoints": [
+        "Plain language becomes structured JSON.",
+        "The DSL is inspectable.",
+        "Broken specs can be repaired.",
+        "The compiler consumes the accepted source.",
+        "The artifact is not the source of truth."
+      ],
+      "visualCue": "plain request -> SurfaceSpec -> validation -> compiler",
+      "speakerNote": "This is where to connect MicroForge back to the website compiler architecture.",
+      "evidencePointerOptional": "docs/SURFACE_SPEC_DSL.md",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "learning-lab",
+      "label": "13",
+      "shortTitle": "Learning Lab",
+      "screenTitle": "Learning Lab explains code and workflows",
+      "summary": "A mode for local learning, explanation, small examples, and operator understanding.",
+      "modalTitle": "Learning Lab",
+      "paragraphs": [
+        "Learning Lab is the mode for understanding the system rather than producing a final artifact immediately.",
+        "The operator can ask models to explain code, workflows, architecture, and concepts with small examples.",
+        "That is valuable because a local operator layer should not be a black box. It should help the operator understand the machine they are building."
+      ],
+      "talkingPoints": [
+        "Explains code and workflows.",
+        "Uses small examples.",
+        "Supports local learning.",
+        "Keeps explanation separate from production generation."
+      ],
+      "visualCue": "question -> explanation mode -> example -> operator understanding",
+      "speakerNote": "Use this for the education angle.",
+      "evidencePointerOptional": "src/modes/learning-lab",
+      "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "snippet-forge",
+      "label": "14",
+      "shortTitle": "Snippet Forge",
+      "screenTitle": "Snippet Forge produces bounded code artifacts",
+      "summary": "A controlled lane for small snippets, validators, patch plans, and implementation fragments.",
+      "modalTitle": "Snippet Forge",
+      "paragraphs": [
+        "Snippet Forge is for bounded code artifacts, not uncontrolled repo-wide generation.",
+        "It can produce small snippets, validators, patch plans, test fixtures, and implementation fragments where the scope is clear.",
+        "That makes it a safer place to use local coding workers like Ornith because the task shape is smaller and the expected output is constrained."
+      ],
+      "talkingPoints": [
+        "Small snippets.",
+        "Validators and fixtures.",
+        "Patch plans.",
+        "Implementation fragments.",
+        "Guarded scope."
+      ],
+      "visualCue": "small code need -> Snippet Forge -> bounded artifact -> validation",
+      "speakerNote": "Explain why this is not the same as asking a model to rewrite a repo.",
+      "evidencePointerOptional": "src/modes/snippet-forge",
+      "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "context-cache",
+      "label": "15",
+      "shortTitle": "Context Cache",
+      "screenTitle": "Context cards are loadable memory",
+      "summary": "Compact continuity records selected when useful; not magic memory and not full transcript dumping.",
+      "modalTitle": "Context Cache",
+      "paragraphs": [
+        "Context Cache turns useful work into compact local continuity records.",
+        "A context card can remember an artifact, decision, run, issue, or project state without dragging an entire chat history into every task.",
+        "The key is selection. Context cards are loaded when useful, not sprayed across every prompt by default."
+      ],
+      "talkingPoints": [
+        "Cards compress prior work.",
+        "They are selected deliberately.",
+        "They reduce prompt bloat.",
+        "They support continuity without full transcript dumps."
+      ],
+      "visualCue": "artifact -> context card -> selected future context",
+      "speakerNote": "Be clear: this is not magic memory.",
+      "evidencePointerOptional": "src/context/contextCards.js",
+      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "receipts",
+      "label": "16",
+      "shortTitle": "Receipts",
+      "screenTitle": "Receipts are proof of work",
+      "summary": "Every serious run should record provider, mode, context, validation, repair, artifact path, and status.",
+      "modalTitle": "Receipts",
+      "paragraphs": [
+        "Receipts separate work from claims about work.",
+        "A serious run should record the provider, model, mode, context, validation, repair attempts, artifact path, errors, status, and next action.",
+        "That turns AI output into operational evidence. It also prevents false green runs where the system says complete while the artifact fails inspection."
+      ],
+      "talkingPoints": [
+        "Provider and model recorded.",
+        "Mode and context recorded.",
+        "Validation status recorded.",
+        "Artifact path recorded.",
+        "False completion becomes harder."
+      ],
+      "visualCue": "run -> validation -> artifact path -> receipt",
+      "speakerNote": "This is the trust layer.",
+      "evidencePointerOptional": "receipts/",
+      "image": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "compiler-handoff",
+      "label": "17",
+      "shortTitle": "Compiler",
+      "screenTitle": "The model fills the contract; the compiler builds the artifact",
+      "summary": "DSL contracts become HTML, PHP, browser dashboards, or runtime artifacts through deterministic compilers.",
+      "modalTitle": "Compiler handoff",
+      "paragraphs": [
+        "The goal is not to make the model hand-write every final artifact.",
+        "The stronger pattern is to let the model fill a strict source contract, then hand that contract to a deterministic compiler.",
+        "That compiler can produce HTML pages, PHP packages, browser dashboards, video briefing pages, validators, and receipts with consistent structure."
+      ],
+      "talkingPoints": [
+        "The DSL is the source of truth.",
+        "The compiler owns the artifact.",
+        "Generated output can be replaced.",
+        "Structure becomes repeatable.",
+        "Validation happens around the handoff."
+      ],
+      "visualCue": "DSL -> compiler -> HTML/PHP/dashboard -> validation",
+      "speakerNote": "This is the architecture bridge into all the site/compiler work.",
+      "evidencePointerOptional": "video-briefing-pages/compiler/compileVideoBriefing.js",
+      "image": "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "why-this-matters",
+      "label": "18",
+      "shortTitle": "Why it matters",
+      "screenTitle": "Local-first AI infrastructure changes the workflow",
+      "summary": "Lower cloud dependency, better privacy, repeatable outputs, controlled context, and owned workflow infrastructure.",
+      "modalTitle": "Why this matters",
+      "paragraphs": [
+        "MicroForge matters because it points toward local-first AI infrastructure for real business work.",
+        "Solo operators, small teams, and businesses need lower cloud dependency, better privacy, repeatable workflows, controlled context, structured outputs, and ownership over the workflow machinery.",
+        "That is different from buying another chat subscription. It is building a local operating layer around the work."
+      ],
+      "talkingPoints": [
+        "Less default cloud dependency.",
+        "Better privacy boundaries.",
+        "Repeatable workflow outputs.",
+        "Controlled local context.",
+        "Owned infrastructure."
+      ],
+      "visualCue": "business mess -> local AI workflow -> owned artifact",
+      "speakerNote": "This ties the technical architecture to business value.",
+      "evidencePointerOptional": "reports/",
+      "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=82"
+    },
+    {
+      "id": "final-thesis",
+      "label": "19",
+      "shortTitle": "Doctrine",
+      "screenTitle": "Models are workers. Modes are jobs.",
+      "summary": "SurfaceSpecs are contracts. Context cards are memory. Receipts are proof. Compilers produce artifacts.",
+      "modalTitle": "The operating doctrine",
+      "paragraphs": [
+        "The MicroForge doctrine is simple: models are workers, modes are jobs, SurfaceSpecs are contracts, context cards are memory, receipts are proof, and compilers produce artifacts.",
+        "That sentence compresses the entire architecture into an operating rule.",
+        "The value is not a single model or a prettier chat window. The value is the machinery that turns AI use into structured, inspectable, reusable work."
+      ],
+      "talkingPoints": [
+        "Models are workers.",
+        "Modes are jobs.",
+        "SurfaceSpecs are contracts.",
+        "Context cards are memory.",
+        "Receipts are proof."
+      ],
+      "visualCue": "worker + mode + contract + memory + receipt + compiler",
+      "speakerNote": "Close here. This is the line to repeat.",
+      "evidencePointerOptional": "reports/VIDEO_BRIEFING_COMPILER_RUN_REPORT.md",
+      "image": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=82"
+    }
+  ],
+  "modal_cards": [
+    "what-microforge-is",
+    "why-it-exists",
+    "how-it-was-built",
+    "operating-surfaces",
+    "model-workforce",
+    "factforge-qwen-8k",
+    "ornith-microforge",
+    "apfel-apple-foundation-model",
+    "cloud-escalation",
+    "layered-local-context-conditioning",
+    "chat-mode",
+    "surfacespec-mode",
+    "learning-lab",
+    "snippet-forge",
+    "context-cache",
+    "receipts",
+    "compiler-handoff",
+    "why-this-matters",
+    "final-thesis"
+  ],
+  "speaker_notes": [
+    "Use the hero to establish MicroForge as a local AI operator layer.",
+    "Scroll topic by topic; do not merge major concepts.",
+    "Open one full-bleed modal per topic and explain it as a mini editorial article.",
+    "Do not show production notes on the visible page."
+  ]
+}

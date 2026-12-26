@@ -1,0 +1,149 @@
+[
+  {
+    "id": "microforge_cli",
+    "schemaVersion": "application-layer.tool.v1",
+    "displayName": "MicroForge CLI",
+    "description": "Node CLI entrypoint for MicroForge commands.",
+    "status": "active",
+    "sourceOfTruth": "src/index.js and package.json scripts",
+    "authoritativePaths": [
+      {
+        "path": "src/index.js",
+        "source": "CLI implementation"
+      },
+      {
+        "path": "package.json",
+        "source": "npm scripts"
+      }
+    ],
+    "tags": [
+      "cli",
+      "node",
+      "microforge"
+    ],
+    "metadata": {
+      "command": "npm",
+      "requirement": "required"
+    }
+  },
+  {
+    "id": "webmnem_surface_cli",
+    "schemaVersion": "application-layer.tool.v1",
+    "displayName": "webmnem-surface CLI",
+    "description": "Compiler CLI for WebMNEM surface branch artifacts.",
+    "status": "active",
+    "sourceOfTruth": "webmnem-surface skill and CLI doctor",
+    "authoritativePaths": [
+      {
+        "path": "@home/.codex/skills/webmnem-surface/SKILL.md",
+        "required": false,
+        "source": "skill"
+      }
+    ],
+    "tags": [
+      "compiler",
+      "cli"
+    ],
+    "metadata": {
+      "command": "webmnem-surface",
+      "requirement": "optional"
+    }
+  },
+  {
+    "id": "embedded_terminal",
+    "schemaVersion": "application-layer.tool.v1",
+    "displayName": "Embedded Terminal",
+    "description": "MicroForge PTY terminal transport for interactive shell and compiler operation.",
+    "status": "active",
+    "sourceOfTruth": "src/terminal and audit reports",
+    "authoritativePaths": [
+      {
+        "path": "src/terminal",
+        "source": "terminal backend"
+      }
+    ],
+    "tags": [
+      "terminal",
+      "pty"
+    ],
+    "metadata": {
+      "command": "zsh",
+      "requirement": "required"
+    }
+  },
+  {
+    "id": "pi_cli",
+    "schemaVersion": "application-layer.tool.v1",
+    "displayName": "Pi CLI",
+    "description": "Local coding-agent harness CLI with AGENTS.md workspace context support.",
+    "status": "active",
+    "sourceOfTruth": "pi --help and ~/.pi/agent config",
+    "authoritativePaths": [
+      {
+        "path": "@home/.pi/agent/models.json",
+        "required": false,
+        "source": "Pi model config"
+      },
+      {
+        "path": "@home/.pi/agent/settings.json",
+        "required": false,
+        "source": "Pi settings"
+      }
+    ],
+    "tags": [
+      "agent",
+      "pi",
+      "cli"
+    ],
+    "metadata": {
+      "command": "pi",
+      "requirement": "optional"
+    }
+  },
+  {
+    "id": "codex_cli",
+    "schemaVersion": "application-layer.tool.v1",
+    "displayName": "Codex CLI",
+    "description": "Codex command-line harness for coding-agent execution.",
+    "status": "active",
+    "sourceOfTruth": "terminal check",
+    "authoritativePaths": [
+      {
+        "path": "audit/embedded-terminal-implementation/EMBEDDED_TERMINAL_BUILD_REPORT.md",
+        "source": "terminal audit"
+      }
+    ],
+    "tags": [
+      "agent",
+      "codex",
+      "cli"
+    ],
+    "metadata": {
+      "command": "codex",
+      "requirement": "optional"
+    }
+  },
+  {
+    "id": "ollama_cli",
+    "schemaVersion": "application-layer.tool.v1",
+    "displayName": "Ollama CLI",
+    "description": "Local model inventory and runtime command surface.",
+    "status": "active",
+    "sourceOfTruth": "Ollama CLI inventory",
+    "authoritativePaths": [
+      {
+        "path": "@home/.ollama/models",
+        "required": false,
+        "source": "model store"
+      }
+    ],
+    "tags": [
+      "ollama",
+      "model-runtime"
+    ],
+    "metadata": {
+      "command": "ollama",
+      "requirement": "optional"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "task_type": "appspec-fragment",
+  "family": "tiny",
+  "output_format": "json",
+  "summary": "Generate a valid AppSpec JSON fragment.",
+  "allowed_provider_family": ["apfel", "ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["json_parse", "json_object", "no_markdown", "no_chatty_explanation"]
+}

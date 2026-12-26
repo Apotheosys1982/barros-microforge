@@ -1,0 +1,911 @@
+[
+  {
+    "id": "codex_workspace_contains_microforge",
+    "type": "workspace_contains_project",
+    "fromType": "workspace",
+    "fromId": "codex_workspace",
+    "toType": "project",
+    "toId": "microforge",
+    "evidence": "MicroForge repository lives under @project."
+  },
+  {
+    "id": "codex_workspace_contains_webmnem_surface_compiler",
+    "type": "workspace_contains_project",
+    "fromType": "workspace",
+    "fromId": "codex_workspace",
+    "toType": "project",
+    "toId": "webmnem_surface_compiler",
+    "evidence": "WebMNEM compiler root and webmnem-surface skill were inspected."
+  },
+  {
+    "id": "codex_workspace_contains_video_briefing_pages",
+    "type": "workspace_contains_project",
+    "fromType": "workspace",
+    "fromId": "codex_workspace",
+    "toType": "project",
+    "toId": "video_briefing_pages",
+    "evidence": "video-briefing-pages compiler scripts and briefing page input were inspected."
+  },
+  {
+    "id": "microforge_exposes_live_repository_files",
+    "type": "project_exposes_source",
+    "fromType": "project",
+    "fromId": "microforge",
+    "toType": "contextSource",
+    "toId": "live_repository_files",
+    "evidence": "Live MicroForge files are the highest local authority for this project."
+  },
+  {
+    "id": "microforge_exposes_agents_doctrine",
+    "type": "project_exposes_source",
+    "fromType": "project",
+    "fromId": "microforge",
+    "toType": "contextSource",
+    "toId": "workspace_doctrine_agents_md",
+    "evidence": "AGENTS.md defines workspace doctrine for MicroForge-adjacent agents."
+  },
+  {
+    "id": "microforge_exposes_shared_context_cache",
+    "type": "project_exposes_source",
+    "fromType": "project",
+    "fromId": "microforge",
+    "toType": "contextSource",
+    "toId": "shared_context_cache",
+    "evidence": "Shared Context Cache files exist in context/cache.jsonl and context/index.json."
+  },
+  {
+    "id": "microforge_exposes_receipts",
+    "type": "project_exposes_source",
+    "fromType": "project",
+    "fromId": "microforge",
+    "toType": "contextSource",
+    "toId": "receipts",
+    "evidence": "MicroForge task and hardening receipts are written under receipts/."
+  },
+  {
+    "id": "microforge_exposes_reports",
+    "type": "project_exposes_source",
+    "fromType": "project",
+    "fromId": "microforge",
+    "toType": "contextSource",
+    "toId": "reports",
+    "evidence": "MicroForge reports are written under reports/."
+  },
+  {
+    "id": "live_repository_files_support_microforge",
+    "type": "context_source_supports_project",
+    "fromType": "contextSource",
+    "fromId": "live_repository_files",
+    "toType": "project",
+    "toId": "microforge",
+    "evidence": "Repository files are the primary evidence source for MicroForge."
+  },
+  {
+    "id": "receipts_support_microforge",
+    "type": "context_source_supports_project",
+    "fromType": "contextSource",
+    "fromId": "receipts",
+    "toType": "project",
+    "toId": "microforge",
+    "evidence": "Receipts record provider runs, exports, tests, and hardening execution."
+  },
+  {
+    "id": "reports_support_microforge",
+    "type": "context_source_supports_project",
+    "fromType": "contextSource",
+    "fromId": "reports",
+    "toType": "project",
+    "toId": "microforge",
+    "evidence": "Reports summarize verified state for providers, workers, desktop, terminal, and hardening."
+  },
+  {
+    "id": "factforge_qwen_v3_8k_served_by_ollama",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "provider",
+    "toId": "ollama",
+    "evidence": "Worker metadata and Modelfile use Ollama model factforge-qwen:v3-8k."
+  },
+  {
+    "id": "factforge_qwen_v3_served_by_ollama",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3",
+    "toType": "provider",
+    "toId": "ollama",
+    "evidence": "Worker metadata and Modelfile use Ollama model factforge-qwen:v3."
+  },
+  {
+    "id": "ornith_microforge_v2_served_by_ollama",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "ornith_microforge_v2",
+    "toType": "provider",
+    "toId": "ollama",
+    "evidence": "Ornith MicroForge worker is an Ollama worker backed by ornith:9b."
+  },
+  {
+    "id": "gemma4_surface_briefing_v1_served_by_ollama",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "gemma4_surface_briefing_v1",
+    "toType": "provider",
+    "toId": "ollama",
+    "evidence": "Gemma 4 Surface Briefing worker is an Ollama worker backed by gemma4:e2b-it-qat."
+  },
+  {
+    "id": "deepseek_microforge_v1_served_by_ollama",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "deepseek_microforge_v1",
+    "toType": "provider",
+    "toId": "ollama",
+    "evidence": "DeepSeek MicroForge worker is an Ollama worker backed by deepseek-r1:1.5b."
+  },
+  {
+    "id": "apfel_foundation_worker_v1_served_by_apfel_cli",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "apfel_foundation_worker_v1",
+    "toType": "provider",
+    "toId": "apfel_cli",
+    "evidence": "Apfel worker is exposed through Apfel CLI/profile and provider reports."
+  },
+  {
+    "id": "qwen_small_served_by_ollama",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "qwen_small",
+    "toType": "provider",
+    "toId": "ollama",
+    "evidence": "qwen_small provider implementation targets qwen2.5:1.5b in Ollama."
+  },
+  {
+    "id": "openrouter_gpt_oss_20b_free_served_by_openrouter",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "openrouter_gpt_oss_20b_free",
+    "toType": "provider",
+    "toId": "openrouter",
+    "evidence": "OpenRouter worker metadata and provider config use openai/gpt-oss-20b:free."
+  },
+  {
+    "id": "nvidia_nim_llama_3_1_8b_served_by_nim",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "nvidia_nim_llama_3_1_8b",
+    "toType": "provider",
+    "toId": "nvidia_nim",
+    "evidence": "NVIDIA NIM worker metadata and provider config use meta/llama-3.1-8b-instruct."
+  },
+  {
+    "id": "mock_contract_fixture_served_by_mock",
+    "type": "worker_served_by_provider",
+    "fromType": "worker",
+    "fromId": "mock_contract_fixture",
+    "toType": "provider",
+    "toId": "mock",
+    "evidence": "Mock provider implementation is deterministic and explicit."
+  },
+  {
+    "id": "factforge_qwen_v3_8k_uses_profile",
+    "type": "worker_uses_model_profile",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "modelProfile",
+    "toId": "factforge_qwen_v3_8k_profile",
+    "evidence": "Worker metadata and Modelfile share the same Ollama tag."
+  },
+  {
+    "id": "ornith_microforge_v2_uses_profile",
+    "type": "worker_uses_model_profile",
+    "fromType": "worker",
+    "fromId": "ornith_microforge_v2",
+    "toType": "modelProfile",
+    "toId": "ornith_microforge_v2_profile",
+    "evidence": "Worker metadata and Modelfile share the same Ollama tag."
+  },
+  {
+    "id": "gemma4_surface_briefing_v1_uses_profile",
+    "type": "worker_uses_model_profile",
+    "fromType": "worker",
+    "fromId": "gemma4_surface_briefing_v1",
+    "toType": "modelProfile",
+    "toId": "gemma4_surface_briefing_v1_profile",
+    "evidence": "Worker metadata and Modelfile share the same Ollama tag."
+  },
+  {
+    "id": "deepseek_microforge_v1_uses_profile",
+    "type": "worker_uses_model_profile",
+    "fromType": "worker",
+    "fromId": "deepseek_microforge_v1",
+    "toType": "modelProfile",
+    "toId": "deepseek_microforge_v1_profile",
+    "evidence": "Worker metadata and Modelfile share the same Ollama tag."
+  },
+  {
+    "id": "factforge_qwen_v3_8k_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "FactForge is the default local chat and context worker."
+  },
+  {
+    "id": "factforge_qwen_v3_8k_allowed_surface",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "mode",
+    "toId": "surface_spec",
+    "evidence": "FactForge is configured for SurfaceSpec generation and validation loops."
+  },
+  {
+    "id": "factforge_qwen_v3_8k_allowed_learning",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "mode",
+    "toId": "learning_lab",
+    "evidence": "Learning Lab uses local chat-style worker flow and context cards."
+  },
+  {
+    "id": "factforge_qwen_v3_8k_allowed_snippet",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "mode",
+    "toId": "snippet_forge",
+    "evidence": "FactForge can run bounded snippet tasks through router contracts."
+  },
+  {
+    "id": "ornith_microforge_v2_allowed_snippet",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "ornith_microforge_v2",
+    "toType": "mode",
+    "toId": "snippet_forge",
+    "evidence": "Ornith worker report verifies live PHP validator contract test."
+  },
+  {
+    "id": "ornith_microforge_v2_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "ornith_microforge_v2",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "Ornith is selectable deliberately as a local model worker."
+  },
+  {
+    "id": "gemma4_surface_briefing_v1_allowed_surface",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "gemma4_surface_briefing_v1",
+    "toType": "mode",
+    "toId": "surface_spec",
+    "evidence": "Gemma worker report verifies SurfaceSpec contract test."
+  },
+  {
+    "id": "gemma4_surface_briefing_v1_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "gemma4_surface_briefing_v1",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "Gemma worker role includes chat, receipts, context summaries, and briefing copy."
+  },
+  {
+    "id": "deepseek_microforge_v1_allowed_surface",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "deepseek_microforge_v1",
+    "toType": "mode",
+    "toId": "surface_spec",
+    "evidence": "DeepSeek is configured for deliberate SurfaceSpec and structured artifact selection."
+  },
+  {
+    "id": "deepseek_microforge_v1_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "deepseek_microforge_v1",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "DeepSeek is configured for deliberate grounded chat selection."
+  },
+  {
+    "id": "deepseek_microforge_v1_allowed_learning",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "deepseek_microforge_v1",
+    "toType": "mode",
+    "toId": "learning_lab",
+    "evidence": "DeepSeek is configured for deliberate Learning Lab selection."
+  },
+  {
+    "id": "apfel_foundation_worker_v1_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "apfel_foundation_worker_v1",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "Apfel provider has been used for local TUI chat/JSON tasks."
+  },
+  {
+    "id": "qwen_small_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "qwen_small",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "Qwen small provider remains available as lightweight local fallback."
+  },
+  {
+    "id": "openrouter_worker_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "openrouter_gpt_oss_20b_free",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "Cloud chat is allowed only by explicit selection/guardrail."
+  },
+  {
+    "id": "nvidia_nim_worker_allowed_chat",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "nvidia_nim_llama_3_1_8b",
+    "toType": "mode",
+    "toId": "chat",
+    "evidence": "NIM chat is allowed only by explicit selection/guardrail."
+  },
+  {
+    "id": "mock_worker_allowed_all_contract_modes",
+    "type": "worker_allowed_in_mode",
+    "fromType": "worker",
+    "fromId": "mock_contract_fixture",
+    "toType": "mode",
+    "toId": "surface_spec",
+    "evidence": "Mock provider is used for explicit contract test fixture flows."
+  },
+  {
+    "id": "chat_permits_run_chat",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "chat",
+    "toType": "action",
+    "toId": "run_chat",
+    "evidence": "Chat mode runs router chat tasks."
+  },
+  {
+    "id": "surface_permits_generate_surface_spec",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "surface_spec",
+    "toType": "action",
+    "toId": "generate_surface_spec",
+    "evidence": "SurfaceSpec mode generates contract-bound JSON specs."
+  },
+  {
+    "id": "surface_permits_validate_surface_spec",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "surface_spec",
+    "toType": "action",
+    "toId": "validate_surface_spec",
+    "evidence": "SurfaceSpec mode validates structure and request fidelity."
+  },
+  {
+    "id": "surface_permits_export_surface_spec",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "surface_spec",
+    "toType": "action",
+    "toId": "export_surface_spec",
+    "evidence": "SurfaceSpec mode exports validated specs for compiler handoff."
+  },
+  {
+    "id": "learning_permits_run_learning_lab",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "learning_lab",
+    "toType": "action",
+    "toId": "run_learning_lab",
+    "evidence": "Learning Lab runs compact explanation/example tasks."
+  },
+  {
+    "id": "snippet_permits_run_snippet",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "snippet_forge",
+    "toType": "action",
+    "toId": "run_snippet",
+    "evidence": "Snippet Forge runs bounded code tasks through output contracts."
+  },
+  {
+    "id": "terminal_permits_open_terminal",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "terminal",
+    "toType": "action",
+    "toId": "open_terminal",
+    "evidence": "Terminal mode creates MicroForge-owned PTY sessions."
+  },
+  {
+    "id": "surface_spec_v0_1_targets_microforge_export",
+    "type": "surface_spec_targets_compiler",
+    "fromType": "surfaceSpecType",
+    "fromId": "surface_spec_v0_1",
+    "toType": "compiler",
+    "toId": "microforge_surface_export_handoff",
+    "evidence": "surfaceExport validates SurfaceSpec v0.1 then copies it into scratch/review/ready-for-compiler."
+  },
+  {
+    "id": "webmnem_surface_input_targets_webmnem_compiler",
+    "type": "surface_spec_targets_compiler",
+    "fromType": "surfaceSpecType",
+    "fromId": "webmnem_role_surface_input",
+    "toType": "compiler",
+    "toId": "webmnem_surface_branch_compiler",
+    "evidence": "webmnem-surface compile consumes compiler-native role surface input fixtures."
+  },
+  {
+    "id": "microforge_export_consumes_surface_spec_v0_1",
+    "type": "compiler_consumes_schema",
+    "fromType": "compiler",
+    "fromId": "microforge_surface_export_handoff",
+    "toType": "surfaceSpecType",
+    "toId": "surface_spec_v0_1",
+    "evidence": "surfaceExport validates SurfaceSpec v0.1 before exporting."
+  },
+  {
+    "id": "webmnem_compiler_consumes_role_surface_input",
+    "type": "compiler_consumes_schema",
+    "fromType": "compiler",
+    "fromId": "webmnem_surface_branch_compiler",
+    "toType": "surfaceSpecType",
+    "toId": "webmnem_role_surface_input",
+    "evidence": "webmnem-surface compile requires WebMNEM role surface input."
+  },
+  {
+    "id": "microforge_export_produces_ready_surface_spec",
+    "type": "compiler_produces_artifact_type",
+    "fromType": "compiler",
+    "fromId": "microforge_surface_export_handoff",
+    "toType": "artifactType",
+    "toId": "ready_for_compiler_surface_spec",
+    "evidence": "surfaceExport writes a validated copy into scratch/review/ready-for-compiler."
+  },
+  {
+    "id": "webmnem_compiler_produces_surface_run",
+    "type": "compiler_produces_artifact_type",
+    "fromType": "compiler",
+    "fromId": "webmnem_surface_branch_compiler",
+    "toType": "artifactType",
+    "toId": "webmnem_surface_run",
+    "evidence": "webmnem-surface compile writes run directories and receipts."
+  },
+  {
+    "id": "video_briefing_compiler_produces_html",
+    "type": "compiler_produces_artifact_type",
+    "fromType": "compiler",
+    "fromId": "video_briefing_compiler",
+    "toType": "artifactType",
+    "toId": "briefing_page_html",
+    "evidence": "video briefing compiler writes index.html artifacts."
+  },
+  {
+    "id": "surface_spec_json_validated_by_schema",
+    "type": "artifact_validated_by_validator",
+    "fromType": "artifactType",
+    "fromId": "surface_spec_json",
+    "toType": "validator",
+    "toId": "surface_spec_schema_validator",
+    "evidence": "SurfaceSpec output is validated by src/contracts/surfaceSpecValidator.js."
+  },
+  {
+    "id": "surface_spec_json_validated_by_request_fidelity",
+    "type": "artifact_validated_by_validator",
+    "fromType": "artifactType",
+    "fromId": "surface_spec_json",
+    "toType": "validator",
+    "toId": "surface_request_fidelity_validator",
+    "evidence": "SurfaceSpec validator compares requested fields against generated fields."
+  },
+  {
+    "id": "ready_surface_spec_validated_by_schema",
+    "type": "artifact_validated_by_validator",
+    "fromType": "artifactType",
+    "fromId": "ready_for_compiler_surface_spec",
+    "toType": "validator",
+    "toId": "surface_spec_schema_validator",
+    "evidence": "Export refuses invalid SurfaceSpecs."
+  },
+  {
+    "id": "webmnem_surface_run_validated_by_doctor",
+    "type": "artifact_validated_by_validator",
+    "fromType": "artifactType",
+    "fromId": "webmnem_surface_run",
+    "toType": "validator",
+    "toId": "webmnem_surface_doctor",
+    "evidence": "WebMNEM doctor verifies compiler setup before flow execution."
+  },
+  {
+    "id": "chat_markdown_validated_by_chat_fidelity",
+    "type": "artifact_validated_by_validator",
+    "fromType": "artifactType",
+    "fromId": "chat_markdown",
+    "toType": "validator",
+    "toId": "chat_answer_fidelity_validator",
+    "evidence": "Chat fidelity validator preserves must-mention terms when shared context is used."
+  },
+  {
+    "id": "code_snippet_validated_by_output_contract",
+    "type": "artifact_validated_by_validator",
+    "fromType": "artifactType",
+    "fromId": "code_snippet",
+    "toType": "validator",
+    "toId": "output_contract_validator",
+    "evidence": "Snippet tasks use output contract validators."
+  },
+  {
+    "id": "surface_validator_checks_surface_spec_json",
+    "type": "validator_checks_artifact_type",
+    "fromType": "validator",
+    "fromId": "surface_spec_schema_validator",
+    "toType": "artifactType",
+    "toId": "surface_spec_json",
+    "evidence": "SurfaceSpec schema validator checks SurfaceSpec JSON artifacts."
+  },
+  {
+    "id": "request_fidelity_checks_surface_spec_json",
+    "type": "validator_checks_artifact_type",
+    "fromType": "validator",
+    "fromId": "surface_request_fidelity_validator",
+    "toType": "artifactType",
+    "toId": "surface_spec_json",
+    "evidence": "Request-fidelity validator checks generated SurfaceSpec field lists."
+  },
+  {
+    "id": "output_contract_checks_code_snippet",
+    "type": "validator_checks_artifact_type",
+    "fromType": "validator",
+    "fromId": "output_contract_validator",
+    "toType": "artifactType",
+    "toId": "code_snippet",
+    "evidence": "Output-contract validator checks code artifacts."
+  },
+  {
+    "id": "generate_surface_spec_executed_by_microforge_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "generate_surface_spec",
+    "toType": "tool",
+    "toId": "microforge_cli",
+    "evidence": "SurfaceSpec generation runs through MicroForge router/CLI."
+  },
+  {
+    "id": "validate_surface_spec_executed_by_microforge_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "validate_surface_spec",
+    "toType": "tool",
+    "toId": "microforge_cli",
+    "evidence": "SurfaceSpec validation is exposed by npm run surface:validate."
+  },
+  {
+    "id": "export_surface_spec_executed_by_microforge_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "export_surface_spec",
+    "toType": "tool",
+    "toId": "microforge_cli",
+    "evidence": "SurfaceSpec export is exposed by npm run surface:export."
+  },
+  {
+    "id": "compile_webmnem_surface_executed_by_webmnem_surface_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "compile_webmnem_surface",
+    "toType": "tool",
+    "toId": "webmnem_surface_cli",
+    "evidence": "WebMNEM compile runs through webmnem-surface."
+  },
+  {
+    "id": "run_chat_executed_by_microforge_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "run_chat",
+    "toType": "tool",
+    "toId": "microforge_cli",
+    "evidence": "Chat mode runs through MicroForge router/CLI and bridge."
+  },
+  {
+    "id": "run_learning_lab_executed_by_microforge_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "run_learning_lab",
+    "toType": "tool",
+    "toId": "microforge_cli",
+    "evidence": "Learning Lab runs through MicroForge router/CLI and bridge."
+  },
+  {
+    "id": "run_snippet_executed_by_microforge_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "run_snippet",
+    "toType": "tool",
+    "toId": "microforge_cli",
+    "evidence": "Snippet Forge runs through MicroForge router/CLI and bridge."
+  },
+  {
+    "id": "open_terminal_executed_by_embedded_terminal",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "open_terminal",
+    "toType": "tool",
+    "toId": "embedded_terminal",
+    "evidence": "Terminal mode creates PTY sessions through the embedded terminal transport."
+  },
+  {
+    "id": "run_agent_fixture_executed_by_pi_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "run_agent_fixture",
+    "toType": "tool",
+    "toId": "pi_cli",
+    "evidence": "The fixture flow verifies Pi CLI availability as the coding-agent harness."
+  },
+  {
+    "id": "generate_surface_spec_governed_by_local_first",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "generate_surface_spec",
+    "toType": "policy",
+    "toId": "local_first_default",
+    "evidence": "SurfaceSpec generation should prefer local workers by default."
+  },
+  {
+    "id": "export_surface_spec_governed_by_validated_spec",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "export_surface_spec",
+    "toType": "policy",
+    "toId": "validated_spec_required_before_compile",
+    "evidence": "Export requires passing SurfaceSpec validation."
+  },
+  {
+    "id": "compile_webmnem_governed_by_validated_spec",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "compile_webmnem_surface",
+    "toType": "policy",
+    "toId": "validated_spec_required_before_compile",
+    "evidence": "Compiler-native input or validated handoff is required before compile."
+  },
+  {
+    "id": "cloud_workers_governed_by_cloud_explicit",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "run_chat",
+    "toType": "policy",
+    "toId": "cloud_requires_explicit_enablement",
+    "evidence": "OpenRouter and NIM are optional explicit cloud workers."
+  },
+  {
+    "id": "agent_fixture_governed_by_writable_scope",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "run_agent_fixture",
+    "toType": "policy",
+    "toId": "writable_scope_required_for_agent_change",
+    "evidence": "Agent file changes require resolved writable scope."
+  },
+  {
+    "id": "pi_harness_uses_factforge_qwen_v3_8k",
+    "type": "agent_harness_uses_worker",
+    "fromType": "agentHarness",
+    "fromId": "pi_cli",
+    "toType": "worker",
+    "toId": "factforge_qwen_v3_8k",
+    "evidence": "Pi settings default to factforge-qwen:v3-8k through Ollama."
+  },
+  {
+    "id": "codex_harness_uses_microforge_context",
+    "type": "agent_harness_uses_worker",
+    "fromType": "agentHarness",
+    "fromId": "codex_cli",
+    "toType": "worker",
+    "toId": "factforge_qwen_v3_8k",
+    "evidence": "Codex CLI is available as a harness; MicroForge registry records FactForge as the local default worker."
+  },
+  {
+    "id": "terminal_harness_uses_factforge_context",
+    "type": "agent_harness_uses_worker",
+    "fromType": "agentHarness",
+    "fromId": "embedded_terminal",
+    "toType": "worker",
+    "toId": "factforge_qwen_v3_8k",
+    "evidence": "Embedded terminal can launch Pi/Ollama/Codex workflows from the Codex workspace."
+  },
+  {
+    "id": "router_task_receipt_records_generation",
+    "type": "receipt_records_action",
+    "fromType": "receiptType",
+    "fromId": "router_task_receipt",
+    "toType": "action",
+    "toId": "generate_surface_spec",
+    "evidence": "Router task receipts record generation tasks."
+  },
+  {
+    "id": "surface_export_receipt_records_export",
+    "type": "receipt_records_action",
+    "fromType": "receiptType",
+    "fromId": "surface_export_receipt",
+    "toType": "action",
+    "toId": "export_surface_spec",
+    "evidence": "surfaceExport writes export receipts."
+  },
+  {
+    "id": "webmnem_receipt_records_compile",
+    "type": "receipt_records_action",
+    "fromType": "receiptType",
+    "fromId": "webmnem_compiler_receipt",
+    "toType": "action",
+    "toId": "compile_webmnem_surface",
+    "evidence": "webmnem-surface compile writes receipt.json and receipt.md."
+  },
+  {
+    "id": "application_layer_receipt_records_agent_fixture",
+    "type": "receipt_records_action",
+    "fromType": "receiptType",
+    "fromId": "application_layer_receipt",
+    "toType": "action",
+    "toId": "run_agent_fixture",
+    "evidence": "Application-layer flow writes a fixture receipt."
+  },
+  {
+    "id": "factforge_promotes_to_ornith",
+    "type": "escalation_route_promotes_worker",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "escalationRoute",
+    "toId": "factforge_to_ornith_for_code",
+    "evidence": "Ornith is a deliberate local coding escalation route from FactForge."
+  },
+  {
+    "id": "factforge_promotes_to_gemma4",
+    "type": "escalation_route_promotes_worker",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "escalationRoute",
+    "toId": "factforge_to_gemma4_for_surface_briefing",
+    "evidence": "Gemma 4 is a deliberate SurfaceSpec/briefing escalation route from FactForge."
+  },
+  {
+    "id": "factforge_promotes_to_cloud_explicit",
+    "type": "escalation_route_promotes_worker",
+    "fromType": "worker",
+    "fromId": "factforge_qwen_v3_8k",
+    "toType": "escalationRoute",
+    "toId": "local_to_cloud_explicit",
+    "evidence": "Cloud workers are explicit-only escalation options."
+  },
+  {
+    "id": "local_8gb_safe_default_constrains_factforge",
+    "type": "resource_profile_constrains_worker",
+    "fromType": "resourceProfile",
+    "fromId": "local_8gb_safe_default",
+    "toType": "worker",
+    "toId": "factforge_qwen_v3_8k",
+    "evidence": "FactForge Qwen 8K is the warm local default worker for the 8GB Mac policy."
+  },
+  {
+    "id": "heavy_local_deliberate_constrains_ornith",
+    "type": "resource_profile_constrains_worker",
+    "fromType": "resourceProfile",
+    "fromId": "heavy_local_deliberate",
+    "toType": "worker",
+    "toId": "ornith_microforge_v2",
+    "evidence": "Ornith is active but deliberate and not automatic fallback."
+  },
+  {
+    "id": "heavy_local_deliberate_constrains_gemma4",
+    "type": "resource_profile_constrains_worker",
+    "fromType": "resourceProfile",
+    "fromId": "heavy_local_deliberate",
+    "toType": "worker",
+    "toId": "gemma4_surface_briefing_v1",
+    "evidence": "Gemma 4 is active but explicit and not automatic fallback."
+  },
+  {
+    "id": "cloud_explicit_only_constrains_openrouter",
+    "type": "resource_profile_constrains_worker",
+    "fromType": "resourceProfile",
+    "fromId": "cloud_explicit_only",
+    "toType": "worker",
+    "toId": "openrouter_gpt_oss_20b_free",
+    "evidence": "OpenRouter completion is blocked unless explicitly selected or allowed."
+  },
+  {
+    "id": "cloud_explicit_only_constrains_nim",
+    "type": "resource_profile_constrains_worker",
+    "fromType": "resourceProfile",
+    "fromId": "cloud_explicit_only",
+    "toType": "worker",
+    "toId": "nvidia_nim_llama_3_1_8b",
+    "evidence": "NVIDIA NIM completion is blocked unless explicitly selected or allowed."
+  },
+  {
+    "id": "social_content_mode_permits_generate_social_post",
+    "type": "mode_permits_action",
+    "fromType": "mode",
+    "fromId": "social_content",
+    "toType": "action",
+    "toId": "generate_social_post",
+    "evidence": "The social-content mode exposes the canonical next-post generation action."
+  },
+  {
+    "id": "generate_social_post_executed_by_microforge_cli",
+    "type": "action_executed_by_tool",
+    "fromType": "action",
+    "fromId": "generate_social_post",
+    "toType": "tool",
+    "toId": "microforge_cli",
+    "evidence": "npm run social:generate is the native CLI trigger for the social content engine."
+  },
+  {
+    "id": "generate_social_post_governed_by_source_corpus",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "generate_social_post",
+    "toType": "policy",
+    "toId": "social_content_source_corpus_only",
+    "evidence": "Candidate facts and implementation evidence are selected from source-corpus state."
+  },
+  {
+    "id": "generate_social_post_governed_by_single_concept",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "generate_social_post",
+    "toType": "policy",
+    "toId": "social_content_single_concept",
+    "evidence": "The engine selects one registered architecture concept and rejects multi-concept drafts."
+  },
+  {
+    "id": "generate_social_post_governed_by_approval",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "generate_social_post",
+    "toType": "policy",
+    "toId": "social_content_approval_required",
+    "evidence": "Every generated post is recorded with approvalStatus approval_required."
+  },
+  {
+    "id": "generate_social_post_governed_by_no_auto_publish",
+    "type": "action_governed_by_policy",
+    "fromType": "action",
+    "fromId": "generate_social_post",
+    "toType": "policy",
+    "toId": "social_content_no_auto_publish",
+    "evidence": "The engine writes a draft and receipt only; it has no publication API side effect."
+  },
+  {
+    "id": "social_media_post_validated_by_social_content_validator",
+    "type": "artifact_validated_by_validator",
+    "fromType": "artifactType",
+    "fromId": "social_media_post",
+    "toType": "validator",
+    "toId": "social_content_validator",
+    "evidence": "Generated post drafts are checked for naming, claims, structure, concept, voice, and repetition."
+  },
+  {
+    "id": "social_content_receipt_records_generate_social_post",
+    "type": "receipt_records_action",
+    "fromType": "receiptType",
+    "fromId": "social_content_receipt",
+    "toType": "action",
+    "toId": "generate_social_post",
+    "evidence": "The social receipt records editorial selection, source IDs, validation, repair, and output lineage."
+  }
+]

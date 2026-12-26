@@ -1,0 +1,70 @@
+[
+  {
+    "id": "router_task_receipt",
+    "schemaVersion": "application-layer.receipt-type.v1",
+    "displayName": "Router Task Receipt",
+    "description": "JSON receipt for MicroForge task runs recording provider, output, validation, and metadata.",
+    "status": "active",
+    "sourceOfTruth": "router writeReceipt",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "receipt writer" },
+      { "path": "receipts", "required": false, "generated": true, "source": "receipt directory" }
+    ],
+    "tags": ["receipt", "router"],
+    "metadata": {}
+  },
+  {
+    "id": "surface_export_receipt",
+    "schemaVersion": "application-layer.receipt-type.v1",
+    "displayName": "Surface Export Receipt",
+    "description": "Markdown receipt written when a validated SurfaceSpec is exported for compiler handoff.",
+    "status": "active",
+    "sourceOfTruth": "surfaceExport",
+    "authoritativePaths": [
+      { "path": "src/surface-tools.js", "source": "export receipt writer" }
+    ],
+    "tags": ["receipt", "surface-spec", "export"],
+    "metadata": {}
+  },
+  {
+    "id": "webmnem_compiler_receipt",
+    "schemaVersion": "application-layer.receipt-type.v1",
+    "displayName": "WebMNEM Compiler Receipt",
+    "description": "Machine and markdown receipts written by webmnem-surface compiler runs.",
+    "status": "active",
+    "sourceOfTruth": "webmnem-surface compiler",
+    "authoritativePaths": [
+      { "path": "@workspace/10_websites/_surface_compiler/runs", "required": false, "source": "compiler runs", "required": false }
+    ],
+    "tags": ["receipt", "compiler", "webmnem"],
+    "metadata": { "files": ["receipt.json", "receipt.md"] }
+  },
+  {
+    "id": "application_layer_receipt",
+    "schemaVersion": "application-layer.receipt-type.v1",
+    "displayName": "Application Layer Receipt",
+    "description": "Hardening, validation, drift, sync, and flow receipts written by the application-layer commands.",
+    "status": "active",
+    "sourceOfTruth": "src/application-layer",
+    "authoritativePaths": [
+      { "path": "src/application-layer", "source": "receipt writer" },
+      { "path": "receipts", "required": false, "generated": true, "source": "receipt directory" }
+    ],
+    "tags": ["receipt", "application-layer"],
+    "metadata": {}
+  },
+  {
+    "id": "social_content_receipt",
+    "schemaVersion": "application-layer.receipt-type.v1",
+    "displayName": "Social Content Generation Receipt",
+    "description": "Internal receipt recording source selection, editorial decisions, validation, repair, output hash, approval state, and publication state for a social post draft.",
+    "status": "active",
+    "sourceOfTruth": "social content engine",
+    "authoritativePaths": [
+      { "path": "src/application-layer/socialContentEngine.js", "source": "receipt writer" },
+      { "path": "receipts/social-content", "required": false, "generated": true, "source": "social receipt directory" }
+    ],
+    "tags": ["receipt", "social-content", "editorial", "lineage"],
+    "metadata": { "approvalRequired": true, "autoPublish": false }
+  }
+]

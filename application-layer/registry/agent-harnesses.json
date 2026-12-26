@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pi_cli",
+    "schemaVersion": "application-layer.agent-harness.v1",
+    "displayName": "Pi CLI Harness",
+    "description": "Pi coding assistant CLI harness, with AGENTS.md workspace orientation.",
+    "status": "active",
+    "sourceOfTruth": "pi --help and ~/.pi/agent config",
+    "authoritativePaths": [
+      { "path": "@home/.pi/agent/models.json", "required": false, "source": "models config" },
+      { "path": "@home/.pi/agent/settings.json", "required": false, "source": "settings config" }
+    ],
+    "tags": ["agent", "pi"],
+    "metadata": {
+      "command": "pi",
+      "defaultProvider": "ollama",
+      "defaultModel": "factforge-qwen:v3-8k"
+    }
+  },
+  {
+    "id": "codex_cli",
+    "schemaVersion": "application-layer.agent-harness.v1",
+    "displayName": "Codex CLI Harness",
+    "description": "Codex CLI harness for coding-agent execution.",
+    "status": "active",
+    "sourceOfTruth": "terminal check",
+    "authoritativePaths": [
+      { "path": "audit/embedded-terminal-implementation/EMBEDDED_TERMINAL_BUILD_REPORT.md", "source": "terminal audit" }
+    ],
+    "tags": ["agent", "codex"],
+    "metadata": { "command": "codex" }
+  },
+  {
+    "id": "embedded_terminal",
+    "schemaVersion": "application-layer.agent-harness.v1",
+    "displayName": "Embedded Terminal Harness",
+    "description": "MicroForge-owned PTY shell for running Pi, Codex, Ollama, Git, npm, compilers, and shell tools.",
+    "status": "active",
+    "sourceOfTruth": "terminal implementation",
+    "authoritativePaths": [
+      { "path": "src/terminal", "source": "terminal backend" }
+    ],
+    "tags": ["agent", "terminal", "pty"],
+    "metadata": { "defaultCwd": "@project" }
+  }
+]

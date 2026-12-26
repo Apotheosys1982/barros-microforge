@@ -1,0 +1,8 @@
+{
+  "task_type": "js-ui-helper",
+  "family": "code",
+  "output_format": "javascript",
+  "summary": "Generate one browser JavaScript helper.",
+  "allowed_provider_family": ["ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["js_syntax", "no_markdown", "no_chatty_explanation"]
+}

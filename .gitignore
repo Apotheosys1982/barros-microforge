@@ -1,0 +1,61 @@
+# macOS / editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.token
+*.secret
+
+# Node / Bun dependencies
+node_modules/
+desktop-electrobun/node_modules/
+
+# Build output and packaged desktop bundles
+dist/
+build/
+coverage/
+desktop-electrobun/build/
+desktop-electrobun/dist/
+desktop-electrobun/.electrobun/
+
+# Runtime state, logs, generated task outputs, and local memory cache
+runtime/
+scratch/
+receipts/
+context/cache.jsonl
+context/index.json
+context/embeddings/*
+!context/embeddings/
+!context/embeddings/.gitkeep
+
+# Logs / temp files
+*.log
+*.pid
+*.tmp
+*.temp
+.cache/
+.netlify/
+.tmp/
+tmp/
+temp/
+
+# Local app install aliases or copies
+*.app/
+*.dmg
+*.zip
+*.tar.gz
+
+# Private generated output
+reports/
+application-layer/social-content/state/*
+!application-layer/social-content/state/publication-ledger.v1.json

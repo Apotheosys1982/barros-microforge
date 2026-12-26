@@ -1,0 +1,205 @@
+[
+  {
+    "id": "local_first_default",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Local First Default",
+    "description": "Prefer local workers unless the operator explicitly selects cloud escalation.",
+    "status": "active",
+    "sourceOfTruth": "config/routing-rules.json and config/resource-policy.json",
+    "authoritativePaths": [
+      { "path": "config/routing-rules.json", "source": "routing policy" },
+      { "path": "config/resource-policy.json", "source": "resource policy" }
+    ],
+    "tags": ["policy", "local-first"],
+    "metadata": {}
+  },
+  {
+    "id": "cloud_requires_explicit_enablement",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Cloud Requires Explicit Enablement",
+    "description": "Cloud completion is blocked unless explicitly selected or allowed by environment.",
+    "status": "active",
+    "sourceOfTruth": "router cloud guardrails",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "cloud guardrail" },
+      { "path": "src/safety.js", "source": "cloud safety status" }
+    ],
+    "tags": ["policy", "cloud", "safety"],
+    "metadata": {}
+  },
+  {
+    "id": "heavy_worker_requires_explicit_enablement",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Heavy Worker Requires Explicit Enablement",
+    "description": "Heavy workers such as Ornith are available for deliberate selection and not automatic fallback.",
+    "status": "active",
+    "sourceOfTruth": "resource policy and provider config",
+    "authoritativePaths": [
+      { "path": "config/resource-policy.json", "source": "resource policy" }
+    ],
+    "tags": ["policy", "heavy-worker"],
+    "metadata": {}
+  },
+  {
+    "id": "validated_spec_required_before_compile",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Validated Spec Required Before Compile",
+    "description": "Compiler handoff requires validated structure and request fidelity or compiler-native validated input.",
+    "status": "active",
+    "sourceOfTruth": "surface-tools and compiler docs",
+    "authoritativePaths": [
+      { "path": "src/surface-tools.js", "source": "SurfaceSpec export gate" },
+      { "path": "@workspace/10_websites/_surface_compiler/README.md", "required": false, "source": "compiler rules" }
+    ],
+    "tags": ["policy", "compiler", "validation"],
+    "metadata": {}
+  },
+  {
+    "id": "consequential_action_requires_receipt",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Consequential Action Requires Receipt",
+    "description": "Runs that generate, export, compile, or change files must leave proof.",
+    "status": "active",
+    "sourceOfTruth": "router receipts and compiler receipts",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "router receipts" },
+      { "path": "receipts", "required": false, "generated": true, "source": "receipt directory" }
+    ],
+    "tags": ["policy", "receipt"],
+    "metadata": {}
+  },
+  {
+    "id": "inspect_before_claiming_file_knowledge",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Inspect Before Claiming File Knowledge",
+    "description": "Agents must inspect local files before claiming what they contain.",
+    "status": "active",
+    "sourceOfTruth": "AGENTS.md",
+    "authoritativePaths": [
+      { "path": "@project/AGENTS.md", "source": "workspace doctrine" }
+    ],
+    "tags": ["policy", "grounding"],
+    "metadata": {}
+  },
+  {
+    "id": "repository_state_outranks_model_memory",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Repository State Outranks Model Memory",
+    "description": "Live repository files, artifacts, and receipts outrank model memory and chat summaries.",
+    "status": "active",
+    "sourceOfTruth": "AGENTS.md and application-layer doctrine",
+    "authoritativePaths": [
+      { "path": "@project/AGENTS.md", "source": "workspace doctrine" }
+    ],
+    "tags": ["policy", "authority"],
+    "metadata": {}
+  },
+  {
+    "id": "unknown_binding_fails_closed",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Unknown Binding Fails Closed",
+    "description": "Unknown paths, commands, tools, and relationships are not inferred.",
+    "status": "active",
+    "sourceOfTruth": "application-layer validator",
+    "authoritativePaths": [
+      { "path": "src/application-layer/schemaValidator.js", "source": "registry validation" }
+    ],
+    "tags": ["policy", "fail-closed"],
+    "metadata": {}
+  },
+  {
+    "id": "destructive_action_requires_confirmation",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Destructive Action Requires Confirmation",
+    "description": "Destructive actions are denied or marked needs_confirmation without operator approval.",
+    "status": "active",
+    "sourceOfTruth": "policy engine",
+    "authoritativePaths": [
+      { "path": "src/application-layer/policyEngine.js", "source": "policy engine" }
+    ],
+    "tags": ["policy", "confirmation"],
+    "metadata": {}
+  },
+  {
+    "id": "writable_scope_required_for_agent_change",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Writable Scope Required For Agent Change",
+    "description": "Agent file changes require resolved project and writable scope.",
+    "status": "active",
+    "sourceOfTruth": "application-layer flows",
+    "authoritativePaths": [
+      { "path": "src/application-layer/flows.js", "source": "agent fixture flow" }
+    ],
+    "tags": ["policy", "agent", "write-scope"],
+    "metadata": {}
+  },
+  {
+    "id": "source_provenance_attached_to_derived_artifact",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Source Provenance Attached To Derived Artifact",
+    "description": "Derived artifacts must link back to source spec/input, action, validator, and receipt when practical.",
+    "status": "active",
+    "sourceOfTruth": "receipt lineage fields",
+    "authoritativePaths": [
+      { "path": "receipts", "required": false, "generated": true, "source": "receipts" }
+    ],
+    "tags": ["policy", "lineage"],
+    "metadata": {}
+  },
+  {
+    "id": "social_content_source_corpus_only",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Social Content Uses Source Corpus Only",
+    "description": "Social claims must be supported by the maintained source corpus and must not invent customer results, deployments, revenue, benchmarks, or guarantees.",
+    "status": "active",
+    "sourceOfTruth": "social editorial doctrine and source corpus",
+    "authoritativePaths": [
+      { "path": "application-layer/social-content/source-corpus.v1.json", "source": "source authority" },
+      { "path": "application-layer/social-content/editorial-doctrine.v1.json", "source": "claims policy" }
+    ],
+    "tags": ["policy", "social-content", "claims", "source"],
+    "metadata": {}
+  },
+  {
+    "id": "social_content_single_concept",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Social Content Explains One Concept",
+    "description": "Each standalone post explains exactly one registered architecture concept after establishing a recognizable business problem.",
+    "status": "active",
+    "sourceOfTruth": "social editorial doctrine",
+    "authoritativePaths": [
+      { "path": "application-layer/social-content/editorial-doctrine.v1.json", "source": "one-concept rule" },
+      { "path": "application-layer/social-content/architecture-concepts.v1.json", "source": "canonical concept registry" }
+    ],
+    "tags": ["policy", "social-content", "architecture"],
+    "metadata": {}
+  },
+  {
+    "id": "social_content_approval_required",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Social Content Requires Approval",
+    "description": "Generated social posts remain drafts until the operator reviews and approves them.",
+    "status": "active",
+    "sourceOfTruth": "social editorial doctrine and publication ledger",
+    "authoritativePaths": [
+      { "path": "application-layer/social-content/state/publication-ledger.v1.json", "source": "approval state" },
+      { "path": "application-layer/social-content/editorial-doctrine.v1.json", "source": "human review rule" }
+    ],
+    "tags": ["policy", "social-content", "approval"],
+    "metadata": { "autoPublish": false }
+  },
+  {
+    "id": "social_content_no_auto_publish",
+    "schemaVersion": "application-layer.policy.v1",
+    "displayName": "Social Content Is Not Auto-Published",
+    "description": "The engine may generate and record a draft, but it has no publication side effect and does not connect to platform posting APIs.",
+    "status": "active",
+    "sourceOfTruth": "social content engine and package surface",
+    "authoritativePaths": [
+      { "path": "src/application-layer/socialContentEngine.js", "source": "generation-only implementation" },
+      { "path": "docs/SOCIAL_CONTENT_ENGINE.md", "source": "operator contract" }
+    ],
+    "tags": ["policy", "social-content", "no-auto-publish"],
+    "metadata": { "publicationApi": false }
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "pdf-guide-helper",
+  "surface_type": "pdf_guide_helper",
+  "title": "PDF Guide Helper",
+  "purpose": "Collect guide metadata and produce a receipt for a PDF guide pipeline.",
+  "audience": { "primary_user": "Content operator", "buyer_or_operator": "Product owner", "context": "Preparing a small downloadable guide." },
+  "business_context": { "industry": "digital products", "use_case": "PDF guide setup", "offer": "A structured guide brief", "trust_problem": "The pipeline needs complete metadata before generation." },
+  "primary_outcome": { "user_action": "Submit guide title, audience, and topic", "business_result": "Guide metadata is ready for review", "success_state": "A receipt summarizes the guide brief." },
+  "inputs": { "natural_language_request": "Create a helper for preparing PDF guide metadata.", "source_notes": [], "assumptions": ["The guide will be reviewed before publishing."], "missing_info": [] },
+  "fields": [
+    { "field_id": "guide-title", "name": "guide_title", "label": "Guide title", "type": "text", "required": true, "placeholder": "Guide title", "options": [], "validation": { "rules": ["min_length:4"], "error_message": "Enter a guide title." }, "storage_key": "guide_title" },
+    { "field_id": "guide-audience", "name": "guide_audience", "label": "Audience", "type": "text", "required": true, "placeholder": "Who is this for?", "options": [], "validation": { "rules": ["min_length:3"], "error_message": "Enter the guide audience." }, "storage_key": "guide_audience" }
+  ],
+  "sections": [
+    { "section_id": "brief", "section_type": "form", "heading": "Guide brief", "subheading": "Capture the minimum viable metadata.", "body": "Use this helper before generating or compiling the PDF.", "blocks": [] }
+  ],
+  "actions": [
+    { "action_id": "generate-guide-receipt", "label": "Generate receipt", "action_type": "generate_receipt", "target": "brief", "success_message": "Guide receipt ready." }
+  ],
+  "validation_rules": [
+    { "rule_id": "title-required", "applies_to": "guide-title", "rule": "title must be present", "blocking": true, "message": "Guide title is required." }
+  ],
+  "outputs": { "display": ["receipt"], "files": ["guide_brief_json"], "storage": ["guide_metadata"], "notifications": [] },
+  "receipt": { "enabled": true, "receipt_title": "PDF Guide Brief Receipt", "include_fields": ["guide_title", "guide_audience"], "include_timestamp": true, "include_status": true, "status_values": ["draft", "review_required"] },
+  "security_boundaries": { "no_credentials": true, "no_sensitive_data_required": true, "human_review_required": true, "notes": ["Do not collect private customer data for guide setup."] },
+  "compiler_targets": { "php": true, "static_preview": true, "cloudflare_later": false, "netlify_static_later": true },
+  "metadata": { "tags": ["pdf-guide", "metadata", "receipt"], "keywords": ["PDF guide", "guide metadata"], "created_by_provider": "mock", "needs_big_model_review": true }
+}

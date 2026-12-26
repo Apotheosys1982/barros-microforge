@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "microforge.agent-harness.v1",
+  "title": "Agent Harness",
+  "type": "object",
+  "required": ["id", "schemaVersion", "displayName", "description", "status", "sourceOfTruth", "authoritativePaths", "tags", "metadata"]
+}

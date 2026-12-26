@@ -1,0 +1,20 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "blank-surface",
+  "surface_type": "other",
+  "title": "",
+  "purpose": "",
+  "audience": { "primary_user": "", "buyer_or_operator": "", "context": "" },
+  "business_context": { "industry": "", "use_case": "", "offer": "", "trust_problem": "" },
+  "primary_outcome": { "user_action": "", "business_result": "", "success_state": "" },
+  "inputs": { "natural_language_request": "", "source_notes": [], "assumptions": [], "missing_info": [] },
+  "fields": [],
+  "sections": [],
+  "actions": [],
+  "validation_rules": [],
+  "outputs": { "display": [], "files": [], "storage": [], "notifications": [] },
+  "receipt": { "enabled": true, "receipt_title": "", "include_fields": [], "include_timestamp": true, "include_status": true, "status_values": ["draft", "submitted", "review_required"] },
+  "security_boundaries": { "no_credentials": true, "no_sensitive_data_required": true, "human_review_required": true, "notes": [] },
+  "compiler_targets": { "php": true, "static_preview": true, "cloudflare_later": false, "netlify_static_later": true },
+  "metadata": { "tags": [], "keywords": [], "created_by_provider": "mock", "needs_big_model_review": true, "other_surface_type_reason": "Blank template for a future surface type." }
+}

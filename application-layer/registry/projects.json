@@ -1,0 +1,54 @@
+[
+  {
+    "id": "microforge",
+    "schemaVersion": "application-layer.project.v1",
+    "displayName": "MicroForge",
+    "description": "Local AI operator console with CLI, TUI, bridge, Electrobun GUI, workers, validators, receipts, context cache, and embedded terminal.",
+    "status": "active",
+    "sourceOfTruth": "MicroForge repository files",
+    "authoritativePaths": [
+      { "path": "README.md", "source": "project overview" },
+      { "path": "package.json", "source": "commands" },
+      { "path": "src", "source": "runtime source" },
+      { "path": "desktop-electrobun", "source": "desktop GUI source" }
+    ],
+    "tags": ["operator-console", "microforge", "desktop", "router"],
+    "metadata": {
+      "projectRoot": "@project",
+      "writableScopes": ["scratch", "context", "receipts", "reports", "application-layer"]
+    }
+  },
+  {
+    "id": "webmnem_surface_compiler",
+    "schemaVersion": "application-layer.project.v1",
+    "displayName": "WebMNEM Surface Compiler",
+    "description": "Compiler-backed surface branch system operated through the webmnem-surface CLI.",
+    "status": "active",
+    "sourceOfTruth": "WebMNEM compiler README, skill, CLI doctor, and compiler receipts",
+    "authoritativePaths": [
+      { "path": "@workspace/10_websites/_surface_compiler/README.md", "required": false, "source": "compiler doctrine" },
+      { "path": "@home/.codex/skills/webmnem-surface/SKILL.md", "required": false, "source": "compiler operation skill" },
+      { "path": "@workspace/10_websites/_surface_compiler/inputs", "required": false, "source": "compiler inputs" }
+    ],
+    "tags": ["compiler", "webmnem", "surface"],
+    "metadata": {
+      "compilerRoot": "@workspace/10_websites/_surface_compiler"
+    }
+  },
+  {
+    "id": "video_briefing_pages",
+    "schemaVersion": "application-layer.project.v1",
+    "displayName": "Video Briefing Pages",
+    "description": "MicroForge briefing-page compiler inputs and generated single-page video briefing surfaces.",
+    "status": "active",
+    "sourceOfTruth": "video-briefing-pages compiler scripts and briefing DSL",
+    "authoritativePaths": [
+      { "path": "video-briefing-pages/compiler/compileVideoBriefing.js", "source": "compiler command" },
+      { "path": "video-briefing-pages/microforge-local-ai-operator-layer/briefing.dsl.json", "source": "DSL input" }
+    ],
+    "tags": ["briefing", "compiler", "html"],
+    "metadata": {
+      "pageRoot": "video-briefing-pages/microforge-local-ai-operator-layer"
+    }
+  }
+]

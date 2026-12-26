@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ollama",
+    "schemaVersion": "application-layer.provider.v1",
+    "displayName": "Ollama",
+    "description": "Local Ollama runtime for FactForge, Qwen, Ornith, and Gemma workers.",
+    "status": "active",
+    "sourceOfTruth": "config/providers.json and Ollama inventory",
+    "authoritativePaths": [
+      { "path": "config/providers.json", "source": "provider config" },
+      { "path": "@home/.ollama/models", "required": false, "source": "local model store" }
+    ],
+    "tags": ["local", "ollama", "model-runtime"],
+    "metadata": {
+      "baseUrl": "http://localhost:11434",
+      "healthCommand": "ollama list"
+    }
+  },
+  {
+    "id": "apfel_cli",
+    "schemaVersion": "application-layer.provider.v1",
+    "displayName": "Apfel Foundation CLI",
+    "description": "Apple Foundation Models worker exposed through Apfel CLI/server checks.",
+    "status": "active",
+    "sourceOfTruth": "Apfel provider config, profile, and reports",
+    "authoritativePaths": [
+      { "path": "models/apfel-foundation/apfel.profile.json", "source": "provider profile" },
+      { "path": "reports/APFEL_PROVIDER_REPORT.md", "required": false, "generated": true, "source": "provider report" }
+    ],
+    "tags": ["local", "apple", "apfel"],
+    "metadata": {
+      "commandCandidates": ["apfel", "appfoile", "appfoil"],
+      "model": "apple-foundationmodel"
+    }
+  },
+  {
+    "id": "openrouter",
+    "schemaVersion": "application-layer.provider.v1",
+    "displayName": "OpenRouter",
+    "description": "Optional cloud escalation provider; completion requires explicit provider selection or cloud allow flag.",
+    "status": "active",
+    "sourceOfTruth": "config/providers.json and safety guardrails",
+    "authoritativePaths": [
+      { "path": "config/providers.json", "source": "provider config" },
+      { "path": "reports/OPENROUTER_PROVIDER_REPORT.md", "required": false, "generated": true, "source": "provider report" }
+    ],
+    "tags": ["cloud", "explicit", "escalation"],
+    "metadata": {
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "defaultModel": "openai/gpt-oss-20b:free",
+      "completionRequiresExplicitSelection": true
+    }
+  },
+  {
+    "id": "nvidia_nim",
+    "schemaVersion": "application-layer.provider.v1",
+    "displayName": "NVIDIA NIM",
+    "description": "Optional cloud or hosted escalation provider; completion requires explicit selection or cloud allow flag.",
+    "status": "active",
+    "sourceOfTruth": "config/providers.json and safety guardrails",
+    "authoritativePaths": [
+      { "path": "config/providers.json", "source": "provider config" },
+      { "path": "reports/NVIDIA_NIM_PROVIDER_REPORT.md", "required": false, "generated": true, "source": "provider report" }
+    ],
+    "tags": ["cloud", "explicit", "escalation"],
+    "metadata": {
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "defaultModel": "meta/llama-3.1-8b-instruct",
+      "completionRequiresExplicitSelection": true
+    }
+  },
+  {
+    "id": "omniroute",
+    "schemaVersion": "application-layer.provider.v1",
+    "displayName": "OmniRoute",
+    "description": "Local OpenAI-compatible gateway. It may transit to free, paid, or subscription upstream providers; MicroForge does not infer cost tier.",
+    "status": "active",
+    "sourceOfTruth": "config/providers.json and local gateway /v1/models probe",
+    "authoritativePaths": [
+      { "path": "config/providers.json", "source": "provider config" },
+      { "path": "reports/OMNIROUTE_PROVIDER_REPORT.md", "required": false, "generated": true, "source": "provider report" }
+    ],
+    "tags": ["local", "gateway", "cloud-transit", "explicit"],
+    "metadata": {
+      "baseUrl": "http://127.0.0.1:20128/v1",
+      "modelDiscovery": "/v1/models",
+      "completionRequiresExplicitSelection": true,
+      "upstreamCostStatus": "not_verifiable_by_microforge"
+    }
+  },
+  {
+    "id": "ninerouter",
+    "schemaVersion": "application-layer.provider.v1",
+    "displayName": "9Router",
+    "description": "Local OpenAI-compatible gateway with subscription, cheap, and free transit tiers; MicroForge keeps it explicit-selection only.",
+    "status": "active",
+    "sourceOfTruth": "config/providers.json and local gateway /v1/models probe",
+    "authoritativePaths": [
+      { "path": "config/providers.json", "source": "provider config" },
+      { "path": "reports/NINEROUTER_PROVIDER_REPORT.md", "required": false, "generated": true, "source": "provider report" }
+    ],
+    "tags": ["local", "gateway", "cloud-transit", "explicit"],
+    "metadata": {
+      "baseUrl": "http://127.0.0.1:20129/v1",
+      "modelDiscovery": "/v1/models",
+      "completionRequiresExplicitSelection": true,
+      "upstreamCostStatus": "not_verifiable_by_microforge"
+    }
+  },
+  {
+    "id": "mock",
+    "schemaVersion": "application-layer.provider.v1",
+    "displayName": "Mock Provider",
+    "description": "Deterministic provider for explicit offline contract tests; never treated as real model output unless selected.",
+    "status": "active",
+    "sourceOfTruth": "src/providers/mock.js",
+    "authoritativePaths": [
+      { "path": "src/providers/mock.js", "source": "provider implementation" }
+    ],
+    "tags": ["test", "deterministic"],
+    "metadata": {
+      "model": "mock-contract-fixture"
+    }
+  }
+]

@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MicroForge - Local AI Operator Layer</title>
+  <meta name="description" content="It routes local and cloud model workers through chat, SurfaceSpec, Learning Lab, Snippet Forge, context cards, receipts, and compiler-ready DSLs." />
+  <meta property="og:title" content="MicroForge - Local AI Operator Layer" />
+  <meta property="og:description" content="It routes local and cloud model workers through chat, SurfaceSpec, Learning Lab, Snippet Forge, context cards, receipts, and compiler-ready DSLs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/images/00-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MicroForge - Local AI Operator Layer" />
+  <meta name="twitter:description" content="It routes local and cloud model workers through chat, SurfaceSpec, Learning Lab, Snippet Forge, context cards, receipts, and compiler-ready DSLs." />
+  <meta name="twitter:image" content="./assets/images/00-hero.jpg" />
+  <style>
+    .hero { --hero-image: url('./assets/images/00-hero.jpg'); }
+    .proof { --proof-image: url('./assets/images/19-final-thesis.jpg'); }
+  </style>
+  <style>
+    :root {
+      --bg: #03070b;
+      --bg2: #071118;
+      --ink: #f2f7f5;
+      --muted: rgba(242, 247, 245, .7);
+      --soft: rgba(242, 247, 245, .48);
+      --line: rgba(242, 247, 245, .13);
+      --line2: rgba(125, 249, 255, .22);
+      --accent: #7df9ff;
+      --green: #6dffbd;
+      --panel: rgba(255, 255, 255, .075);
+      --panel2: rgba(255, 255, 255, .11);
+      --shadow: 0 30px 100px rgba(0, 0, 0, .42);
+      --font: "Avenir Next", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: "Avenir Next Condensed", "Avenir Next", "SF Pro Display", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+      --editorial: "New York", "Iowan Old Style", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(125,249,255,.08), transparent 28%),
+        radial-gradient(circle at 82% 10%, rgba(109,255,189,.07), transparent 28%),
+        linear-gradient(180deg, #03070b 0%, #071118 46%, #03070b 100%);
+      overflow-x: hidden;
+    }
+    body.menu-locked,
+    body.modal-locked { overflow: hidden; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .32;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 118px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 118px);
+      z-index: 1;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    .canvas-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .55;
+    }
+    .page,
+    .site-header,
+    .tray,
+    .modal { position: relative; z-index: 2; }
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px clamp(24px, 5vw, 68px);
+      pointer-events: none;
+    }
+    .brand,
+    .hamburger { pointer-events: auto; }
+    .brand {
+      font-family: var(--display);
+      font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .hamburger {
+      width: 34px;
+      min-width: 34px;
+      height: 30px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .hamburger span {
+      width: 30px;
+      height: 2px;
+      display: block;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+    .hamburger span:nth-child(2) { width: 24px; }
+    .tray {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(420px, 88vw);
+      z-index: 80;
+      transform: translateX(110%);
+      transition: transform .48s cubic-bezier(.22, 1, .36, 1);
+      background: rgba(5, 10, 15, .9);
+      backdrop-filter: blur(24px);
+      border-left: 1px solid var(--line);
+      box-shadow: -30px 0 100px rgba(0,0,0,.5);
+      padding: 28px;
+    }
+    .tray.open { transform: translateX(0); }
+    .tray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 34px;
+    }
+    .tray-close,
+    .modal-close {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 25px;
+      line-height: 1;
+    }
+    .tray-link {
+      display: block;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      align-items: center;
+      padding: 130px clamp(24px, 6vw, 84px) 88px;
+      overflow: hidden;
+      background-image:
+        linear-gradient(90deg, rgba(3,7,11,.96), rgba(3,7,11,.74), rgba(3,7,11,.96)),
+        var(--hero-image);
+      background-size: cover;
+      background-position: center;
+    }
+    .hero::after,
+    .proof::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, var(--bg) 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      width: min(1040px, 100%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 900;
+      margin: 0 0 22px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(125,249,255,.7);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      font-family: var(--display);
+      max-width: 900px;
+      margin: 0 0 26px;
+      font-size: clamp(58px, 9vw, 128px);
+      line-height: .86;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+    .hero-subhead {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: clamp(20px, 2.25vw, 30px);
+      line-height: 1.45;
+      margin: 0 0 28px;
+    }
+    .thesis-pill {
+      font-family: var(--display);
+      max-width: 900px;
+      border: 1px solid rgba(125,249,255,.34);
+      border-radius: 28px;
+      background: rgba(125,249,255,.08);
+      padding: 22px 24px;
+      color: var(--ink);
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.32;
+      font-weight: 780;
+      box-shadow: 0 18px 70px rgba(0,0,0,.24);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .btn {
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 16px 22px;
+      font-weight: 850;
+      border: 1px solid var(--line);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #06100d;
+      border-color: transparent;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,.06);
+      color: var(--ink);
+    }
+    .section {
+      width: min(1160px, calc(100vw - 42px));
+      margin: 0 auto;
+      padding: 100px 0;
+    }
+    .section-head {
+      max-width: 940px;
+      margin-bottom: 38px;
+    }
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: clamp(40px, 6vw, 82px);
+      line-height: .94;
+      letter-spacing: 0;
+      margin: 0 0 20px;
+      font-weight: 900;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: clamp(19px, 2.2vw, 25px);
+      line-height: 1.55;
+    }
+    .flow-panel {
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: rgba(255,255,255,.06);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .flow-step {
+      min-height: 260px;
+      padding: 30px;
+      border-right: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(125,249,255,.12), transparent 32%),
+        rgba(255,255,255,.035);
+    }
+    .flow-step:last-child { border-right: 0; }
+    .flow-step span,
+    .number,
+    .micro-label {
+      display: block;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .flow-step h3 {
+      font-family: var(--display);
+      margin: 0 0 14px;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+    .flow-step p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: #081018;
+      cursor: pointer;
+      box-shadow: 0 18px 70px rgba(0,0,0,.28);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-5px);
+      border-color: var(--line2);
+    }
+    .card-image {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: .58;
+      filter: saturate(1.05) contrast(1.05);
+      transition: transform .6s ease, opacity .25s ease;
+    }
+    .card:hover .card-image { transform: scale(1.06); opacity: .7; }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(3,7,11,.16), rgba(3,7,11,.88)),
+        linear-gradient(90deg, rgba(3,7,11,.64), transparent 62%);
+    }
+    .card-body {
+      min-height: 430px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 34px;
+    }
+    .card h3 {
+      font-family: var(--display);
+      margin: 0 0 14px;
+      max-width: 780px;
+      font-size: clamp(36px, 4.6vw, 66px);
+      line-height: .95;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+    .card p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .proof {
+      position: relative;
+      overflow: hidden;
+      min-height: 82svh;
+      display: grid;
+      align-items: center;
+      padding: 110px clamp(24px, 6vw, 84px);
+      background-image:
+        linear-gradient(90deg, rgba(3,7,11,.92), rgba(3,7,11,.72), rgba(3,7,11,.96)),
+        var(--proof-image);
+      background-size: cover;
+      background-position: center;
+    }
+    .proof-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+    }
+    .proof h2 {
+      font-family: var(--display);
+      margin: 0 0 24px;
+      font-size: clamp(44px, 7vw, 98px);
+      line-height: .9;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+    .proof p {
+      color: var(--muted);
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.48;
+      max-width: 840px;
+    }
+    .footer {
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--soft);
+      padding: 32px clamp(24px, 6vw, 84px) 52px;
+      font-size: 13px;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #020509;
+      transform: translateY(110%);
+      transition: transform .56s cubic-bezier(.22, 1, .36, 1);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal.open {
+      transform: translateY(0);
+    }
+    .modal-close {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 130;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(16px);
+      font-size: 24px;
+    }
+    .modal-hero {
+      min-height: 76svh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      padding: 100px clamp(24px, 6vw, 80px) 64px;
+      overflow: hidden;
+    }
+    .modal-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: .68;
+      filter: saturate(1.08) contrast(1.05);
+    }
+    .modal-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(2,5,9,.06), rgba(2,5,9,.94)),
+        linear-gradient(90deg, rgba(2,5,9,.74), transparent 62%);
+    }
+    .modal-copy {
+      position: relative;
+      z-index: 2;
+      width: min(1060px, 100%);
+    }
+    .modal-copy h2 {
+      font-family: var(--display);
+      max-width: 980px;
+      margin: 0;
+      font-size: clamp(52px, 8.6vw, 124px);
+      line-height: .87;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+    .modal-body {
+      width: min(1120px, calc(100vw - 42px));
+      margin: 0 auto;
+      padding: 56px 0 120px;
+    }
+    .modal-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      gap: clamp(28px, 5vw, 58px);
+      align-items: start;
+    }
+    .modal-editorial {
+      min-width: 0;
+    }
+    .modal-article p {
+      color: var(--muted);
+      font-family: var(--editorial);
+      font-size: clamp(22px, 2.8vw, 34px);
+      line-height: 1.56;
+      margin: 0 0 32px;
+    }
+    .modal-article p:first-child {
+      color: var(--ink);
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.25;
+    }
+    .modal-points {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 30px;
+      background: rgba(255,255,255,.065);
+    }
+    .modal-points ul {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--ink);
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.6;
+    }
+    .modal-points li + li { margin-top: 12px; }
+    .modal-callout {
+      border: 1px solid rgba(125,249,255,.3);
+      border-radius: 26px;
+      padding: 24px;
+      margin-top: 36px;
+      color: var(--ink);
+      background: rgba(125,249,255,.07);
+      font-family: var(--display);
+      font-size: clamp(17px, 1.8vw, 22px);
+      line-height: 1.5;
+    }
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero {
+        padding-top: 118px;
+        background-image:
+          linear-gradient(90deg, rgba(3,7,11,.92), rgba(3,7,11,.62), rgba(3,7,11,.96)),
+          var(--hero-image);
+      }
+      .thesis-pill { border-radius: 24px; }
+      .flow-grid,
+      .cards { grid-template-columns: 1fr; }
+      .flow-step {
+        min-height: 176px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .flow-step:last-child { border-bottom: 0; }
+      .card,
+      .card-body { min-height: 390px; }
+      .card-body { padding: 28px; }
+      .section { padding: 78px 0; }
+      .modal-hero {
+        min-height: 58svh;
+        padding-bottom: 46px;
+      }
+      .modal-layout { grid-template-columns: 1fr; }
+      .modal-points { padding: 26px; }
+    }
+    @media (max-width: 520px) {
+      .site-header { padding: 30px 24px; }
+      .hero { padding-left: 24px; padding-right: 24px; }
+      h1 { font-size: clamp(48px, 14vw, 62px); }
+      .hero-subhead { font-size: 19px; line-height: 1.42; }
+      .thesis-pill {
+        padding: 18px 20px;
+        font-size: 16px;
+        line-height: 1.35;
+      }
+      .hero-actions .btn { width: 100%; }
+      .section { width: min(100vw - 32px, 1160px); }
+      .card,
+      .card-body { min-height: 360px; }
+      .card h3 { font-size: clamp(34px, 11vw, 54px); }
+      .modal-hero {
+        min-height: 52svh;
+        padding-top: 84px;
+        padding-bottom: 38px;
+      }
+      .modal-copy h2 { font-size: clamp(42px, 13vw, 66px); }
+      .modal-body { padding-top: 38px; }
+      .modal-article p:first-child {
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.28;
+      }
+      .modal-close {
+        top: 18px;
+        right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="canvas-layer" id="subtleCanvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <a class="brand" href="#top">MicroForge</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#flow">Flow</a>
+      <a href="#topics">Topics</a>
+      <a href="#doctrine">Doctrine</a>
+    </nav>
+    <button class="hamburger" type="button" data-open-tray aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <aside class="tray" id="tray" aria-label="MicroForge menu">
+    <div class="tray-head">
+      <strong>MicroForge</strong>
+      <button class="tray-close" type="button" data-close-tray aria-label="Close menu">×</button>
+    </div>
+    <a class="tray-link" href="#top">MicroForge</a>
+    <a class="tray-link" href="#flow">Operating flow</a>
+    <a class="tray-link" href="#topics">Topic cards</a>
+    <a class="tray-link" href="#doctrine">Final thesis</a>
+  </aside>
+
+  <main class="page" id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">LOCAL AI OPERATOR LAYER</p>
+        <h1>MicroForge is a local AI operator layer.</h1>
+        <p class="hero-subhead">It routes local and cloud model workers through chat, SurfaceSpec, Learning Lab, Snippet Forge, context cards, receipts, and compiler-ready DSLs.</p>
+        <div class="thesis-pill">Models are workers. Modes are jobs. SurfaceSpecs are contracts. Context cards are memory. Receipts are proof. Compilers produce artifacts.</div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">Start the briefing</a>
+          <button class="btn btn-ghost" type="button" data-open-tray>Open topic tray</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="section-head">
+        <p class="eyebrow">Operating flow</p>
+        <h2>From prompt to receipt-backed artifact.</h2>
+        <p>MicroForge routes work through a controlled local operator layer.</p>
+      </div>
+      <div class="flow-panel">
+        <div class="flow-grid">
+          <article class="flow-step">
+      <span>01</span>
+      <h3>Strategic command</h3>
+      <p>The operator defines the target, constraints, and acceptance criteria.</p>
+    </article>
+<article class="flow-step">
+      <span>02</span>
+      <h3>Codex executes</h3>
+      <p>Codex patches files, builds surfaces, runs checks, and records receipts.</p>
+    </article>
+<article class="flow-step">
+      <span>03</span>
+      <h3>MicroForge routes</h3>
+      <p>The router chooses modes, workers, context, and contracts.</p>
+    </article>
+<article class="flow-step">
+      <span>04</span>
+      <h3>Artifacts ship</h3>
+      <p>The result becomes HTML, PHP, dashboards, specs, receipts, or browser-native tools.</p>
+    </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="topics">
+      <div class="section-head">
+        <p class="eyebrow">MicroForge architecture</p>
+        <h2>Nineteen parts of the local operator layer.</h2>
+        <p>Each topic explains one layer of the MicroForge operating system.</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-modal="what-microforge-is">
+      <div class="card-image" style="background-image:url('./assets/images/01-what-microforge-is.jpg')"></div>
+      <div class="card-body">
+        <span class="number">01</span>
+        <h3>MicroForge is a local AI operator layer</h3>
+        <p>A local control layer for routing models, modes, context, receipts, and compiler-ready specs.</p>
+      </div>
+    </article>
+<article class="card" data-modal="why-it-exists">
+      <div class="card-image" style="background-image:url('./assets/images/02-why-it-exists.jpg')"></div>
+      <div class="card-body">
+        <span class="number">02</span>
+        <h3>AI work should not stay trapped in chat boxes</h3>
+        <p>MicroForge turns scattered cloud chats, terminals, and prompts into local workflow execution.</p>
+      </div>
+    </article>
+<article class="card" data-modal="how-it-was-built">
+      <div class="card-image" style="background-image:url('./assets/images/03-how-it-was-built.jpg')"></div>
+      <div class="card-body">
+        <span class="number">03</span>
+        <h3>ChatGPT commanded. Codex executed.</h3>
+        <p>The developer used ChatGPT for strategy and Codex as the build executor across CLI, TUI, GUI, providers, reports, and receipts.</p>
+      </div>
+    </article>
+<article class="card" data-modal="operating-surfaces">
+      <div class="card-image" style="background-image:url('./assets/images/04-operating-surfaces.jpg')"></div>
+      <div class="card-body">
+        <span class="number">04</span>
+        <h3>CLI, TUI, and GUI sit over one operating layer</h3>
+        <p>MicroForge is not only a desktop UI; scripts, terminal interfaces, and native controls share the same workflow backbone.</p>
+      </div>
+    </article>
+<article class="card" data-modal="model-workforce">
+      <div class="card-image" style="background-image:url('./assets/images/05-model-workforce.jpg')"></div>
+      <div class="card-body">
+        <span class="number">05</span>
+        <h3>Models are workers</h3>
+        <p>MicroForge treats models as assigned labor with different roles, limits, and jobs.</p>
+      </div>
+    </article>
+<article class="card" data-modal="factforge-qwen-8k">
+      <div class="card-image" style="background-image:url('./assets/images/06-factforge-qwen-8k.jpg')"></div>
+      <div class="card-body">
+        <span class="number">06</span>
+        <h3>FactForge Qwen 8K is the warm local context worker</h3>
+        <p>A Qwen-based local worker hardened with Modelfile settings, 8K context, Flash Attention, q8 KV cache, and MicroForge runtime context.</p>
+      </div>
+    </article>
+<article class="card" data-modal="ornith-microforge">
+      <div class="card-image" style="background-image:url('./assets/images/07-ornith-microforge.jpg')"></div>
+      <div class="card-body">
+        <span class="number">07</span>
+        <h3>Ornith MicroForge is the local coding worker</h3>
+        <p>A guarded heavier local implementation lane for snippets, validators, code patches, fixtures, and small deterministic tasks.</p>
+      </div>
+    </article>
+<article class="card" data-modal="apfel-apple-foundation-model">
+      <div class="card-image" style="background-image:url('./assets/images/08-apfel-apple-foundation-model.jpg')"></div>
+      <div class="card-body">
+        <span class="number">08</span>
+        <h3>Apfel exposes the Apple on-device worker</h3>
+        <p>An Apple Foundation Model lane conditioned through system files, provider profiles, prompt budgets, and artifact roles.</p>
+      </div>
+    </article>
+<article class="card" data-modal="cloud-escalation">
+      <div class="card-image" style="background-image:url('./assets/images/09-cloud-escalation.jpg')"></div>
+      <div class="card-body">
+        <span class="number">09</span>
+        <h3>Cloud models are escalation, not default</h3>
+        <p>OpenRouter and NVIDIA NIM remain available, but MicroForge should not spend cloud calls on every small task.</p>
+      </div>
+    </article>
+<article class="card" data-modal="layered-local-context-conditioning">
+      <div class="card-image" style="background-image:url('./assets/images/10-layered-local-context-conditioning.jpg')"></div>
+      <div class="card-body">
+        <span class="number">10</span>
+        <h3>Local context is layered, not dumped</h3>
+        <p>Modelfiles, Apfel system files, runtime prompts, context cards, and receipts condition model behavior without retraining weights.</p>
+      </div>
+    </article>
+<article class="card" data-modal="chat-mode">
+      <div class="card-image" style="background-image:url('./assets/images/11-chat-mode.jpg')"></div>
+      <div class="card-body">
+        <span class="number">11</span>
+        <h3>Chat is one mode</h3>
+        <p>Conversation is still useful, but it is one operating lane rather than the entire system.</p>
+      </div>
+    </article>
+<article class="card" data-modal="surfacespec-mode">
+      <div class="card-image" style="background-image:url('./assets/images/12-surfacespec-mode.jpg')"></div>
+      <div class="card-body">
+        <span class="number">12</span>
+        <h3>SurfaceSpec turns requests into JSON contracts</h3>
+        <p>Plain-language requests become strict DSL contracts that can be validated, repaired, and compiled.</p>
+      </div>
+    </article>
+<article class="card" data-modal="learning-lab">
+      <div class="card-image" style="background-image:url('./assets/images/13-learning-lab.jpg')"></div>
+      <div class="card-body">
+        <span class="number">13</span>
+        <h3>Learning Lab explains code and workflows</h3>
+        <p>A mode for local learning, explanation, small examples, and operator understanding.</p>
+      </div>
+    </article>
+<article class="card" data-modal="snippet-forge">
+      <div class="card-image" style="background-image:url('./assets/images/14-snippet-forge.jpg')"></div>
+      <div class="card-body">
+        <span class="number">14</span>
+        <h3>Snippet Forge produces bounded code artifacts</h3>
+        <p>A controlled lane for small snippets, validators, patch plans, and implementation fragments.</p>
+      </div>
+    </article>
+<article class="card" data-modal="context-cache">
+      <div class="card-image" style="background-image:url('./assets/images/15-context-cache.jpg')"></div>
+      <div class="card-body">
+        <span class="number">15</span>
+        <h3>Context cards are loadable memory</h3>
+        <p>Compact continuity records selected when useful; not magic memory and not full transcript dumping.</p>
+      </div>
+    </article>
+<article class="card" data-modal="receipts">
+      <div class="card-image" style="background-image:url('./assets/images/16-receipts.jpg')"></div>
+      <div class="card-body">
+        <span class="number">16</span>
+        <h3>Receipts are proof of work</h3>
+        <p>Every serious run should record provider, mode, context, validation, repair, artifact path, and status.</p>
+      </div>
+    </article>
+<article class="card" data-modal="compiler-handoff">
+      <div class="card-image" style="background-image:url('./assets/images/17-compiler-handoff.jpg')"></div>
+      <div class="card-body">
+        <span class="number">17</span>
+        <h3>The model fills the contract; the compiler builds the artifact</h3>
+        <p>DSL contracts become HTML, PHP, browser dashboards, or runtime artifacts through deterministic compilers.</p>
+      </div>
+    </article>
+<article class="card" data-modal="why-this-matters">
+      <div class="card-image" style="background-image:url('./assets/images/18-why-this-matters.jpg')"></div>
+      <div class="card-body">
+        <span class="number">18</span>
+        <h3>Local-first AI infrastructure changes the workflow</h3>
+        <p>Lower cloud dependency, better privacy, repeatable outputs, controlled context, and owned workflow infrastructure.</p>
+      </div>
+    </article>
+<article class="card" data-modal="final-thesis">
+      <div class="card-image" style="background-image:url('./assets/images/19-final-thesis.jpg')"></div>
+      <div class="card-body">
+        <span class="number">19</span>
+        <h3>Models are workers. Modes are jobs.</h3>
+        <p>SurfaceSpecs are contracts. Context cards are memory. Receipts are proof. Compilers produce artifacts.</p>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="proof" id="doctrine">
+      <div class="proof-inner">
+        <p class="eyebrow">Final thesis</p>
+        <h2>The model is not the product. The operating layer is.</h2>
+        <p>Models are workers. Modes are jobs. SurfaceSpecs are contracts. Context cards are memory. Receipts are proof. Compilers produce artifacts.</p>
+        <a class="btn btn-primary" href="#topics">Review the operating layer</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>MicroForge - Local AI Operator Layer</div>
+    <div>Models are workers. Modes are jobs. SurfaceSpecs are contracts. Context cards are memory. Receipts are proof. Compilers produce artifacts.</div>
+  </footer>
+
+  <section class="modal" id="modal-what-microforge-is" aria-hidden="true" aria-labelledby="modal-title-what-microforge-is">
+    <button class="modal-close" type="button" data-close="what-microforge-is" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/01-what-microforge-is.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">01 / What it is</p>
+        <h2 id="modal-title-what-microforge-is">What MicroForge is</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>MicroForge is not a chat wrapper. It is a local operating layer for turning AI work into routed, inspectable workflows.</p>
+        <p>The system treats the composer as an entry point, not the product. A request can become a chat answer, a SurfaceSpec contract, a learning sequence, a code snippet, a receipt, or a compiler handoff.</p>
+        <p>The point is to make AI work feel less like a loose conversation and more like a controllable local machine.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>The model is selected labor.</li>
+          <li>The mode defines the job.</li>
+          <li>Context is attached deliberately.</li>
+          <li>Receipts prove the run.</li>
+          <li>Compilers produce artifacts.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> request -&gt; mode -&gt; worker -&gt; context -&gt; contract -&gt; receipt -&gt; artifact
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-why-it-exists" aria-hidden="true" aria-labelledby="modal-title-why-it-exists">
+    <button class="modal-close" type="button" data-close="why-it-exists" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/02-why-it-exists.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">02 / Why it exists</p>
+        <h2 id="modal-title-why-it-exists">Why MicroForge exists</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Most AI work gets trapped in cloud chat boxes, scattered terminals, pasted prompts, and unstructured conversation history.</p>
+        <p>That creates repeated setup, weak continuity, hidden context drift, and no durable proof of what happened.</p>
+        <p>MicroForge exists to move that work into local modes, provider routing, context cards, receipts, and compiler-ready outputs.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Cloud chat is useful, but it is not an operating system.</li>
+          <li>Repeated work should become callable workflow.</li>
+          <li>Local context should be selected, not dumped.</li>
+          <li>Outputs need validation and receipts.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> scattered chats -&gt; local modes -&gt; receipts -&gt; artifacts
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-how-it-was-built" aria-hidden="true" aria-labelledby="modal-title-how-it-was-built">
+    <button class="modal-close" type="button" data-close="how-it-was-built" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/03-how-it-was-built.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">03 / How it was built</p>
+        <h2 id="modal-title-how-it-was-built">How MicroForge was built</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>MicroForge was built through an operator pattern: the developer used ChatGPT for strategic command and Codex as the local build executor.</p>
+        <p>Codex created and patched the CLI, TUI, GUI, launcher, bridge, provider profiles, reports, receipts, hardening passes, and compiler adapters under explicit direction.</p>
+        <p>That matters because the build process itself demonstrates the system thesis: AI work becomes more valuable when it is routed into concrete artifacts and evidence.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>ChatGPT handled strategy and direction.</li>
+          <li>Codex handled repository operations.</li>
+          <li>Receipts made changes inspectable.</li>
+          <li>The project was built as an operating workflow, not one prompt.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> strategy -&gt; Codex execution -&gt; files -&gt; checks -&gt; receipt
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-operating-surfaces" aria-hidden="true" aria-labelledby="modal-title-operating-surfaces">
+    <button class="modal-close" type="button" data-close="operating-surfaces" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/04-operating-surfaces.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">04 / Surfaces</p>
+        <h2 id="modal-title-operating-surfaces">The operating surfaces</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>MicroForge has multiple control surfaces because different work needs different ergonomics.</p>
+        <p>The CLI keeps commands repeatable. The TUI makes terminal operation navigable. The native GUI gives the local operator a daily-use surface.</p>
+        <p>Those interfaces should not become separate products. They sit over the same provider routing, mode contracts, context, receipts, and artifact paths.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>CLI is for repeatable commands.</li>
+          <li>TUI is for terminal operation.</li>
+          <li>GUI is for daily interaction.</li>
+          <li>The backend workflow contract stays shared.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> CLI | TUI | GUI -&gt; router -&gt; receipt -&gt; artifact
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-model-workforce" aria-hidden="true" aria-labelledby="modal-title-model-workforce">
+    <button class="modal-close" type="button" data-close="model-workforce" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/05-model-workforce.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">05 / Workers</p>
+        <h2 id="modal-title-model-workforce">Models are workers</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>The model is not the whole product. In MicroForge, the model is selected labor assigned to a task.</p>
+        <p>Different models have different strengths, costs, context behavior, privacy properties, and failure modes.</p>
+        <p>The routing layer matters because it chooses the worker based on the job instead of pretending one model should do everything.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Worker choice follows the task.</li>
+          <li>Small local models can handle small local jobs.</li>
+          <li>Heavier models can handle implementation tasks.</li>
+          <li>Cloud models remain escalation lanes.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> task -&gt; worker policy -&gt; selected model -&gt; bounded output
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-factforge-qwen-8k" aria-hidden="true" aria-labelledby="modal-title-factforge-qwen-8k">
+    <button class="modal-close" type="button" data-close="factforge-qwen-8k" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/06-factforge-qwen-8k.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">06 / FactForge</p>
+        <h2 id="modal-title-factforge-qwen-8k">FactForge Qwen 8K</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>FactForge Qwen is the default warm local context worker in the MicroForge lane.</p>
+        <p>It is based on Qwen and hardened through an Ollama Modelfile, an 8K context target, Flash Attention, q8 KV cache, and MicroForge runtime context.</p>
+        <p>Its job is not to be a giant coding agent. Its lane is local context, grounded recall, compact answers, inventory-aware responses, and workspace-aware continuity.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Qwen-based local worker.</li>
+          <li>8K context target.</li>
+          <li>Flash Attention and q8 KV cache lane.</li>
+          <li>Good for grounded local context.</li>
+          <li>Not the default for broad repo-wide implementation.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> local inventory -&gt; Qwen worker -&gt; grounded answer -&gt; receipt
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-ornith-microforge" aria-hidden="true" aria-labelledby="modal-title-ornith-microforge">
+    <button class="modal-close" type="button" data-close="ornith-microforge" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/07-ornith-microforge.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">07 / Ornith</p>
+        <h2 id="modal-title-ornith-microforge">Ornith MicroForge</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Ornith is the heavier local coding and implementation worker in the MicroForge setup.</p>
+        <p>Its lane is Snippet Forge, PHP validators, code patches, test fixtures, and small implementation tasks where a local coding worker is useful.</p>
+        <p>It is intentionally guarded. It should only run when explicitly enabled, with compact context and bounded task contracts.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Useful for small implementation work.</li>
+          <li>Good for validators and targeted code fragments.</li>
+          <li>Requires explicit enablement.</li>
+          <li>Should not receive giant repo dumps.</li>
+          <li>Outputs still need validation.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> bounded code task -&gt; Ornith -&gt; patch or fixture -&gt; validation
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-apfel-apple-foundation-model" aria-hidden="true" aria-labelledby="modal-title-apfel-apple-foundation-model">
+    <button class="modal-close" type="button" data-close="apfel-apple-foundation-model" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/08-apfel-apple-foundation-model.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">08 / Apfel</p>
+        <h2 id="modal-title-apfel-apple-foundation-model">Apfel / Apple Foundation Model</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Apfel exposes Apple’s on-device foundation model lane inside the local operator system.</p>
+        <p>It does not use Ollama Modelfiles, so MicroForge gives it a system file, provider profile, prompt budget, and conversation or artifact role.</p>
+        <p>That makes it useful for small local work where privacy and responsiveness matter more than heavy reasoning or large code generation.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Apple on-device foundation model lane.</li>
+          <li>No Ollama Modelfile.</li>
+          <li>Conditioned through system files and provider profile.</li>
+          <li>Best for short private local work.</li>
+          <li>Prompt budgets keep it bounded.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> Apfel system file -&gt; local model -&gt; short artifact -&gt; receipt
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-cloud-escalation" aria-hidden="true" aria-labelledby="modal-title-cloud-escalation">
+    <button class="modal-close" type="button" data-close="cloud-escalation" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/09-cloud-escalation.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">09 / Cloud</p>
+        <h2 id="modal-title-cloud-escalation">Cloud escalation</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>MicroForge can use cloud providers when the local lane is not the right fit.</p>
+        <p>OpenRouter and NVIDIA NIM are escalation lanes for larger, harder, or more nuanced tasks that need stronger model capacity.</p>
+        <p>The important distinction is that cloud is deliberate. The provider choice should be visible, recorded, and tied to the task contract.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Local first for routine bounded work.</li>
+          <li>Cloud escalation for harder tasks.</li>
+          <li>Provider choice should be explicit.</li>
+          <li>Receipts record endpoint and model.</li>
+          <li>Contracts travel across providers.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> local limit -&gt; escalation policy -&gt; cloud worker -&gt; receipt
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-layered-local-context-conditioning" aria-hidden="true" aria-labelledby="modal-title-layered-local-context-conditioning">
+    <button class="modal-close" type="button" data-close="layered-local-context-conditioning" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/10-layered-local-context-conditioning.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">10 / Conditioning</p>
+        <h2 id="modal-title-layered-local-context-conditioning">Layered local context conditioning</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>MicroForge makes models more useful by controlling the layers around them, not by pretending their weights changed.</p>
+        <p>Ollama workers can use Modelfiles. Apfel can use system files and provider profiles. Runtime prompts define the immediate task. Context cards add selected continuity. Receipts record the result.</p>
+        <p>Together, those layers make a local worker feel workspace-aware without dumping full chat history into every prompt.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Modelfiles condition Ollama workers.</li>
+          <li>System files condition Apfel.</li>
+          <li>Runtime prompts define the current job.</li>
+          <li>Context cards add selected memory.</li>
+          <li>Receipts make the behavior inspectable.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> model file -&gt; runtime prompt -&gt; context card -&gt; receipt
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-chat-mode" aria-hidden="true" aria-labelledby="modal-title-chat-mode">
+    <button class="modal-close" type="button" data-close="chat-mode" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/11-chat-mode.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">11 / Chat</p>
+        <h2 id="modal-title-chat-mode">Chat mode</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Chat mode exists for thinking, explaining, asking questions, and interacting with local or cloud workers.</p>
+        <p>The difference is that chat is no longer treated as the whole system. It is one lane alongside SurfaceSpec, Learning Lab, Snippet Forge, Context Cache, and receipts.</p>
+        <p>That keeps freeform conversation available without letting it swallow structured work.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Chat is for thinking and explanation.</li>
+          <li>It can use local or cloud workers.</li>
+          <li>It should not replace structured modes.</li>
+          <li>Mode boundaries prevent drift.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> question -&gt; chat mode -&gt; answer -&gt; optional receipt
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-surfacespec-mode" aria-hidden="true" aria-labelledby="modal-title-surfacespec-mode">
+    <button class="modal-close" type="button" data-close="surfacespec-mode" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/12-surfacespec-mode.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">12 / SurfaceSpec</p>
+        <h2 id="modal-title-surfacespec-mode">SurfaceSpec mode</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>SurfaceSpec mode turns a plain-language request into a structured JSON DSL contract.</p>
+        <p>That contract can describe audience, goal, visual style, sections, image policy, interaction requirements, validation expectations, and deployment policy.</p>
+        <p>The model fills the contract. The validator checks it. The compiler builds from it.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Plain language becomes structured JSON.</li>
+          <li>The DSL is inspectable.</li>
+          <li>Broken specs can be repaired.</li>
+          <li>The compiler consumes the accepted source.</li>
+          <li>The artifact is not the source of truth.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> plain request -&gt; SurfaceSpec -&gt; validation -&gt; compiler
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-learning-lab" aria-hidden="true" aria-labelledby="modal-title-learning-lab">
+    <button class="modal-close" type="button" data-close="learning-lab" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/13-learning-lab.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">13 / Learning Lab</p>
+        <h2 id="modal-title-learning-lab">Learning Lab</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Learning Lab is the mode for understanding the system rather than producing a final artifact immediately.</p>
+        <p>The operator can ask models to explain code, workflows, architecture, and concepts with small examples.</p>
+        <p>That is valuable because a local operator layer should not be a black box. It should help the operator understand the machine they are building.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Explains code and workflows.</li>
+          <li>Uses small examples.</li>
+          <li>Supports local learning.</li>
+          <li>Keeps explanation separate from production generation.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> question -&gt; explanation mode -&gt; example -&gt; operator understanding
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-snippet-forge" aria-hidden="true" aria-labelledby="modal-title-snippet-forge">
+    <button class="modal-close" type="button" data-close="snippet-forge" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/14-snippet-forge.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">14 / Snippet Forge</p>
+        <h2 id="modal-title-snippet-forge">Snippet Forge</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Snippet Forge is for bounded code artifacts, not uncontrolled repo-wide generation.</p>
+        <p>It can produce small snippets, validators, patch plans, test fixtures, and implementation fragments where the scope is clear.</p>
+        <p>That makes it a safer place to use local coding workers like Ornith because the task shape is smaller and the expected output is constrained.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Small snippets.</li>
+          <li>Validators and fixtures.</li>
+          <li>Patch plans.</li>
+          <li>Implementation fragments.</li>
+          <li>Guarded scope.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> small code need -&gt; Snippet Forge -&gt; bounded artifact -&gt; validation
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-context-cache" aria-hidden="true" aria-labelledby="modal-title-context-cache">
+    <button class="modal-close" type="button" data-close="context-cache" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/15-context-cache.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">15 / Context Cache</p>
+        <h2 id="modal-title-context-cache">Context Cache</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Context Cache turns useful work into compact local continuity records.</p>
+        <p>A context card can remember an artifact, decision, run, issue, or project state without dragging an entire chat history into every task.</p>
+        <p>The key is selection. Context cards are loaded when useful, not sprayed across every prompt by default.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Cards compress prior work.</li>
+          <li>They are selected deliberately.</li>
+          <li>They reduce prompt bloat.</li>
+          <li>They support continuity without full transcript dumps.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> artifact -&gt; context card -&gt; selected future context
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-receipts" aria-hidden="true" aria-labelledby="modal-title-receipts">
+    <button class="modal-close" type="button" data-close="receipts" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/16-receipts.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">16 / Receipts</p>
+        <h2 id="modal-title-receipts">Receipts</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>Receipts separate work from claims about work.</p>
+        <p>A serious run should record the provider, model, mode, context, validation, repair attempts, artifact path, errors, status, and next action.</p>
+        <p>That turns AI output into operational evidence. It also prevents false green runs where the system says complete while the artifact fails inspection.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Provider and model recorded.</li>
+          <li>Mode and context recorded.</li>
+          <li>Validation status recorded.</li>
+          <li>Artifact path recorded.</li>
+          <li>False completion becomes harder.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> run -&gt; validation -&gt; artifact path -&gt; receipt
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-compiler-handoff" aria-hidden="true" aria-labelledby="modal-title-compiler-handoff">
+    <button class="modal-close" type="button" data-close="compiler-handoff" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/17-compiler-handoff.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">17 / Compiler</p>
+        <h2 id="modal-title-compiler-handoff">Compiler handoff</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>The goal is not to make the model hand-write every final artifact.</p>
+        <p>The stronger pattern is to let the model fill a strict source contract, then hand that contract to a deterministic compiler.</p>
+        <p>That compiler can produce HTML pages, PHP packages, browser dashboards, video briefing pages, validators, and receipts with consistent structure.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>The DSL is the source of truth.</li>
+          <li>The compiler owns the artifact.</li>
+          <li>Generated output can be replaced.</li>
+          <li>Structure becomes repeatable.</li>
+          <li>Validation happens around the handoff.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> DSL -&gt; compiler -&gt; HTML/PHP/dashboard -&gt; validation
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-why-this-matters" aria-hidden="true" aria-labelledby="modal-title-why-this-matters">
+    <button class="modal-close" type="button" data-close="why-this-matters" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/18-why-this-matters.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">18 / Why it matters</p>
+        <h2 id="modal-title-why-this-matters">Why this matters</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>MicroForge matters because it points toward local-first AI infrastructure for real business work.</p>
+        <p>Solo operators, small teams, and businesses need lower cloud dependency, better privacy, repeatable workflows, controlled context, structured outputs, and ownership over the workflow machinery.</p>
+        <p>That is different from buying another chat subscription. It is building a local operating layer around the work.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Less default cloud dependency.</li>
+          <li>Better privacy boundaries.</li>
+          <li>Repeatable workflow outputs.</li>
+          <li>Controlled local context.</li>
+          <li>Owned infrastructure.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> business mess -&gt; local AI workflow -&gt; owned artifact
+      </div>
+    </div>
+  </section>
+<section class="modal" id="modal-final-thesis" aria-hidden="true" aria-labelledby="modal-title-final-thesis">
+    <button class="modal-close" type="button" data-close="final-thesis" aria-label="Close modal">×</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" style="background-image:url('./assets/images/19-final-thesis.jpg')"></div>
+      <div class="modal-copy">
+        <p class="eyebrow">19 / Doctrine</p>
+        <h2 id="modal-title-final-thesis">The operating doctrine</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <article class="modal-editorial">
+          <p class="micro-label">Explanation</p>
+          <div class="modal-article">
+            <p>The MicroForge doctrine is simple: models are workers, modes are jobs, SurfaceSpecs are contracts, context cards are memory, receipts are proof, and compilers produce artifacts.</p>
+        <p>That sentence compresses the entire architecture into an operating rule.</p>
+        <p>The value is not a single model or a prettier chat window. The value is the machinery that turns AI use into structured, inspectable, reusable work.</p>
+          </div>
+        </article>
+        <aside class="modal-points">
+          <p class="micro-label">Key points</p>
+          <ul>
+            <li>Models are workers.</li>
+          <li>Modes are jobs.</li>
+          <li>SurfaceSpecs are contracts.</li>
+          <li>Context cards are memory.</li>
+          <li>Receipts are proof.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="modal-callout">
+        <strong>Operating pattern:</strong> worker + mode + contract + memory + receipt + compiler
+      </div>
+    </div>
+  </section>
+  <script>
+    const body = document.body;
+    const tray = document.getElementById('tray');
+    const openTrayButtons = document.querySelectorAll('[data-open-tray]');
+    const closeTrayButton = document.querySelector('[data-close-tray]');
+
+    function openTray() {
+      tray.classList.add('open');
+      body.classList.add('menu-locked');
+    }
+
+    function closeTray() {
+      tray.classList.remove('open');
+      body.classList.remove('menu-locked');
+    }
+
+    openTrayButtons.forEach((button) => button.addEventListener('click', openTray));
+    closeTrayButton?.addEventListener('click', closeTray);
+    document.querySelectorAll('.tray-link').forEach((link) => link.addEventListener('click', closeTray));
+
+    function openModal(id) {
+      const modal = document.getElementById('modal-' + id);
+      if (!modal) return;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      body.classList.add('modal-locked');
+      modal.scrollTop = 0;
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById('modal-' + id);
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      body.classList.remove('modal-locked');
+    }
+
+    document.querySelectorAll('[data-modal]').forEach((card) => {
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.addEventListener('click', () => openModal(card.dataset.modal));
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openModal(card.dataset.modal);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-close]').forEach((button) => {
+      button.addEventListener('click', () => closeModal(button.dataset.close));
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('.modal.open').forEach((modal) => closeModal(modal.id.replace('modal-', '')));
+      closeTray();
+    });
+
+    const canvas = document.getElementById('subtleCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * ratio);
+      canvas.height = Math.floor(height * ratio);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      particles = Array.from({ length: Math.min(64, Math.floor(width / 12)) }, (_, index) => ({
+        x: (index * 97) % width,
+        y: (index * 53) % height,
+        r: 1 + (index % 3) * .45,
+        s: .16 + (index % 5) * .045
+      }));
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(125, 249, 255, .22)';
+      for (const dot of particles) {
+        const x = (dot.x + time * dot.s * .018) % width;
+        const y = dot.y + Math.sin(time * .0005 + dot.x * .01) * 10;
+        ctx.beginPath();
+        ctx.arc(x, y, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>

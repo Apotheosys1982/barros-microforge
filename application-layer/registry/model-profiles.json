@@ -1,0 +1,79 @@
+[
+  {
+    "id": "deepseek_microforge_v1_profile",
+    "schemaVersion": "application-layer.model-profile.v1",
+    "displayName": "DeepSeek MicroForge v1",
+    "description": "DeepSeek R1 1.5B based local reasoning worker with an 8K context target and Flash Attention/q8 KV runtime policy.",
+    "status": "active",
+    "sourceOfTruth": "models/deepseek-microforge/Modelfile.v1",
+    "authoritativePaths": [
+      { "path": "models/deepseek-microforge/Modelfile.v1", "source": "Modelfile" },
+      { "path": "config/providers.json", "source": "provider config" }
+    ],
+    "tags": ["ollama", "deepseek", "reasoning", "8k"],
+    "metadata": {
+      "ollamaModel": "deepseek-microforge:v1",
+      "baseModel": "deepseek-r1:1.5b",
+      "contextWindowTarget": 8192,
+      "flashAttention": true,
+      "kvCache": "q8_0",
+      "numParallel": 1,
+      "explicitSelectionRequired": true
+    }
+  },
+  {
+    "id": "factforge_qwen_v3_8k_profile",
+    "schemaVersion": "application-layer.model-profile.v1",
+    "displayName": "FactForge Qwen v3 8K",
+    "description": "Qwen 1.5B based local worker with 8K context target and contract-grounded MicroForge identity.",
+    "status": "active",
+    "sourceOfTruth": "models/factforge-qwen/Modelfile.v3-8k",
+    "authoritativePaths": [
+      { "path": "models/factforge-qwen/Modelfile.v3-8k", "source": "Modelfile" }
+    ],
+    "tags": ["ollama", "factforge", "qwen", "8k"],
+    "metadata": {
+      "ollamaModel": "factforge-qwen:v3-8k",
+      "baseModel": "qwen2.5:1.5b",
+      "contextWindowTarget": 8192
+    }
+  },
+  {
+    "id": "ornith_microforge_v2_profile",
+    "schemaVersion": "application-layer.model-profile.v1",
+    "displayName": "Ornith MicroForge v2",
+    "description": "Ornith 9B based deliberate local coding worker for snippets, validators, fixtures, chat-code, and patch planning. Available for explicit selection; not used as automatic fallback.",
+    "status": "active",
+    "sourceOfTruth": "models/ornith-microforge/Modelfile.v2",
+    "authoritativePaths": [
+      { "path": "models/ornith-microforge/Modelfile.v2", "source": "Modelfile" },
+      { "path": "reports/ORNITH_MICROFORGE_WORKER_REPORT.md", "required": false, "generated": true, "source": "verified worker report" }
+    ],
+    "tags": ["ollama", "ornith", "9b", "heavy"],
+    "metadata": {
+      "ollamaModel": "ornith-microforge:v2",
+      "baseModel": "ornith:9b",
+      "contextWindowTarget": 8192,
+      "heavyWorker": true
+    }
+  },
+  {
+    "id": "gemma4_surface_briefing_v1_profile",
+    "schemaVersion": "application-layer.model-profile.v1",
+    "displayName": "Gemma 4 Surface Briefing v1",
+    "description": "Local Gemma worker for SurfaceSpec, briefing copy, context summaries, receipts, and chat. Available for explicit selection; not used as automatic fallback.",
+    "status": "active",
+    "sourceOfTruth": "models/gemma4-surface-briefing/Modelfile.v1",
+    "authoritativePaths": [
+      { "path": "models/gemma4-surface-briefing/Modelfile.v1", "source": "Modelfile" },
+      { "path": "reports/GEMMA4_SURFACE_BRIEFING_WORKER_REPORT.md", "required": false, "generated": true, "source": "verified worker report" }
+    ],
+    "tags": ["ollama", "gemma4", "surface-spec"],
+    "metadata": {
+      "ollamaModel": "gemma4-surface-briefing:v1",
+      "baseModel": "gemma4:e2b-it-qat",
+      "contextWindowTarget": 8192,
+      "speculativeDecoding": "not assumed unless Ollama exposes proof"
+    }
+  }
+]

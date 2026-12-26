@@ -1,0 +1,94 @@
+[
+  {
+    "id": "surface_spec_schema_validator",
+    "schemaVersion": "application-layer.validator.v1",
+    "displayName": "SurfaceSpec Schema Validator",
+    "description": "Validates SurfaceSpec v0.1 structure and required keys.",
+    "status": "active",
+    "sourceOfTruth": "src/contracts/surfaceSpecValidator.js",
+    "authoritativePaths": [
+      { "path": "src/contracts/surfaceSpecValidator.js", "source": "validator" }
+    ],
+    "tags": ["surface-spec", "schema"],
+    "metadata": {}
+  },
+  {
+    "id": "surface_request_fidelity_validator",
+    "schemaVersion": "application-layer.validator.v1",
+    "displayName": "SurfaceSpec Request Fidelity Validator",
+    "description": "Extracts requested fields and fails SurfaceSpec validation when requested fields are absent.",
+    "status": "active",
+    "sourceOfTruth": "src/contracts/surfaceSpecValidator.js",
+    "authoritativePaths": [
+      { "path": "src/contracts/surfaceSpecValidator.js", "source": "request fidelity implementation" }
+    ],
+    "tags": ["surface-spec", "request-fidelity"],
+    "metadata": {}
+  },
+  {
+    "id": "output_contract_validator",
+    "schemaVersion": "application-layer.validator.v1",
+    "displayName": "Output Contract Validator",
+    "description": "Validates non-empty output, no secrets, no credential requests, no hidden prompt dump, and format-specific checks.",
+    "status": "active",
+    "sourceOfTruth": "src/contracts/validators.js",
+    "authoritativePaths": [
+      { "path": "src/contracts/validators.js", "source": "validator" }
+    ],
+    "tags": ["output", "contract"],
+    "metadata": {}
+  },
+  {
+    "id": "webmnem_surface_doctor",
+    "schemaVersion": "application-layer.validator.v1",
+    "displayName": "WebMNEM Surface Doctor",
+    "description": "Verifies WebMNEM compiler setup and required files.",
+    "status": "active",
+    "sourceOfTruth": "webmnem-surface --json doctor",
+    "authoritativePaths": [
+      { "path": "@home/.codex/skills/webmnem-surface/SKILL.md", "required": false, "source": "doctor command" }
+    ],
+    "tags": ["compiler", "doctor"],
+    "metadata": { "command": "webmnem-surface --json doctor" }
+  },
+  {
+    "id": "chat_answer_fidelity_validator",
+    "schemaVersion": "application-layer.validator.v1",
+    "displayName": "Chat Answer Fidelity Validator",
+    "description": "Ensures chat answers preserve must-mention terms from retrieved context.",
+    "status": "active",
+    "sourceOfTruth": "src/contracts/chatFidelityValidator.js",
+    "authoritativePaths": [
+      { "path": "src/contracts/chatFidelityValidator.js", "source": "validator" }
+    ],
+    "tags": ["chat", "context", "fidelity"],
+    "metadata": {}
+  },
+  {
+    "id": "secret_scan_validator",
+    "schemaVersion": "application-layer.validator.v1",
+    "displayName": "Secret Scan Validator",
+    "description": "Scans generated files for key-like secrets.",
+    "status": "active",
+    "sourceOfTruth": "src/safety.js",
+    "authoritativePaths": [
+      { "path": "src/safety.js", "source": "secret scan" }
+    ],
+    "tags": ["security", "secrets"],
+    "metadata": {}
+  },
+  {
+    "id": "social_content_validator",
+    "schemaVersion": "application-layer.validator.v1",
+    "displayName": "Canonical Social Content Validator",
+    "description": "Checks product naming, one-concept structure, source-safe claims, voice signals, repetition, output shape, and approval requirements for social post drafts.",
+    "status": "active",
+    "sourceOfTruth": "social content engine validation",
+    "authoritativePaths": [
+      { "path": "src/application-layer/socialContentEngine.js", "source": "social validation implementation" },
+      { "path": "application-layer/social-content/editorial-doctrine.v1.json", "source": "editorial rules" }
+    ],
+    "tags": ["social-content", "editorial", "validation", "claims"],
+    "metadata": { "requiresSourceCorpus": true, "requiresPublicationLedger": true }
+  }
+]

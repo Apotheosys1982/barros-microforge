@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-07-09T21:46:47.566Z",
+  "image_count": 20,
+  "total_bytes": 6670742,
+  "images": [
+    {
+      "role": "hero",
+      "id": "hero",
+      "original_url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=82",
+      "local_path": "./assets/images/00-hero.jpg",
+      "bytes": 455940
+    },
+    {
+      "role": "section",
+      "id": "what-microforge-is",
+      "original_url": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/01-what-microforge-is.jpg",
+      "bytes": 265661
+    },
+    {
+      "role": "section",
+      "id": "why-it-exists",
+      "original_url": "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/02-why-it-exists.jpg",
+      "bytes": 568256
+    },
+    {
+      "role": "section",
+      "id": "how-it-was-built",
+      "original_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/03-how-it-was-built.jpg",
+      "bytes": 202874
+    },
+    {
+      "role": "section",
+      "id": "operating-surfaces",
+      "original_url": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/04-operating-surfaces.jpg",
+      "bytes": 335067
+    },
+    {
+      "role": "section",
+      "id": "model-workforce",
+      "original_url": "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/05-model-workforce.jpg",
+      "bytes": 596632
+    },
+    {
+      "role": "section",
+      "id": "factforge-qwen-8k",
+      "original_url": "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/06-factforge-qwen-8k.jpg",
+      "bytes": 260301
+    },
+    {
+      "role": "section",
+      "id": "ornith-microforge",
+      "original_url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/07-ornith-microforge.jpg",
+      "bytes": 207860
+    },
+    {
+      "role": "section",
+      "id": "apfel-apple-foundation-model",
+      "original_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/08-apfel-apple-foundation-model.jpg",
+      "bytes": 177918
+    },
+    {
+      "role": "section",
+      "id": "cloud-escalation",
+      "original_url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/09-cloud-escalation.jpg",
+      "bytes": 213313
+    },
+    {
+      "role": "section",
+      "id": "layered-local-context-conditioning",
+      "original_url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/10-layered-local-context-conditioning.jpg",
+      "bytes": 214005
+    },
+    {
+      "role": "section",
+      "id": "chat-mode",
+      "original_url": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/11-chat-mode.jpg",
+      "bytes": 339091
+    },
+    {
+      "role": "section",
+      "id": "surfacespec-mode",
+      "original_url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/12-surfacespec-mode.jpg",
+      "bytes": 204703
+    },
+    {
+      "role": "section",
+      "id": "learning-lab",
+      "original_url": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/13-learning-lab.jpg",
+      "bytes": 328046
+    },
+    {
+      "role": "section",
+      "id": "snippet-forge",
+      "original_url": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/14-snippet-forge.jpg",
+      "bytes": 169760
+    },
+    {
+      "role": "section",
+      "id": "context-cache",
+      "original_url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/15-context-cache.jpg",
+      "bytes": 736991
+    },
+    {
+      "role": "section",
+      "id": "receipts",
+      "original_url": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/16-receipts.jpg",
+      "bytes": 193553
+    },
+    {
+      "role": "section",
+      "id": "compiler-handoff",
+      "original_url": "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/17-compiler-handoff.jpg",
+      "bytes": 445569
+    },
+    {
+      "role": "section",
+      "id": "why-this-matters",
+      "original_url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/18-why-this-matters.jpg",
+      "bytes": 255786
+    },
+    {
+      "role": "section",
+      "id": "final-thesis",
+      "original_url": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=82",
+      "local_path": "./assets/images/19-final-thesis.jpg",
+      "bytes": 499416
+    }
+  ]
+}

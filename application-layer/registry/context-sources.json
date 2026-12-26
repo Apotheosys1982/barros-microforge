@@ -1,0 +1,68 @@
+[
+  {
+    "id": "live_repository_files",
+    "schemaVersion": "application-layer.context-source.v1",
+    "displayName": "Live Repository Files",
+    "description": "Current files on disk; highest authority after generated artifacts.",
+    "status": "active",
+    "sourceOfTruth": "filesystem",
+    "authoritativePaths": [
+      { "path": ".", "source": "MicroForge repo" }
+    ],
+    "tags": ["source", "files"],
+    "metadata": { "authorityRank": 1 }
+  },
+  {
+    "id": "workspace_doctrine_agents_md",
+    "schemaVersion": "application-layer.context-source.v1",
+    "displayName": "Workspace Doctrine AGENTS.md",
+    "description": "Broad workspace doctrine for agents operating inside the Codex workspace.",
+    "status": "active",
+    "sourceOfTruth": "AGENTS.md",
+    "authoritativePaths": [
+      { "path": "@project/AGENTS.md", "source": "workspace doctrine" }
+    ],
+    "tags": ["agents", "doctrine"],
+    "metadata": { "authorityRank": 4 }
+  },
+  {
+    "id": "shared_context_cache",
+    "schemaVersion": "application-layer.context-source.v1",
+    "displayName": "Shared Context Cache",
+    "description": "Compact context cards with artifact and receipt pointers used for continuity.",
+    "status": "active",
+    "sourceOfTruth": "context/cache.jsonl",
+    "authoritativePaths": [
+      { "path": "context/cache.jsonl", "required": false, "generated": true, "source": "context card log" },
+      { "path": "context/index.json", "required": false, "generated": true, "source": "keyword index" }
+    ],
+    "tags": ["context", "cache"],
+    "metadata": { "authorityRank": 6, "fullArtifactAuthority": false }
+  },
+  {
+    "id": "receipts",
+    "schemaVersion": "application-layer.context-source.v1",
+    "displayName": "Receipts",
+    "description": "Execution proof trail for tasks, exports, compiler runs, terminal checks, and hardening runs.",
+    "status": "active",
+    "sourceOfTruth": "receipts directory",
+    "authoritativePaths": [
+      { "path": "receipts", "required": false, "generated": true, "source": "receipt directory" }
+    ],
+    "tags": ["receipts", "evidence"],
+    "metadata": { "authorityRank": 5 }
+  },
+  {
+    "id": "reports",
+    "schemaVersion": "application-layer.context-source.v1",
+    "displayName": "Reports",
+    "description": "Human-readable generated reports for provider status, hardening, validation, desktop, terminal, and workers.",
+    "status": "active",
+    "sourceOfTruth": "reports directory",
+    "authoritativePaths": [
+      { "path": "reports", "required": false, "generated": true, "source": "report directory" }
+    ],
+    "tags": ["reports", "evidence"],
+    "metadata": { "authorityRank": 5 }
+  }
+]

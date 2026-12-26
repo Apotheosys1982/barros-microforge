@@ -1,0 +1,200 @@
+[
+  {
+    "id": "deepseek_microforge_v1",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "DeepSeek MicroForge v1",
+    "description": "Deliberate local DeepSeek R1 1.5B reasoning worker for architecture questions, structured artifacts, compiler-facing work, and grounded chat. Available for explicit selection; not used as automatic fallback.",
+    "status": "active",
+    "sourceOfTruth": "DeepSeek Modelfile and MicroForge provider config",
+    "authoritativePaths": [
+      { "path": "models/deepseek-microforge/Modelfile.v1", "source": "Modelfile" },
+      { "path": "config/providers.json", "source": "provider config" }
+    ],
+    "tags": ["local", "deepseek", "reasoning", "8k"],
+    "metadata": {
+      "microforgeProvider": "deepseek",
+      "providerId": "ollama",
+      "ollamaModel": "deepseek-microforge:v1",
+      "baseModel": "deepseek-r1:1.5b",
+      "contextWindowTarget": 8192,
+      "flashAttention": true,
+      "kvCache": "q8_0",
+      "numParallel": 1,
+      "explicitSelectionRequired": true
+    }
+  },
+  {
+    "id": "factforge_qwen_v3_8k",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "FactForge Qwen 8K",
+    "description": "Default lightweight local context, chat, SurfaceSpec, receipt, and explanation worker.",
+    "status": "active",
+    "sourceOfTruth": "FactForge Modelfile and MicroForge provider config",
+    "authoritativePaths": [
+      { "path": "models/factforge-qwen/Modelfile.v3-8k", "source": "Modelfile" },
+      { "path": "config/providers.json", "source": "provider config" }
+    ],
+    "tags": ["local", "default", "factforge", "surface-spec"],
+    "metadata": {
+      "microforgeProvider": "factforge_qwen_v3_8k",
+      "providerId": "ollama",
+      "ollamaModel": "factforge-qwen:v3-8k",
+      "piModel": true,
+      "contextWindowTarget": 8192
+    }
+  },
+  {
+    "id": "factforge_qwen_v3",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "FactForge Qwen",
+    "description": "Deprecated FactForge v3 worker retained only as configuration history. The active FactForge worker is factforge_qwen_v3_8k.",
+    "status": "deprecated",
+    "sourceOfTruth": "FactForge Modelfile and MicroForge provider config",
+    "authoritativePaths": [
+      { "path": "models/factforge-qwen/Modelfile.v3", "source": "Modelfile" },
+      { "path": "config/providers.json", "source": "provider config" }
+    ],
+    "tags": ["local", "factforge", "deprecated", "configuration-history"],
+    "metadata": {
+      "microforgeProvider": "factforge_qwen_v3",
+      "providerId": "ollama",
+      "ollamaModel": "factforge-qwen:v3",
+      "piModel": false,
+      "contextWindowTarget": 4096
+    }
+  },
+  {
+    "id": "ornith_microforge_v2",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "Ornith MicroForge v2",
+    "description": "Deliberate 9B local coding worker for snippets, validators, tests, chat-code, and patch plans. Available for explicit selection; not used as automatic fallback.",
+    "status": "active",
+    "sourceOfTruth": "Ornith Modelfile and worker report",
+    "authoritativePaths": [
+      { "path": "models/ornith-microforge/Modelfile.v2", "source": "Modelfile" },
+      { "path": "reports/ORNITH_MICROFORGE_WORKER_REPORT.md", "required": false, "generated": true, "source": "worker report" }
+    ],
+    "tags": ["local", "ornith", "heavy", "code"],
+    "metadata": {
+      "microforgeProvider": "ornith",
+      "providerId": "ollama",
+      "ollamaModel": "ornith-microforge:v2",
+      "baseModel": "ornith:9b",
+      "contextWindowTarget": 8192,
+      "heavyWorker": true,
+      "explicitSelectionRequired": true
+    }
+  },
+  {
+    "id": "gemma4_surface_briefing_v1",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "Gemma 4 Surface Briefing v1",
+    "description": "Deliberate local Gemma worker for SurfaceSpec, briefing copy, context summaries, receipts, and chat. Available for explicit selection; not used as automatic fallback.",
+    "status": "active",
+    "sourceOfTruth": "Gemma Modelfile and worker report",
+    "authoritativePaths": [
+      { "path": "models/gemma4-surface-briefing/Modelfile.v1", "source": "Modelfile" },
+      { "path": "reports/GEMMA4_SURFACE_BRIEFING_WORKER_REPORT.md", "required": false, "generated": true, "source": "worker report" }
+    ],
+    "tags": ["local", "gemma4", "surface-spec", "briefing"],
+    "metadata": {
+      "microforgeProvider": "gemma4_surface",
+      "providerId": "ollama",
+      "ollamaModel": "gemma4-surface-briefing:v1",
+      "baseModel": "gemma4:e2b-it-qat",
+      "contextWindowTarget": 8192,
+      "explicitSelectionRequired": true
+    }
+  },
+  {
+    "id": "apfel_foundation_worker_v1",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "Apfel Foundation Worker",
+    "description": "Apple Foundation Models worker for small local chat, JSON, tags, and small artifacts.",
+    "status": "active",
+    "sourceOfTruth": "Apfel profile and provider report",
+    "authoritativePaths": [
+      { "path": "models/apfel-foundation/apfel.profile.json", "source": "profile" },
+      { "path": "reports/APFEL_PROVIDER_REPORT.md", "required": false, "generated": true, "source": "provider report" }
+    ],
+    "tags": ["local", "apfel", "apple"],
+    "metadata": {
+      "microforgeProvider": "apfel",
+      "providerId": "apfel_cli",
+      "model": "apple-foundationmodel"
+    }
+  },
+  {
+    "id": "qwen_small",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "Qwen Small",
+    "description": "Lightweight local Qwen fallback worker.",
+    "status": "active",
+    "sourceOfTruth": "MicroForge provider detection",
+    "authoritativePaths": [
+      { "path": "src/providers/qwen-small.js", "source": "provider implementation" }
+    ],
+    "tags": ["local", "qwen", "fallback"],
+    "metadata": {
+      "microforgeProvider": "qwen_small",
+      "providerId": "ollama",
+      "ollamaModel": "qwen2.5:1.5b",
+      "contextWindowTarget": 4096
+    }
+  },
+  {
+    "id": "openrouter_gpt_oss_20b_free",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "OpenRouter GPT OSS 20B Free",
+    "description": "Optional free OpenRouter model for explicit cloud selection.",
+    "status": "active",
+    "sourceOfTruth": "OpenRouter provider config",
+    "authoritativePaths": [
+      { "path": "src/providers/openrouter.js", "source": "provider implementation" }
+    ],
+    "tags": ["cloud", "openrouter", "explicit"],
+    "metadata": {
+      "microforgeProvider": "openrouter",
+      "providerId": "openrouter",
+      "model": "openai/gpt-oss-20b:free",
+      "cloud": true,
+      "explicitSelectionRequired": true
+    }
+  },
+  {
+    "id": "nvidia_nim_llama_3_1_8b",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "NVIDIA NIM Llama 3.1 8B",
+    "description": "Optional NVIDIA NIM model for explicit cloud or hosted selection.",
+    "status": "active",
+    "sourceOfTruth": "NVIDIA NIM provider config",
+    "authoritativePaths": [
+      { "path": "src/providers/nvidia-nim.js", "source": "provider implementation" }
+    ],
+    "tags": ["cloud", "nim", "explicit"],
+    "metadata": {
+      "microforgeProvider": "nvidia_nim",
+      "providerId": "nvidia_nim",
+      "model": "meta/llama-3.1-8b-instruct",
+      "cloud": true,
+      "explicitSelectionRequired": true
+    }
+  },
+  {
+    "id": "mock_contract_fixture",
+    "schemaVersion": "application-layer.worker.v1",
+    "displayName": "Mock Contract Fixture",
+    "description": "Deterministic mock worker used only for explicit contract tests.",
+    "status": "active",
+    "sourceOfTruth": "src/providers/mock.js",
+    "authoritativePaths": [
+      { "path": "src/providers/mock.js", "source": "provider implementation" }
+    ],
+    "tags": ["mock", "test"],
+    "metadata": {
+      "microforgeProvider": "mock",
+      "providerId": "mock",
+      "model": "mock-contract-fixture"
+    }
+  }
+]

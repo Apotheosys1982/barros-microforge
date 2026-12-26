@@ -1,0 +1,204 @@
+{
+  "providers": {
+    "apfel": {
+      "tier": 0,
+      "role": "Apple native local conversational and micro-artifact worker via Apfel/FoundationModels",
+      "optional": false,
+      "defaultBaseUrl": "http://localhost:11434/v1",
+      "defaultModel": "apple-foundationmodel",
+      "providerProfile": "models/apfel-foundation/apfel.profile.json",
+      "systemFile": "models/apfel-foundation/apfel.system.v1.txt",
+      "contextWindowTarget": 4096,
+      "conversationAffordance": true,
+      "safeModes": ["chat", "learning-lab", "context-cache", "metadata", "small-json", "short-surface-spec-fragment", "tiny-snippet"],
+      "avoidModes": ["long-code-generation", "repo-wide-reasoning", "huge-context-summaries", "multi-file-architecture"],
+      "commandNames": ["apfel", "appfoile", "appfoil"],
+      "env": {
+        "baseUrl": "APFEL_BASE_URL",
+        "model": "APFEL_DEFAULT_MODEL",
+        "cliArgs": "APFEL_CLI_ARGS",
+        "timeoutMs": "APFEL_TIMEOUT_MS",
+        "maxTokens": "APFEL_MAX_TOKENS",
+        "countTokensTimeoutMs": "APFEL_COUNT_TOKENS_TIMEOUT_MS"
+      }
+    },
+    "factforge_qwen_v3_8k": {
+      "tier": 1,
+      "role": "8K local context analyst, SurfaceSpec drafter, receipt interpreter, and artifact explainer with FlashAttention and q8 KV runtime policy",
+      "optional": false,
+      "defaultBaseUrl": "http://localhost:11434",
+      "defaultModel": "factforge-qwen:v3-8k",
+      "baseModel": "qwen2.5:1.5b",
+      "modelfile": "models/factforge-qwen/Modelfile.v3-8k",
+      "contextWindowTarget": 8192,
+      "flashAttention": true,
+      "kvCache": "q8_0",
+      "numParallel": 1,
+      "safeModes": ["chat", "surface-spec", "learning-lab", "context-cache", "receipt-summary", "small-snippet"],
+      "env": {
+        "model": "FACTFORGE_QWEN_8K_MODEL",
+        "enabled": "FACTFORGE_QWEN_8K_ENABLE_LIVE",
+        "numCtx": "FACTFORGE_QWEN_8K_NUM_CTX",
+        "numPredict": "FACTFORGE_QWEN_8K_NUM_PREDICT"
+      }
+    },
+    "factforge_qwen_v3": {
+      "tier": 1,
+      "role": "Deprecated FactForge v3 configuration retained for history; active FactForge routing uses factforge_qwen_v3_8k",
+      "optional": true,
+      "deprecated": true,
+      "replacedBy": "factforge_qwen_v3_8k",
+      "defaultBaseUrl": "http://localhost:11434",
+      "defaultModel": "factforge-qwen:v3",
+      "baseModel": "qwen2.5:1.5b",
+      "modelfile": "models/factforge-qwen/Modelfile.v3",
+      "contextWindowTarget": 4096,
+      "safeModes": ["chat", "surface-spec", "learning-lab", "context-cache", "receipt-summary", "small-snippet"],
+      "env": {
+        "model": "FACTFORGE_QWEN_MODEL",
+        "enabled": "FACTFORGE_QWEN_ENABLE_LIVE",
+        "numCtx": "FACTFORGE_QWEN_NUM_CTX",
+        "numPredict": "FACTFORGE_QWEN_NUM_PREDICT"
+      }
+    },
+    "gemma4_surface": {
+      "tier": 1,
+      "role": "Gemma 4 SurfaceSpec and Briefing Worker for compiler-ready SurfaceSpecs, editorial briefing copy, context-card summaries, receipt summaries, and chat",
+      "optional": false,
+      "defaultBaseUrl": "http://localhost:11434",
+      "defaultModel": "gemma4-surface-briefing:v1",
+      "baseModel": "gemma4:e2b-it-qat",
+      "modelfile": "models/gemma4-surface-briefing/Modelfile.v1",
+      "contextWindowTarget": 8192,
+      "flashAttention": true,
+      "kvCache": "q8_0",
+      "numParallel": 1,
+      "keepAlive": "30m",
+      "minimumOllamaVersion": "0.30.5",
+      "speculativeDecoding": "not assumed for this QAT tag unless Ollama exposes proof",
+      "safeModes": ["surface-spec", "chat", "learning-lab", "briefing-copy", "context-summary", "receipt-summary"],
+      "env": {
+        "model": "GEMMA4_SURFACE_MODEL",
+        "enabled": "GEMMA4_SURFACE_ENABLE_LIVE",
+        "numCtx": "GEMMA4_SURFACE_NUM_CTX",
+        "numPredict": "GEMMA4_SURFACE_NUM_PREDICT",
+        "keepAlive": "GEMMA4_SURFACE_KEEP_ALIVE",
+        "timeoutMs": "GEMMA4_SURFACE_TIMEOUT_MS"
+      }
+    },
+    "ornith": {
+      "tier": 1,
+      "role": "Local coding worker for small functions, schemas, tests, and helpers",
+      "optional": false,
+      "defaultBaseUrl": "http://localhost:11434",
+      "defaultModel": "ornith-microforge:v2",
+      "baseModel": "ornith:9b",
+      "modelfile": "models/ornith-microforge/Modelfile.v2",
+      "contextWindowTarget": 8192,
+      "flashAttention": true,
+      "kvCache": "q8_0",
+      "numParallel": 1,
+      "keepAlive": "30m",
+      "safeModes": ["snippet-forge", "learning-lab", "chat-code", "validator", "test-fixture", "small-patch-plan"],
+      "localEndpointCandidates": [
+        "http://localhost:11434/v1",
+        "http://localhost:1234/v1",
+        "http://localhost:8000/v1",
+        "http://localhost:8080/v1"
+      ],
+      "env": {
+        "baseUrl": "ORNITH_BASE_URL",
+        "model": "ORNITH_DEFAULT_MODEL",
+        "enabled": "ORNITH_ENABLE_LIVE",
+        "allowHeavy": "ORNITH_ALLOW_HEAVY",
+        "numCtx": "ORNITH_NUM_CTX",
+        "numPredict": "ORNITH_NUM_PREDICT",
+        "keepAlive": "ORNITH_KEEP_ALIVE"
+      }
+    },
+    "deepseek": {
+      "tier": 1,
+      "role": "Deliberate local DeepSeek reasoning worker for architecture questions, structured artifacts, compiler-facing work, and grounded chat",
+      "optional": false,
+      "defaultBaseUrl": "http://localhost:11434",
+      "defaultModel": "deepseek-microforge:v1",
+      "baseModel": "deepseek-r1:1.5b",
+      "modelfile": "models/deepseek-microforge/Modelfile.v1",
+      "contextWindowTarget": 8192,
+      "flashAttention": true,
+      "kvCache": "q8_0",
+      "numParallel": 1,
+      "keepAlive": "30m",
+      "safeModes": ["chat", "surface-spec", "learning-lab", "context-cache", "receipt-summary", "small-snippet"],
+      "explicitSelectionRequired": true,
+      "env": {
+        "model": "DEEPSEEK_MODEL",
+        "enabled": "DEEPSEEK_ENABLE_LIVE",
+        "numCtx": "DEEPSEEK_NUM_CTX",
+        "numPredict": "DEEPSEEK_NUM_PREDICT",
+        "keepAlive": "DEEPSEEK_KEEP_ALIVE",
+        "timeoutMs": "DEEPSEEK_TIMEOUT_MS"
+      }
+    },
+    "openrouter": {
+      "tier": 2,
+      "role": "Cloud escalation provider for bigger reasoning or failed local outputs",
+      "optional": true,
+      "defaultBaseUrl": "https://openrouter.ai/api/v1",
+      "env": {
+        "apiKey": "OPENROUTER_API_KEY",
+        "baseUrl": "OPENROUTER_BASE_URL",
+        "model": "OPENROUTER_DEFAULT_MODEL"
+      }
+    },
+    "nvidia_nim": {
+      "tier": 3,
+      "role": "Cloud or hosted escalation provider for coding and model routing",
+      "optional": true,
+      "defaultBaseUrl": "https://integrate.api.nvidia.com/v1",
+      "env": {
+        "apiKey": "NVIDIA_NIM_API_KEY",
+        "baseUrl": "NVIDIA_NIM_BASE_URL",
+        "model": "NVIDIA_NIM_DEFAULT_MODEL"
+      }
+    },
+    "omniroute": {
+      "tier": 4,
+      "role": "Local OpenAI-compatible gateway that can transit to free, paid, or subscription upstream providers",
+      "optional": true,
+      "gateway": true,
+      "cloudTransit": true,
+      "defaultBaseUrl": "http://127.0.0.1:20128/v1",
+      "completionRequiresExplicitSelection": true,
+      "upstreamCostStatus": "not_verifiable_by_microforge",
+      "env": {
+        "apiKey": "OMNIROUTE_API_KEY",
+        "baseUrl": "OMNIROUTE_BASE_URL",
+        "model": "OMNIROUTE_DEFAULT_MODEL"
+      }
+    },
+    "ninerouter": {
+      "tier": 4,
+      "role": "Local OpenAI-compatible gateway with subscription, cheap, and free transit tiers",
+      "optional": true,
+      "gateway": true,
+      "cloudTransit": true,
+      "defaultBaseUrl": "http://127.0.0.1:20129/v1",
+      "completionRequiresExplicitSelection": true,
+      "upstreamCostStatus": "not_verifiable_by_microforge",
+      "env": {
+        "apiKey": "NINEROUTER_API_KEY",
+        "baseUrl": "NINEROUTER_BASE_URL",
+        "model": "NINEROUTER_DEFAULT_MODEL"
+      }
+    },
+    "mock": {
+      "tier": 9,
+      "role": "Explicit deterministic fallback for TUI and offline contract testing",
+      "optional": true,
+      "env": {
+        "enabled": "USE_MOCK_PROVIDER_IF_LOCAL_MODEL_UNAVAILABLE"
+      }
+    }
+  }
+}

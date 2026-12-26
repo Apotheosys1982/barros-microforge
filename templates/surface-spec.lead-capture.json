@@ -1,0 +1,121 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "local-service-lead-capture",
+  "surface_type": "lead_capture",
+  "title": "Local Service Lead Capture",
+  "purpose": "Collect a qualified local service lead and produce a review receipt.",
+  "audience": {
+    "primary_user": "Prospective customer",
+    "buyer_or_operator": "Local service owner or dispatcher",
+    "context": "A mobile-friendly page for urgent service requests."
+  },
+  "business_context": {
+    "industry": "local services",
+    "use_case": "lead intake",
+    "offer": "Fast callback from the service team",
+    "trust_problem": "The business needs enough detail to prioritize leads without asking for sensitive data."
+  },
+  "primary_outcome": {
+    "user_action": "Submit contact and service details",
+    "business_result": "A reviewable lead receipt is created",
+    "success_state": "The visitor sees a confirmation receipt"
+  },
+  "inputs": {
+    "natural_language_request": "Create a lead capture page for a local service business.",
+    "source_notes": [],
+    "assumptions": ["The business wants phone and email follow-up."],
+    "missing_info": []
+  },
+  "fields": [
+    {
+      "field_id": "customer-name",
+      "name": "customer_name",
+      "label": "Name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Your name",
+      "options": [],
+      "validation": { "rules": ["min_length:2"], "error_message": "Enter your name." },
+      "storage_key": "customer_name"
+    },
+    {
+      "field_id": "customer-phone",
+      "name": "customer_phone",
+      "label": "Phone",
+      "type": "phone",
+      "required": true,
+      "placeholder": "Best callback number",
+      "options": [],
+      "validation": { "rules": ["phone"], "error_message": "Enter a valid phone number." },
+      "storage_key": "customer_phone"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "hero",
+      "section_type": "hero",
+      "heading": "Get a fast local callback",
+      "subheading": "Share the basics and the team will review your request.",
+      "body": "A short intake form keeps the request focused and reviewable.",
+      "blocks": []
+    },
+    {
+      "section_id": "lead-form",
+      "section_type": "form",
+      "heading": "Request details",
+      "subheading": "Only the details needed for human review.",
+      "body": "Submit your contact information and the service need.",
+      "blocks": []
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "submit-lead",
+      "label": "Submit request",
+      "action_type": "submit_form",
+      "target": "lead-form",
+      "success_message": "Your request is ready for review."
+    }
+  ],
+  "validation_rules": [
+    {
+      "rule_id": "require-phone",
+      "applies_to": "customer-phone",
+      "rule": "phone must be present",
+      "blocking": true,
+      "message": "Phone is required for callback."
+    }
+  ],
+  "outputs": {
+    "display": ["receipt"],
+    "files": [],
+    "storage": ["lead_receipt"],
+    "notifications": []
+  },
+  "receipt": {
+    "enabled": true,
+    "receipt_title": "Lead Review Receipt",
+    "include_fields": ["customer_name", "customer_phone"],
+    "include_timestamp": true,
+    "include_status": true,
+    "status_values": ["submitted", "review_required"]
+  },
+  "security_boundaries": {
+    "no_credentials": true,
+    "no_sensitive_data_required": true,
+    "human_review_required": true,
+    "notes": ["Do not request account passwords, payment data, or private identifiers."]
+  },
+  "compiler_targets": {
+    "php": true,
+    "static_preview": true,
+    "cloudflare_later": false,
+    "netlify_static_later": true
+  },
+  "metadata": {
+    "tags": ["lead-capture", "local-service", "receipt"],
+    "keywords": ["local service", "lead intake"],
+    "created_by_provider": "mock",
+    "needs_big_model_review": true
+  }
+}

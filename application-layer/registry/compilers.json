@@ -1,0 +1,59 @@
+[
+  {
+    "id": "microforge_surface_export_handoff",
+    "schemaVersion": "application-layer.compiler.v1",
+    "displayName": "MicroForge SurfaceSpec Export Handoff",
+    "description": "Validated SurfaceSpec export into scratch/review/ready-for-compiler for downstream compiler use.",
+    "status": "active",
+    "sourceOfTruth": "src/surface-tools.js",
+    "authoritativePaths": [
+      { "path": "src/surface-tools.js", "source": "export implementation" },
+      { "path": "scratch/review/ready-for-compiler", "required": false, "generated": true, "source": "export target", "required": false }
+    ],
+    "tags": ["surface-spec", "handoff", "compiler-ready"],
+    "metadata": {
+      "command": "npm run surface:export -- <surface-spec-json>",
+      "consumesSchema": "surface_spec_v0_1",
+      "producesArtifactType": "ready_for_compiler_surface_spec"
+    }
+  },
+  {
+    "id": "webmnem_surface_branch_compiler",
+    "schemaVersion": "application-layer.compiler.v1",
+    "displayName": "WebMNEM Surface Branch Compiler",
+    "description": "Compiler CLI for role proof surfaces and compiler-backed WebMNEM artifacts.",
+    "status": "active",
+    "sourceOfTruth": "webmnem-surface CLI, skill, compiler README, and doctor output",
+    "authoritativePaths": [
+      { "path": "@home/.codex/skills/webmnem-surface/SKILL.md", "required": false, "source": "operation skill" },
+      { "path": "@workspace/10_websites/_surface_compiler/README.md", "required": false, "source": "compiler README" },
+      { "path": "audit/embedded-terminal-implementation/COMPILER_TERMINAL_SMOKE_REPORT.md", "source": "terminal smoke proof" }
+    ],
+    "tags": ["webmnem", "compiler", "surface"],
+    "metadata": {
+      "command": "webmnem-surface",
+      "doctorCommand": "webmnem-surface --json doctor",
+      "compileCommand": "webmnem-surface --json compile --input <webmnem-surface-input>",
+      "consumesSchema": "webmnem_role_surface_input",
+      "producesArtifactType": "webmnem_surface_run"
+    }
+  },
+  {
+    "id": "video_briefing_compiler",
+    "schemaVersion": "application-layer.compiler.v1",
+    "displayName": "Video Briefing Page Compiler",
+    "description": "Local single-page briefing compiler for MicroForge video briefing artifacts.",
+    "status": "active",
+    "sourceOfTruth": "video-briefing-pages compiler scripts",
+    "authoritativePaths": [
+      { "path": "video-briefing-pages/compiler/compileVideoBriefing.js", "source": "compiler" },
+      { "path": "video-briefing-pages/compiler/checkVideoBriefing.js", "source": "validator" }
+    ],
+    "tags": ["briefing", "html", "compiler"],
+    "metadata": {
+      "command": "npm run briefing:build",
+      "checkCommand": "npm run briefing:check",
+      "producesArtifactType": "briefing_page_html"
+    }
+  }
+]

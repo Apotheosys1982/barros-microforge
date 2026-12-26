@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "microforge.social-architecture-concepts.v1",
+  "concepts": [
+    {
+      "id": "application_layer",
+      "displayName": "Application Layer",
+      "businessTranslation": "the operating rules that make company knowledge available at the point of work",
+      "analogy": "a written operating rulebook that can be consulted instead of asking the owner every time",
+      "sourceIds": ["application-layer-guide", "application-layer-registry", "policy-engine"]
+    },
+    {
+      "id": "routing_layer",
+      "displayName": "Routing Layer",
+      "businessTranslation": "the dispatch decision that sends a request to the right available worker or provider",
+      "analogy": "a dispatcher who knows which specialist should handle which kind of request",
+      "sourceIds": ["routing-policy", "provider-registry"]
+    },
+    {
+      "id": "worker_layer",
+      "displayName": "Worker Layer",
+      "businessTranslation": "replaceable specialists that perform a bounded job",
+      "analogy": "a team of specialists with different strengths instead of one employee expected to do everything",
+      "sourceIds": ["worker-registry", "provider-registry"]
+    },
+    {
+      "id": "local_inference",
+      "displayName": "Local Inference",
+      "businessTranslation": "running selected AI work on the business's own machine when the task and hardware make that practical",
+      "analogy": "keeping a workroom on site instead of sending every document to an outside office",
+      "sourceIds": ["local-cloud-policy", "resource-policy"]
+    },
+    {
+      "id": "model_files",
+      "displayName": "Model Files",
+      "businessTranslation": "repeatable worker instructions and runtime settings that make a useful process reproducible",
+      "analogy": "a recipe card that tells a specialist how to perform a repeatable job",
+      "sourceIds": ["provider-registry", "model-files"]
+    },
+    {
+      "id": "operational_grounding",
+      "displayName": "Operational Grounding",
+      "businessTranslation": "giving an AI the verified operating facts it is allowed to use",
+      "analogy": "handing a new employee the current policy binder before asking for a decision",
+      "sourceIds": ["application-layer-guide", "authority-policy"]
+    },
+    {
+      "id": "capability_packs",
+      "displayName": "Capability Packs",
+      "businessTranslation": "turning a successful process into a reusable bounded capability",
+      "analogy": "packaging a reliable staff routine so it can be repeated without rebuilding it from memory",
+      "sourceIds": ["action-registry", "source-corpus-policy"]
+    },
+    {
+      "id": "compiler_layer",
+      "displayName": "Compiler Layer",
+      "businessTranslation": "turning an approved structured instruction into a concrete business surface or artifact",
+      "analogy": "a production department that turns an approved work order into a finished deliverable",
+      "sourceIds": ["compiler-registry", "compiler-receipt"]
+    },
+    {
+      "id": "embedded_terminal",
+      "displayName": "Embedded Terminal",
+      "businessTranslation": "a controlled workbench where the operator can run real tools without leaving the system",
+      "analogy": "a service counter with the actual tools behind it, rather than a button that pretends work happened",
+      "sourceIds": ["terminal-report", "terminal-security"]
+    },
+    {
+      "id": "shared_control_surface",
+      "displayName": "Shared Control Surface",
+      "businessTranslation": "one operating boundary shared by chat, task modes, terminal, receipts, and health",
+      "analogy": "one front desk that can see the status of every department",
+      "sourceIds": ["bridge-report", "desktop-report"]
+    },
+    {
+      "id": "context_cache",
+      "displayName": "Context Cache",
+      "businessTranslation": "compact labeled memory that helps a process continue without pretending summaries are the original record",
+      "analogy": "a labeled index card that points back to the actual file",
+      "sourceIds": ["context-policy", "context-cache"]
+    },
+    {
+      "id": "receipt_system",
+      "displayName": "Receipt System",
+      "businessTranslation": "a record of what ran, which route was used, what passed, and where the result lives",
+      "analogy": "a job ticket that lets someone else understand and review the work",
+      "sourceIds": ["receipt-policy", "receipt-registry"]
+    },
+    {
+      "id": "platform_layer",
+      "displayName": "Platform Layer",
+      "businessTranslation": "the execution environment that makes the same process usable through multiple surfaces",
+      "analogy": "the building, utilities, and access points that let different departments use the same operation",
+      "sourceIds": ["desktop-report", "bridge-report"]
+    },
+    {
+      "id": "provider_layer",
+      "displayName": "Provider Layer",
+      "businessTranslation": "the visible supply of local workers, direct cloud services, and gateways",
+      "analogy": "a supplier list that says who can provide which kind of service and under what conditions",
+      "sourceIds": ["provider-registry", "routing-policy"]
+    },
+    {
+      "id": "mode_switching",
+      "displayName": "Mode Switching",
+      "businessTranslation": "using the same operating boundary for different kinds of work without losing the rules for each job",
+      "analogy": "one shop with separate counters for intake, production, inspection, and dispatch",
+      "sourceIds": ["mode-registry", "desktop-report"]
+    },
+    {
+      "id": "replaceable_workers",
+      "displayName": "Replaceable Workers",
+      "businessTranslation": "changing the specialist without rebuilding the business process around that specialist",
+      "analogy": "a role with a clear work order that another qualified person can take over",
+      "sourceIds": ["worker-registry", "output-contracts"]
+    },
+    {
+      "id": "validation_layer",
+      "displayName": "Validation Layer",
+      "businessTranslation": "checking whether a result actually satisfies the requested work before accepting it",
+      "analogy": "quality control checking the order before it leaves the shop",
+      "sourceIds": ["validator-registry", "surface-validator", "education-fidelity"]
+    },
+    {
+      "id": "education_layer",
+      "displayName": "Education Layer",
+      "businessTranslation": "the explanation boundary that teaches a non-technical user what the system is doing and what it can prove",
+      "analogy": "a patient guide standing beside the machinery and translating it into ordinary work language",
+      "sourceIds": ["application-layer-guide", "education-fidelity"]
+    },
+    {
+      "id": "agent_harness",
+      "displayName": "Agent Harness",
+      "businessTranslation": "the bounded environment, instructions, tools, evidence, and permissions that make an agent's work reviewable",
+      "analogy": "a workbench with labeled tools, a job ticket, and a supervisor's sign-off",
+      "sourceIds": ["agent-flow", "authority-policy"]
+    },
+    {
+      "id": "source_corpus",
+      "displayName": "Source Corpus",
+      "businessTranslation": "the factual record from which public explanations are allowed to draw",
+      "analogy": "the filing cabinet and job history behind a company story",
+      "sourceIds": ["source-corpus-policy", "authority-policy"]
+    },
+    {
+      "id": "narrative_memory",
+      "displayName": "Narrative Memory",
+      "businessTranslation": "the record of what the audience has already been shown so the next explanation advances instead of repeating itself",
+      "analogy": "a conversation notebook that remembers what has already been explained",
+      "sourceIds": ["audience-state", "publication-ledger"]
+    },
+    {
+      "id": "voice_doctrine",
+      "displayName": "Voice Doctrine",
+      "businessTranslation": "persistent rules for explaining real work in a recognizable human voice",
+      "analogy": "a house style that keeps different drafts sounding like the same operator",
+      "sourceIds": ["editorial-doctrine", "workspace-editorial-standard"]
+    }
+  ]
+}

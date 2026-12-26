@@ -1,0 +1,32 @@
+{
+  "provider": "apfel",
+  "model": "apple-foundationmodel",
+  "role": "AppleNativeLocalConversationAndMicroArtifactWorker",
+  "context_window_target": 4096,
+  "system_file": "models/apfel-foundation/apfel.system.v1.txt",
+  "default_chat_max_output_tokens": 512,
+  "default_artifact_max_output_tokens": 384,
+  "surface_spec_fragment_max_output_tokens": 768,
+  "max_context_cards_default": 1,
+  "max_context_cards_chat": 2,
+  "context_card_policy": "compressed_digest_only",
+  "schema_output_supported": "detect",
+  "token_counting_supported": "detect",
+  "server_mode_supported": "detect",
+  "best_modes": [
+    "Chat",
+    "LearningLab",
+    "ContextCache",
+    "Metadata",
+    "SmallJSON",
+    "ShortSurfaceSpecFragment",
+    "TinySnippet"
+  ],
+  "avoid_modes": [
+    "LongCodeGeneration",
+    "RepoWideReasoning",
+    "HugeContextSummaries",
+    "MultiFileArchitecture"
+  ],
+  "conversation_affordance": true
+}

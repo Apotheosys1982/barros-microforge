@@ -1,0 +1,18 @@
+[
+  {
+    "id": "codex_workspace",
+    "schemaVersion": "application-layer.workspace.v1",
+    "displayName": "MicroForge operator workspace",
+    "description": "Local AI development workspace containing MicroForge, compiler experiments, skill products, proof surfaces, and operator tooling.",
+    "status": "active",
+    "sourceOfTruth": "AGENTS.md and live repository files",
+    "authoritativePaths": [
+      { "path": "@project/AGENTS.md", "source": "workspace doctrine" },
+      { "path": "@project", "source": "workspace root" }
+    ],
+    "tags": ["workspace", "local-ai", "codex"],
+    "metadata": {
+      "workspaceRoot": "@project"
+    }
+  }
+]

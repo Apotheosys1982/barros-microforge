@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "microforge.social-content-guidance.v1",
+  "purpose": "Adaptive guidance for local writing workers that must satisfy the canonical social-content contract.",
+  "rules": [
+    "Return only the finished post body. Never return a title, label, section heading, outline, or commentary.",
+    "Do not explain the assignment or describe the post as platform-agnostic; simply write the post.",
+    "Do not add a second question or add any sentence after the required closing business question.",
+    "Use the supplied business scenario, one business truth, one canonical architecture concept, and one analogy without feature-dumping.",
+    "Treat the deterministic contract as authoritative when the requested format conflicts with a conversational answer style."
+  ],
+  "passingExamples": [
+    "An owner answers the same question again. A longer document sounds reasonable, but the real problem is that the rule is not reaching people at the point of work. That is why the Routing Layer matters. It is like a dispatcher sending each job to the right specialist. Where does the answer disappear before work can continue?",
+    "A polished answer misses one required detail. Asking for more confidence does not fix that. The Validation Layer compares the result with the request, like a checklist before a shipment leaves. It makes bounded work easier to review without claiming perfection. Which output looks finished until someone notices what it missed?"
+  ],
+  "observedFailureRules": [
+    "post contains headings or section labels",
+    "post must end immediately after the closing business question"
+  ],
+  "updatedAt": "2026-07-12T23:00:00.000Z"
+}

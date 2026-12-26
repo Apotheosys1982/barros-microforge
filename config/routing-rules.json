@@ -1,0 +1,48 @@
+{
+  "defaultRetriesPerProvider": 2,
+  "cloudEscalationRequires": "local validation failures, local unavailability with cloud_allowed fallback, or explicit provider selection",
+  "auto": {
+    "tiny": ["apfel", "factforge_qwen_v3_8k", "qwen_small"],
+    "code": ["factforge_qwen_v3_8k", "qwen_small", "apfel"],
+    "chat": ["factforge_qwen_v3_8k", "qwen_small", "apfel"],
+    "escalation": ["openrouter", "nvidia_nim"]
+  },
+  "taskFamilies": {
+    "chat_first": [
+      "chat",
+      "learning-lab"
+    ],
+    "apfel_first": [
+      "json-schema-fragment",
+      "appspec-fragment",
+      "metadata-tags",
+      "screenshot-caption",
+      "slug-cleanup",
+      "receipt-object",
+      "surface-spec"
+    ],
+    "ornith_first": [
+      "php-validator",
+      "php-csv-writer",
+      "php-config-loader",
+      "php-receipt-renderer",
+      "css-component",
+      "js-ui-helper",
+      "regex-parser-helper",
+      "test-fixture"
+    ]
+  },
+  "hardRules": [
+    "Apfel never makes architecture decisions",
+    "Apfel never performs repo-wide reasoning",
+    "Ornith is available for explicit selection and is excluded from automatic provider routing",
+    "Gemma 4 SurfaceSpec and Briefing is available for explicit selection and is excluded from automatic provider routing",
+    "DeepSeek MicroForge is available for explicit selection and is excluded from automatic provider routing",
+    "OpenRouter and NVIDIA NIM are escalation providers",
+    "OmniRoute and 9Router are local gateway providers with possible cloud transit and are explicit-selection only",
+    "Gateway model catalogs are discovered from their local /v1/models endpoints; MicroForge does not infer upstream cost tier",
+    "Codex validates before integration",
+    "Worker output must contain only the requested code, JSON, CSS, JavaScript, short metadata, or explicit chat/learning Markdown",
+    "Production modes read Shared Context Cache only when explicitly enabled"
+  ]
+}

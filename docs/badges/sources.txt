@@ -1,0 +1,5 @@
+ShieldCN • MicroForge · BARROS cached assets
+start.svg  https://shieldcn.dev/badge/Start-Here-185b50.svg?logo=lu:Play&variant=default&mode=light
+design.svg  https://shieldcn.dev/badge/Read-Architecture-284f78.svg?logo=lu:Layers&variant=default&mode=light
+restore.svg  https://shieldcn.dev/badge/Verify-Recovery-833822.svg?logo=lu:Archive&variant=default&mode=light
+receipt.svg  https://shieldcn.dev/badge/Inspect-BLACKBOX-3f434c.svg?logo=lu:CircleCheck&variant=default&mode=light

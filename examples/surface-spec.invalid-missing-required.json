@@ -1,0 +1,6 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "invalid-surface",
+  "surface_type": "lead_capture",
+  "title": "Invalid SurfaceSpec"
+}

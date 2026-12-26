@@ -1,0 +1,124 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "missing-budget-lead",
+  "surface_type": "lead_capture",
+  "title": "Missing Budget Lead",
+  "purpose": "Collect a lead request but intentionally omit one requested field.",
+  "audience": {
+    "primary_user": "Visitor",
+    "buyer_or_operator": "Operator",
+    "context": "Lead capture"
+  },
+  "business_context": {
+    "industry": "local service",
+    "use_case": "lead intake",
+    "offer": "Service estimate",
+    "trust_problem": "The operator needs enough context before follow-up."
+  },
+  "primary_outcome": {
+    "user_action": "Submit form",
+    "business_result": "A lead is captured for review.",
+    "success_state": "Receipt generated for human review."
+  },
+  "inputs": {
+    "natural_language_request": "Create a lead capture page that collects name, phone, email, and budget.",
+    "source_notes": [],
+    "assumptions": [],
+    "missing_info": []
+  },
+  "fields": [
+    {
+      "field_id": "name",
+      "name": "name",
+      "label": "Name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Name",
+      "options": [],
+      "validation": { "rules": ["required"], "error_message": "Name is required." },
+      "storage_key": "name"
+    },
+    {
+      "field_id": "phone",
+      "name": "phone",
+      "label": "Phone",
+      "type": "phone",
+      "required": true,
+      "placeholder": "(555) 555-5555",
+      "options": [],
+      "validation": { "rules": ["required", "phone"], "error_message": "Phone is required." },
+      "storage_key": "phone"
+    },
+    {
+      "field_id": "email",
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": "you@example.com",
+      "options": [],
+      "validation": { "rules": ["required", "email"], "error_message": "Email is required." },
+      "storage_key": "email"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "lead-form",
+      "section_type": "form",
+      "heading": "Lead Details",
+      "subheading": "Tell us about your request.",
+      "body": "",
+      "blocks": []
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "submit-lead",
+      "label": "Submit",
+      "action_type": "submit_form",
+      "target": "lead-form",
+      "success_message": "Receipt created for review."
+    }
+  ],
+  "validation_rules": [
+    {
+      "rule_id": "name-required",
+      "applies_to": "name",
+      "rule": "field is required",
+      "blocking": true,
+      "message": "Name is required."
+    }
+  ],
+  "outputs": {
+    "display": ["submission confirmation"],
+    "files": [],
+    "storage": ["name", "phone", "email"],
+    "notifications": []
+  },
+  "receipt": {
+    "enabled": true,
+    "receipt_title": "Lead Receipt",
+    "include_fields": ["name", "phone", "email"],
+    "include_timestamp": true,
+    "include_status": true,
+    "status_values": ["submitted", "review_required"]
+  },
+  "security_boundaries": {
+    "no_credentials": true,
+    "no_sensitive_data_required": true,
+    "human_review_required": true,
+    "notes": ["No credentials are requested."]
+  },
+  "compiler_targets": {
+    "php": true,
+    "static_preview": true,
+    "cloudflare_later": false,
+    "netlify_static_later": true
+  },
+  "metadata": {
+    "tags": ["invalid", "request-fidelity"],
+    "keywords": ["missing requested field"],
+    "created_by_provider": "mock",
+    "needs_big_model_review": true
+  }
+}

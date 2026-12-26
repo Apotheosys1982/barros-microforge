@@ -1,0 +1,49 @@
+[
+  {
+    "id": "local_8gb_safe_default",
+    "schemaVersion": "application-layer.resource-profile.v1",
+    "displayName": "Local 8GB Safe Default",
+    "description": "Default resource posture for this Mac: one local generation at a time and FactForge as warm lightweight worker.",
+    "status": "active",
+    "sourceOfTruth": "config/resource-policy.json",
+    "authoritativePaths": [
+      { "path": "config/resource-policy.json", "source": "resource policy" }
+    ],
+    "tags": ["resource", "8gb", "local"],
+    "metadata": {
+      "numParallel": 1,
+      "defaultWorker": "factforge_qwen_v3_8k"
+    }
+  },
+  {
+    "id": "heavy_local_deliberate",
+    "schemaVersion": "application-layer.resource-profile.v1",
+    "displayName": "Heavy Local Deliberate",
+    "description": "Resource posture for Ornith and larger local workers: available but only by deliberate selection.",
+    "status": "active",
+    "sourceOfTruth": "config/resource-policy.json",
+    "authoritativePaths": [
+      { "path": "config/resource-policy.json", "source": "resource policy" }
+    ],
+    "tags": ["resource", "heavy", "local"],
+    "metadata": {
+      "numParallel": 1,
+      "requiresOperatorDiscipline": true
+    }
+  },
+  {
+    "id": "cloud_explicit_only",
+    "schemaVersion": "application-layer.resource-profile.v1",
+    "displayName": "Cloud Explicit Only",
+    "description": "Cloud completions are blocked from automatic fallback unless explicitly allowed.",
+    "status": "active",
+    "sourceOfTruth": "cloud safety policy",
+    "authoritativePaths": [
+      { "path": "src/safety.js", "source": "cloud guardrail" }
+    ],
+    "tags": ["resource", "cloud", "explicit"],
+    "metadata": {
+      "cloudCompletionAllowDefault": false
+    }
+  }
+]

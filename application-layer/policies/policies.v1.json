@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "application-layer.policies.v1",
+  "policies": [
+    { "id": "local_first_default", "decision": "allow", "description": "Prefer local workers for normal routing." },
+    { "id": "cloud_requires_explicit_enablement", "decision": "conditional", "description": "Deny cloud completion unless explicit." },
+    { "id": "heavy_worker_requires_explicit_enablement", "decision": "conditional", "description": "Deny heavy worker auto-selection." },
+    { "id": "validated_spec_required_before_compile", "decision": "conditional", "description": "Compiler flow requires validated input." },
+    { "id": "consequential_action_requires_receipt", "decision": "conditional", "description": "Consequential actions must produce receipts." },
+    { "id": "inspect_before_claiming_file_knowledge", "decision": "allow", "description": "Local file claims require inspection." },
+    { "id": "repository_state_outranks_model_memory", "decision": "allow", "description": "Live repo/files/receipts outrank memory." },
+    { "id": "unknown_binding_fails_closed", "decision": "deny", "description": "Unknown binding is denied." },
+    { "id": "destructive_action_requires_confirmation", "decision": "conditional", "description": "Destructive actions require confirmation." },
+    { "id": "writable_scope_required_for_agent_change", "decision": "conditional", "description": "Agent changes require writable scope." },
+    { "id": "source_provenance_attached_to_derived_artifact", "decision": "allow", "description": "Derived artifacts should carry lineage." }
+  ]
+}

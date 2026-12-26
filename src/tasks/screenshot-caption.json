@@ -1,0 +1,8 @@
+{
+  "task_type": "screenshot-caption",
+  "family": "tiny",
+  "output_format": "json",
+  "summary": "Generate a short screenshot caption.",
+  "allowed_provider_family": ["apfel", "ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["json_parse", "required_keys", "no_markdown", "no_chatty_explanation"]
+}

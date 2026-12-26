@@ -1,0 +1,31 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "real-estate-seller-lead",
+  "surface_type": "lead_capture",
+  "title": "Home Seller Lead Review",
+  "purpose": "Collect basic seller intent and property details for human review.",
+  "audience": { "primary_user": "Potential home seller", "buyer_or_operator": "Real estate operator", "context": "A landing page for sellers considering an offer or consultation." },
+  "business_context": { "industry": "real estate", "use_case": "seller lead qualification", "offer": "A review of the seller's situation", "trust_problem": "The seller needs a low-pressure way to ask for help without disclosing sensitive financial details." },
+  "primary_outcome": { "user_action": "Submit property and contact details", "business_result": "A seller lead receipt is ready for review", "success_state": "The seller sees confirmation and next-step expectations." },
+  "inputs": { "natural_language_request": "Create a seller lead capture surface for homeowners considering selling.", "source_notes": [], "assumptions": ["The operator will follow up manually."], "missing_info": [] },
+  "fields": [
+    { "field_id": "seller-name", "name": "seller_name", "label": "Name", "type": "text", "required": true, "placeholder": "Your name", "options": [], "validation": { "rules": ["min_length:2"], "error_message": "Enter your name." }, "storage_key": "seller_name" },
+    { "field_id": "seller-email", "name": "seller_email", "label": "Email", "type": "email", "required": true, "placeholder": "you@example.com", "options": [], "validation": { "rules": ["email"], "error_message": "Enter a valid email." }, "storage_key": "seller_email" },
+    { "field_id": "property-city", "name": "property_city", "label": "Property city", "type": "text", "required": true, "placeholder": "City", "options": [], "validation": { "rules": ["min_length:2"], "error_message": "Enter the property city." }, "storage_key": "property_city" }
+  ],
+  "sections": [
+    { "section_id": "hero", "section_type": "hero", "heading": "Thinking about selling?", "subheading": "Share the basics and get a human review.", "body": "This form creates a review receipt for your selling situation.", "blocks": [] },
+    { "section_id": "seller-form", "section_type": "form", "heading": "Seller details", "subheading": "No financial account data required.", "body": "Tell us where the property is and how to reach you.", "blocks": [] }
+  ],
+  "actions": [
+    { "action_id": "submit-seller-lead", "label": "Request review", "action_type": "submit_form", "target": "seller-form", "success_message": "Your seller review receipt is ready." }
+  ],
+  "validation_rules": [
+    { "rule_id": "seller-email-required", "applies_to": "seller-email", "rule": "email must be valid", "blocking": true, "message": "A valid email is required." }
+  ],
+  "outputs": { "display": ["receipt"], "files": [], "storage": ["seller_lead_receipt"], "notifications": [] },
+  "receipt": { "enabled": true, "receipt_title": "Seller Lead Receipt", "include_fields": ["seller_name", "seller_email", "property_city"], "include_timestamp": true, "include_status": true, "status_values": ["submitted", "review_required"] },
+  "security_boundaries": { "no_credentials": true, "no_sensitive_data_required": true, "human_review_required": true, "notes": ["Do not ask for mortgage logins, SSNs, or bank details."] },
+  "compiler_targets": { "php": true, "static_preview": true, "cloudflare_later": false, "netlify_static_later": true },
+  "metadata": { "tags": ["real-estate", "seller-lead", "review"], "keywords": ["home seller", "seller lead"], "created_by_provider": "mock", "needs_big_model_review": true }
+}

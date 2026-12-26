@@ -1,0 +1,18 @@
+{
+  "name": "microforge-electrobun",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Electrobun operator shell for the existing MicroForge core.",
+  "scripts": {
+    "dev": "electrobun dev",
+    "build:local": "electrobun build --env=dev",
+    "check": "bun build app/main.js --target browser --outfile /tmp/microforge-desktop-app-check.js && bun build src/main.ts --target bun --outfile /tmp/microforge-desktop-main-check.js"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "electrobun": "^1.18.1"
+  },
+  "devDependencies": {}
+}

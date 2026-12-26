@@ -1,0 +1,42 @@
+[
+  {
+    "id": "factforge_to_ornith_for_code",
+    "schemaVersion": "application-layer.escalation-route.v1",
+    "displayName": "FactForge To Ornith For Code",
+    "description": "Escalate from FactForge to Ornith when a deliberate local coding worker is selected.",
+    "status": "active",
+    "sourceOfTruth": "routing rules and provider config",
+    "authoritativePaths": [
+      { "path": "config/routing-rules.json", "source": "routing rules" }
+    ],
+    "tags": ["local", "escalation", "ornith"],
+    "metadata": { "requiresExplicitSelection": true }
+  },
+  {
+    "id": "factforge_to_gemma4_for_surface_briefing",
+    "schemaVersion": "application-layer.escalation-route.v1",
+    "displayName": "FactForge To Gemma 4 Surface Briefing",
+    "description": "Use Gemma 4 deliberately for SurfaceSpec, briefing copy, and context/receipt summaries.",
+    "status": "active",
+    "sourceOfTruth": "provider config and Gemma worker report",
+    "authoritativePaths": [
+      { "path": "reports/GEMMA4_SURFACE_BRIEFING_WORKER_REPORT.md", "required": false, "generated": true, "source": "worker report" }
+    ],
+    "tags": ["local", "gemma4", "surface-spec"],
+    "metadata": { "requiresExplicitSelection": true }
+  },
+  {
+    "id": "local_to_cloud_explicit",
+    "schemaVersion": "application-layer.escalation-route.v1",
+    "displayName": "Local To Cloud Explicit",
+    "description": "Escalate to OpenRouter or NVIDIA NIM only when cloud provider is explicitly selected or cloud completion allow is set.",
+    "status": "active",
+    "sourceOfTruth": "router cloud guardrails",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "cloud completion guardrail" },
+      { "path": "src/safety.js", "source": "cloud safety" }
+    ],
+    "tags": ["cloud", "explicit", "guardrail"],
+    "metadata": { "requiresExplicitSelection": true }
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "application-layer.user-guide.v1",
+  "audience": "non-technical users evaluating local AI for a small team, business, or personal operation",
+  "identity": "MicroForge is a local AI operator console. It is not an AI model by itself. It helps a person choose an AI worker, give that worker a bounded job, check the result, and keep a proof trail of what happened.",
+  "whyItExists": "Many teams have useful knowledge scattered across documents, chats, code, and memory. MicroForge is designed to make AI work more controlled: keep suitable work local when possible, make provider choices visible, check important outputs, and leave artifacts and receipts that can be reviewed later.",
+  "firstPrinciples": [
+    "A model generates an answer; MicroForge organizes the work around that answer.",
+    "The application layer is the rulebook and map for what MicroForge knows it can use and how those pieces relate.",
+    "The routing layer chooses where a request goes; it does not decide what the application is allowed to claim.",
+    "Validators check whether an output follows the requested contract; a plausible answer is not automatically accepted as correct.",
+    "Artifacts show the produced result and receipts record the provider, task, validation, and paths involved.",
+    "The context cache helps continuity, but it is a convenience layer, not the final source of truth."
+  ],
+  "requestFlow": [
+    "1. The person asks a question or requests a bounded task.",
+    "2. The application layer identifies relevant capabilities, policies, and authority sources.",
+    "3. The router sends the request to the deliberately selected local worker or explicitly selected gateway.",
+    "4. The worker drafts an answer or artifact.",
+    "5. MicroForge validates the result when the task has a contract, then saves the artifact and receipt."
+  ],
+  "localAndCloud": "A local worker runs on the Mac through the local model service, so the prompt can remain on that machine. A cloud provider or gateway may send the prompt to a remote service. MicroForge makes that distinction visible and does not treat a gateway as local privacy just because its dashboard is on localhost. Cloud cost and upstream terms must be treated as unverified unless the provider proves them.",
+  "privacyAndCost": "Local AI can reduce recurring per-call cloud spending and keep selected work on the user's machine, but it still uses the Mac's memory, electricity, and time. Local does not mean every route is private: the user must select a local worker and avoid gateways or cloud providers when data must not leave the machine.",
+  "applicationLayer": "The application layer is MicroForge's operational authority. It records workers, providers, modes, policies, tools, actions, compilers, validators, artifacts, receipts, resource profiles, and relationships. It tells the router what objects exist and what rules apply; it does not replace the model and it does not magically know file contents that were never inspected.",
+  "router": "The router is the dispatcher. It applies provider and resource policy, sends the task to the selected worker, and returns the result. Routing is about choosing a destination; application-layer authority is about defining the system's known objects, rules, and evidence boundaries.",
+  "validator": "A validator is a gate after generation. It checks structure, required details, safety rules, or style depending on the task. This is why MicroForge can reject or repair an answer instead of treating fluent text as proof.",
+  "proof": "An artifact is the output a person can inspect. A receipt is the run record: what task ran, which provider was selected, whether validation passed, whether repair happened, and where the output lives.",
+  "contextCache": "The Shared Context Cache stores short cards and pointers so modes can continue a thread of work. It is closer to a labeled notebook than a permanent memory. The underlying artifact, receipt, or repository file remains more authoritative than the summary card.",
+  "comparisons": {
+    "traditionalAi": "A traditional AI setup often means sending a prompt directly to one model and accepting its response. MicroForge adds an operator layer around the model: visible provider choice, application-layer policies, task contracts, validation, artifacts, and receipts.",
+    "frontierCloud": "A proprietary frontier model is a worker supplied by a remote vendor. It may be highly capable, but the vendor controls the service, the data terms, the pricing, and the model version. MicroForge can use an explicitly selected cloud route, but its application layer still keeps provider identity, validation, and proof separate from the model.",
+    "rag": "RAG usually retrieves relevant text and places it into a model prompt. MicroForge can use retrieval, but its application layer does more: it defines operational objects and policies, separates authority from context, routes to workers, validates outputs, and records receipts. RAG is a useful technique inside the workflow, not the whole control system.",
+    "langchain": "LangChain is a general orchestration toolkit. MicroForge is a specific local operator console with a defined provider policy, task contracts, validators, artifacts, receipts, and a user-facing application registry. They are not mutually exclusive, and MicroForge is not claiming that one replaces the other for every project.",
+    "vectorDatabase": "A vector database helps find semantically similar content. MicroForge's application layer is not a vector database. It is a structured operational registry plus evidence pointers. A vector database could be added for knowledge retrieval while the registry continues to define what the app can safely do."
+  },
+  "answerRules": [
+    "Start with a one-sentence plain-English answer before technical detail.",
+    "Define each technical term the first time it appears.",
+    "Use a concrete analogy when it clarifies the system, such as dispatcher, rulebook, worker, quality gate, and receipt.",
+    "Separate verified current behavior from possible future use.",
+    "Name the selected provider and model when the question asks what is running.",
+    "Explain privacy and cost tradeoffs without promising absolute privacy, zero cost, or perfect accuracy.",
+    "When comparing tools, explain the role each tool plays instead of declaring a winner.",
+    "Do not answer a MicroForge question with generic software architecture filler."
+  ]
+}

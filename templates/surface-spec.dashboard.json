@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1",
+  "surface_id": "operations-summary-dashboard",
+  "surface_type": "dashboard",
+  "title": "Operations Summary Dashboard",
+  "purpose": "Show recent activity, review status, and next actions in a compact dashboard.",
+  "audience": { "primary_user": "Operator", "buyer_or_operator": "Business owner", "context": "Daily review of submitted records." },
+  "business_context": { "industry": "operations", "use_case": "review dashboard", "offer": "A quick status overview", "trust_problem": "Operators need to see what requires human review." },
+  "primary_outcome": { "user_action": "Review and filter records", "business_result": "Pending work is visible", "success_state": "The operator knows which items need action." },
+  "inputs": { "natural_language_request": "Create a dashboard for reviewing submissions.", "source_notes": [], "assumptions": ["Records already exist in storage."], "missing_info": [] },
+  "fields": [
+    { "field_id": "status-filter", "name": "status_filter", "label": "Status", "type": "select", "required": false, "placeholder": "Choose status", "options": ["submitted", "review_required", "accepted"], "validation": { "rules": [], "error_message": "" }, "storage_key": "status_filter" }
+  ],
+  "sections": [
+    { "section_id": "summary", "section_type": "features", "heading": "Today at a glance", "subheading": "Review counts and pending work.", "body": "Summarize submissions by status.", "blocks": [] },
+    { "section_id": "review-list", "section_type": "custom", "heading": "Review queue", "subheading": "Items needing attention.", "body": "List records with status, timestamp, and action.", "blocks": [] }
+  ],
+  "actions": [
+    { "action_id": "copy-summary", "label": "Copy summary", "action_type": "copy_output", "target": "summary", "success_message": "Summary copied." }
+  ],
+  "validation_rules": [
+    { "rule_id": "known-status", "applies_to": "status-filter", "rule": "status must be one of the known status values", "blocking": true, "message": "Choose a valid status." }
+  ],
+  "outputs": { "display": ["summary_cards", "review_table"], "files": [], "storage": [], "notifications": [] },
+  "receipt": { "enabled": true, "receipt_title": "Dashboard Review Receipt", "include_fields": ["status_filter"], "include_timestamp": true, "include_status": true, "status_values": ["viewed", "filtered"] },
+  "security_boundaries": { "no_credentials": true, "no_sensitive_data_required": true, "human_review_required": true, "notes": ["Dashboard must not expose secrets."] },
+  "compiler_targets": { "php": true, "static_preview": true, "cloudflare_later": false, "netlify_static_later": true },
+  "metadata": { "tags": ["dashboard", "operations", "review"], "keywords": ["operations dashboard", "review queue"], "created_by_provider": "mock", "needs_big_model_review": true }
+}

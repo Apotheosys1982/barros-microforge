@@ -1,0 +1,8 @@
+{
+  "task_type": "surface-spec",
+  "family": "tiny",
+  "output_format": "json",
+  "summary": "Generate a strict SurfaceSpec v0.1 JSON contract from natural language.",
+  "allowed_provider_family": ["apfel", "factforge_qwen_v3_8k", "gemma4_surface", "ornith", "qwen_small", "openrouter", "nvidia_nim", "omniroute", "ninerouter", "mock"],
+  "validation": ["json_parse", "surface_spec_v0_1", "no_markdown", "no_chatty_explanation"]
+}

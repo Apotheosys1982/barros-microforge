@@ -1,0 +1,8 @@
+{
+  "task_type": "css-component",
+  "family": "code",
+  "output_format": "css",
+  "summary": "Generate one CSS component block.",
+  "allowed_provider_family": ["ornith", "openrouter", "nvidia_nim", "omniroute", "ninerouter"],
+  "validation": ["css_no_html", "css_balanced_braces", "no_markdown", "no_chatty_explanation"]
+}

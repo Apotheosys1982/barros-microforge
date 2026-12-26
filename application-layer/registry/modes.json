@@ -1,0 +1,116 @@
+[
+  {
+    "id": "chat",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "Chat",
+    "description": "Universal natural-language interaction mode with optional shared context and answer fidelity.",
+    "status": "active",
+    "sourceOfTruth": "src/router.js and desktop chat composer",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "router prompt and validation" },
+      { "path": "desktop-electrobun/app/components/ChatPanel.js", "source": "GUI chat surface" }
+    ],
+    "tags": ["chat", "context", "fidelity"],
+    "metadata": { "defaultUseContext": true }
+  },
+  {
+    "id": "surface_spec",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "SurfaceSpec",
+    "description": "Contract-bound SurfaceSpec v0.1 JSON generation, validation, repair, preview, and export.",
+    "status": "active",
+    "sourceOfTruth": "SurfaceSpec contracts and surface tools",
+    "authoritativePaths": [
+      { "path": "src/contracts/surfaceSpecContract.js", "source": "contract" },
+      { "path": "src/surface-tools.js", "source": "validate/export commands" }
+    ],
+    "tags": ["surface-spec", "compiler", "validation"],
+    "metadata": { "defaultUseContext": false }
+  },
+  {
+    "id": "learning_lab",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "Learning Lab",
+    "description": "Compact concept explanations, minimal examples, and context-card continuity.",
+    "status": "active",
+    "sourceOfTruth": "router learning-lab prompt and context cards",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "learning prompt" },
+      { "path": "src/context/contextCards.js", "source": "context card creation" }
+    ],
+    "tags": ["learning", "context"],
+    "metadata": { "defaultUseContext": true }
+  },
+  {
+    "id": "snippet_forge",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "Snippet Forge",
+    "description": "Bounded code/CSS/JS/PHP snippet generation with output-contract validation.",
+    "status": "active",
+    "sourceOfTruth": "task contracts and validators",
+    "authoritativePaths": [
+      { "path": "src/contracts/outputContracts.js", "source": "output contracts" },
+      { "path": "src/contracts/validators.js", "source": "validation" }
+    ],
+    "tags": ["snippet", "code", "validation"],
+    "metadata": { "defaultUseContext": false }
+  },
+  {
+    "id": "terminal",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "Embedded Terminal",
+    "description": "Xterm.js/PTY/WebSocket operator terminal for shell, Pi, Ollama, Codex, Git, npm, and compilers.",
+    "status": "active",
+    "sourceOfTruth": "terminal implementation and audit reports",
+    "authoritativePaths": [
+      { "path": "src/terminal", "source": "terminal backend" },
+      { "path": "desktop-electrobun/app/components/TerminalPanel.js", "source": "terminal frontend" },
+      { "path": "audit/embedded-terminal-implementation/EMBEDDED_TERMINAL_BUILD_REPORT.md", "source": "terminal audit" }
+    ],
+    "tags": ["terminal", "pty", "operator"],
+    "metadata": { "transport": "localhost websocket" }
+  },
+  {
+    "id": "context_cache",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "Context Cache",
+    "description": "Shared Context Cache search, recent cards, health, prune, compact, and rebuild.",
+    "status": "active",
+    "sourceOfTruth": "src/context",
+    "authoritativePaths": [
+      { "path": "src/context", "source": "context cache implementation" },
+      { "path": "context/cache.jsonl", "required": false, "generated": true, "source": "context cards" }
+    ],
+    "tags": ["context", "cache"],
+    "metadata": { "semanticRetrievalRequired": false }
+  },
+  {
+    "id": "health",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "Health",
+    "description": "Provider, process, secret, cloud, context, terminal, bridge, and application-layer health.",
+    "status": "active",
+    "sourceOfTruth": "hardening health and bridge health endpoints",
+    "authoritativePaths": [
+      { "path": "src/hardening.js", "source": "health aggregation" },
+      { "path": "desktop-electrobun/app/components/HealthPanel.js", "source": "GUI health view" }
+    ],
+    "tags": ["health", "diagnostic"],
+    "metadata": {}
+  },
+  {
+    "id": "social_content",
+    "schemaVersion": "application-layer.mode.v1",
+    "displayName": "Canonical Social Content Engine",
+    "description": "Stateful, source-bound generation of one platform-agnostic social post with editorial validation, repetition control, approval gating, and receipts.",
+    "status": "active",
+    "sourceOfTruth": "application-layer social-content state and generation engine",
+    "authoritativePaths": [
+      { "path": "application-layer/social-content", "source": "editorial doctrine, source corpus, concept registry, audience state, and publication ledger" },
+      { "path": "src/application-layer/socialContentEngine.js", "source": "selection, generation, validation, and receipt implementation" },
+      { "path": "docs/SOCIAL_CONTENT_ENGINE.md", "source": "operator contract" }
+    ],
+    "tags": ["social-content", "editorial", "stateful-generation", "approval-gated"],
+    "metadata": { "defaultUseContext": false, "autoPublish": false, "operatorSelectsTopic": false }
+  }
+]

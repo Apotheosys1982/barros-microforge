@@ -1,0 +1,136 @@
+[
+  {
+    "id": "generate_surface_spec",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Generate SurfaceSpec",
+    "description": "Generate a SurfaceSpec v0.1 JSON artifact from a user request through a selected worker.",
+    "status": "active",
+    "sourceOfTruth": "router task run",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "task execution" },
+      { "path": "src/contracts/surfaceSpecContract.js", "source": "contract" }
+    ],
+    "tags": ["surface-spec", "generation"],
+    "metadata": { "policyIds": ["local_first_default", "consequential_action_requires_receipt"] }
+  },
+  {
+    "id": "validate_surface_spec",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Validate SurfaceSpec",
+    "description": "Validate SurfaceSpec schema, semantic fields, request fidelity, and security boundaries.",
+    "status": "active",
+    "sourceOfTruth": "SurfaceSpec validator",
+    "authoritativePaths": [
+      { "path": "src/contracts/surfaceSpecValidator.js", "source": "validator" }
+    ],
+    "tags": ["validation", "surface-spec"],
+    "metadata": { "policyIds": ["repository_state_outranks_model_memory"] }
+  },
+  {
+    "id": "export_surface_spec",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Export SurfaceSpec",
+    "description": "Export a validated SurfaceSpec into the ready-for-compiler handoff directory.",
+    "status": "active",
+    "sourceOfTruth": "surfaceExport",
+    "authoritativePaths": [
+      { "path": "src/surface-tools.js", "source": "export implementation" }
+    ],
+    "tags": ["surface-spec", "compiler-handoff"],
+    "metadata": { "policyIds": ["validated_spec_required_before_compile", "consequential_action_requires_receipt", "source_provenance_attached_to_derived_artifact"] }
+  },
+  {
+    "id": "compile_webmnem_surface",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Compile WebMNEM Surface",
+    "description": "Run the WebMNEM compiler against a compiler-native role surface input.",
+    "status": "active",
+    "sourceOfTruth": "webmnem-surface CLI and skill",
+    "authoritativePaths": [
+      { "path": "@home/.codex/skills/webmnem-surface/SKILL.md", "required": false, "source": "operation skill" },
+      { "path": "@workspace/10_websites/_surface_compiler/inputs/ai-workflow-specialist.surface.json", "required": false, "source": "verified fixture" }
+    ],
+    "tags": ["compiler", "webmnem"],
+    "metadata": { "policyIds": ["validated_spec_required_before_compile", "consequential_action_requires_receipt", "source_provenance_attached_to_derived_artifact"] }
+  },
+  {
+    "id": "run_chat",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Run Chat",
+    "description": "Run chat mode through selected worker and optional shared context.",
+    "status": "active",
+    "sourceOfTruth": "router chat task",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "chat prompt and fidelity validation" }
+    ],
+    "tags": ["chat", "context"],
+    "metadata": { "policyIds": ["inspect_before_claiming_file_knowledge", "consequential_action_requires_receipt"] }
+  },
+  {
+    "id": "run_learning_lab",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Run Learning Lab",
+    "description": "Run compact concept explanation and example generation.",
+    "status": "active",
+    "sourceOfTruth": "router learning-lab task",
+    "authoritativePaths": [
+      { "path": "src/router.js", "source": "learning prompt" }
+    ],
+    "tags": ["learning", "context"],
+    "metadata": { "policyIds": ["consequential_action_requires_receipt"] }
+  },
+  {
+    "id": "run_snippet",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Run Snippet",
+    "description": "Run a bounded code/CSS/JS/PHP snippet task.",
+    "status": "active",
+    "sourceOfTruth": "router output contracts",
+    "authoritativePaths": [
+      { "path": "src/contracts/outputContracts.js", "source": "contracts" },
+      { "path": "src/contracts/validators.js", "source": "validators" }
+    ],
+    "tags": ["snippet", "code"],
+    "metadata": { "policyIds": ["consequential_action_requires_receipt"] }
+  },
+  {
+    "id": "open_terminal",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Open Terminal",
+    "description": "Create an interactive MicroForge-owned PTY session through the bridge.",
+    "status": "active",
+    "sourceOfTruth": "terminal session manager",
+    "authoritativePaths": [
+      { "path": "src/terminal/terminalSessionManager.js", "source": "PTY lifecycle" }
+    ],
+    "tags": ["terminal", "pty"],
+    "metadata": { "policyIds": ["unknown_binding_fails_closed"] }
+  },
+  {
+    "id": "run_agent_fixture",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Run Agent Fixture",
+    "description": "Resolve a project, harness, worker, writable scope, safe fixture change, and validation receipt.",
+    "status": "active",
+    "sourceOfTruth": "application-layer flows",
+    "authoritativePaths": [
+      { "path": "src/application-layer/flows.js", "source": "safe fixture flow" }
+    ],
+    "tags": ["agent", "fixture", "policy"],
+    "metadata": { "policyIds": ["writable_scope_required_for_agent_change", "destructive_action_requires_confirmation", "consequential_action_requires_receipt"] }
+  },
+  {
+    "id": "generate_social_post",
+    "schemaVersion": "application-layer.action.v1",
+    "displayName": "Generate Next Canonical Social Post",
+    "description": "Select the next business pain, narrative step, canonical architecture concept, and source-backed social post from persistent application-layer state.",
+    "status": "active",
+    "sourceOfTruth": "social content engine",
+    "authoritativePaths": [
+      { "path": "src/application-layer/socialContentEngine.js", "source": "generation and validation implementation" },
+      { "path": "application-layer/social-content/state/publication-ledger.v1.json", "source": "publication memory" }
+    ],
+    "tags": ["social-content", "generation", "editorial"],
+    "metadata": { "policyIds": ["social_content_source_corpus_only", "social_content_single_concept", "social_content_approval_required", "social_content_no_auto_publish", "consequential_action_requires_receipt"], "command": "npm run social:generate" }
+  }
+]
