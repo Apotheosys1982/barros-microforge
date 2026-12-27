@@ -1,0 +1,30 @@
+{
+  "name": "BARROS MicroForge",
+  "short_name": "MicroForge",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0B513B",
+  "background_color": "#F5F7F4",
+  "icons": [
+    {
+      "src": "https://microforge-video-briefing.netlify.app/barros-192-e7b297a669.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://microforge-video-briefing.netlify.app/barros-512-ed8e619760.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://microforge-video-briefing.netlify.app/barros-512-ed8e619760.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

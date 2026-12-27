@@ -28,3 +28,7 @@ For terminal changes, freeze acceptance first. Exercise ten consecutive Finder l
 
 ## Cooperative evaluation · v0.2.0-rc.1
 Read OPERATOR-GUIDE.md and PUBLICATION-BOUNDARIES.md before work. Keep the 10 original procedures and consult the 12 host specifications in skills/catalog.json. Freeze external criteria per revision. Use synthetic profiles only. Exclude local runtime archives, browser state and operational records from Git. Use the closed schema and independently frozen acceptance checks.
+
+## Public presentation
+
+Apply the [Surface v0.1.0 presentation gate](https://github.com/Apotheosys1982/barros-surface/blob/main/PRESENTATION.md) before closing any public release. Verify the linked demo, desktop and mobile task, installed identity, server-delivered social preview and GitHub presentation. Run the Surface negative controls and compare live bytes against the approved build. Preserve runtime ownership and private boundaries.

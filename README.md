@@ -37,3 +37,9 @@ This build runs without live inference or online academic retrieval. The termina
 - [Original console briefing](https://microforge-video-briefing.netlify.app/) · [Notices](NOTICE.md)
 
 Engineering direction by John P. Barros III. Implementation assistance by Codex.
+
+## Public presentation
+
+[Open MicroForge](https://microforge-video-briefing.netlify.app/) · [Install identity and release notes](presentation/RELEASE.md)
+
+[![Public preview for MicroForge](presentation/files/barros-card-8bbc94dd39.jpg)](https://microforge-video-briefing.netlify.app/)
